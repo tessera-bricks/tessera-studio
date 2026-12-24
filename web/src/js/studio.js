@@ -14,6 +14,7 @@
 //   ?backend=gl|webgpu         WebGL2 or WebGPU. Left out: WebGPU where there is one, except on WebKit (Safari,
 //                              and every browser of an iPhone), where WebGL2 draws large models much faster
 import init, { start_studio, toggle_perf } from '../studio/pkg/tessera_studio.js';
+import config from './config.js';
 import { studioLanguage } from './common.js';
 
 const params = new URLSearchParams(location.search);
@@ -45,8 +46,8 @@ try {
   await init();
   await start_studio(
     'canvas',
-    params.get('ldraw') ?? '/ldraw',
-    params.get('index') ?? (isPart ? './ldraw-index.txt' : './ldraw-parts.txt'),
+    params.get('ldraw') ?? config.ldraw,
+    params.get('index') ?? `${config.lists}/${isPart ? 'ldraw-index.txt' : 'ldraw-parts.txt'}`,
     file,
     studioLanguage(),
     isPart ? 'part' : params.get('mode') ?? undefined,

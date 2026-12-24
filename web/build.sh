@@ -1,18 +1,24 @@
 #!/bin/sh
 # Builds the web pages into web/dist, the folder to serve: src/ as it is, the studio compiled to wasm, the
 # library file lists, and links to the LDraw library and to the demo models.
-#   web/build.sh [--no-ldraw]
+#   web/build.sh [--no-ldraw] [--ldraw-url URL]
 # Needs: rustup target add wasm32-unknown-unknown, and wasm-bindgen-cli at the same version as the
 # wasm-bindgen crate (see Cargo.lock). The library: LDRAWDIR, else the one Tessera downloaded.
 # --no-ldraw: no library link and no file lists (a build for a server that holds the library elsewhere; ?ldraw= says where).
+# --ldraw-url URL: implies --no-ldraw, and makes URL the default library (web/dist/js/config.js); the file lists of the
+#   library (ldraw-parts.txt, ldraw-index.txt) are then read from URL too (tessera-ldraw publishes them).
 # The viewer (`<tessera-viewer>`) is not part of these pages: it has its own demo in tessera-engine/web/demo.
 set -e
 ldraw_wanted=1
-case ${1:-} in
-  --no-ldraw) ldraw_wanted=0 ;;
-  "") ;;
-  *) echo "usage: web/build.sh [--no-ldraw]" >&2; exit 2 ;;
-esac
+ldraw_url=
+while [ $# -gt 0 ]; do
+  case $1 in
+    --no-ldraw) ldraw_wanted=0 ;;
+    --ldraw-url) ldraw_wanted=0; ldraw_url=${2:?--ldraw-url needs an address}; shift ;;
+    *) echo "usage: web/build.sh [--no-ldraw] [--ldraw-url URL]" >&2; exit 2 ;;
+  esac
+  shift
+done
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.cargo/bin:$PATH"
 dist=web/dist
@@ -31,6 +37,10 @@ if [ "$ldraw_wanted" = 1 ]; then
   # The manifest of the library (one path per line: parts/3001.dat, p/stud.dat...): the browser asks
   # only for files that exist, instead of trying parts/, p/ and models/ one after the other (404s).
   (cd "$dist/ldraw" && find -L parts p models -type f \( -iname '*.dat' -o -iname '*.ldr' -o -iname '*.mpd' \) 2>/dev/null | sort) > "$dist/ldraw-files.txt"
+fi
+
+if [ -n "$ldraw_url" ]; then
+  printf "export default { ldraw: '%s', lists: '%s' };\n" "$ldraw_url" "$ldraw_url" > "$dist/js/config.js"
 fi
 
 cargo build -p tessera-studio --lib --target wasm32-unknown-unknown --release
