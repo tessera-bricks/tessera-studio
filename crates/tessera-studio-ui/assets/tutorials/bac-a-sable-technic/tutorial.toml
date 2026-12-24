@@ -1,0 +1,48 @@
+id        = "bac-a-sable-technic"
+version   = "1.0.0"
+format    = 1
+requires  = "0.1.0"
+title     = "tuto.title"
+summary   = "tuto.summary"
+level     = "beginner"
+minutes   = 10
+model     = "model.mpd"
+doc_url   = "https://tessera-bricks.github.io"
+
+[[chapter]]
+id    = "decouvrir"
+file  = "chapters/01-decouvrir.toml"
+title = "ch1.title"
+mode  = "edit"
+
+[[chapter]]
+id    = "assembler"
+file  = "chapters/02-assembler.toml"
+title = "ch2.title"
+mode  = "edit"
+
+[[chapter]]
+id    = "emboiter"
+file  = "chapters/03-emboiter.toml"
+title = "ch3.title"
+mode  = "edit"
+
+[[chapter]]
+id    = "notice"
+file  = "chapters/04-notice.toml"
+title = "ch4.title"
+mode  = "notice"
+model = "portique.mpd"
+
+[[chapter]]
+id    = "animer"
+file  = "chapters/05-animer.toml"
+title = "ch5.title"
+mode  = "viewer"
+model = "portique.mpd"
+
+[[chapter]]
+id    = "brique"
+file  = "chapters/06-brique.toml"
+title = "ch6.title"
+mode  = "part"

@@ -1,0 +1,35 @@
+# Chapitre 3 : l'emboîtement. Un modèle vide : brique, poutre, goupille; l'aimantation fait le reste.
+
+[[step]]
+id    = "brique"
+title = "ch3.brick.title"
+text  = "ch3.brick.text"
+focus = ["panel.parts"]
+hint  = "ch3.brick.hint"
+check = [{ label = "ch3.brick.check", part_added = "3701" }]
+
+[[step]]
+id    = "poutre"
+title = "ch3.beam.title"
+text  = "ch3.beam.text"
+hint  = "ch3.beam.hint"
+check = [{ label = "ch3.beam.check", part_added = "32316" }]
+
+[[step]]
+id    = "goupille"
+title = "ch3.pin.title"
+text  = "ch3.pin.text"
+hint  = "ch3.pin.hint"
+check = [{ label = "ch3.pin.check", part_added = "6558" }]
+
+[[step]]
+id    = "pivoter"
+title = "ch3.turn.title"
+text  = "ch3.turn.text"
+hint  = "ch3.turn.hint"
+
+[[step]]
+id    = "libre"
+title = "ch3.free.title"
+text  = "ch3.free.text"
+hint  = "ch3.free.hint"

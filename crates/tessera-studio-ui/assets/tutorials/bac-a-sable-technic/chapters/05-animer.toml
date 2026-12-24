@@ -1,0 +1,37 @@
+# Chapitre 5 : caméras de prise de vue et animation, dans le Viewer. Se joue sur le modèle ouvert.
+
+[[step]]
+id    = "mode"
+title = "ch5.mode.title"
+text  = "ch5.mode.text"
+focus = ["topbar.modes"]
+hint  = "ch5.mode.hint"
+check = [{ label = "ch5.mode.check", mode = "viewer" }]
+
+[[step]]
+id    = "cameras"
+title = "ch5.cameras.title"
+text  = "ch5.cameras.text"
+hint  = "ch5.cameras.hint"
+
+[[step]]
+id    = "timeline"
+title = "ch5.timeline.title"
+text  = "ch5.timeline.text"
+hint  = "ch5.timeline.hint"
+
+[[step]]
+id    = "cle"
+title = "ch5.key.title"
+text  = "ch5.key.text"
+hint  = "ch5.key.hint"
+
+[[step]]
+id    = "jouer"
+title = "ch5.play.title"
+text  = "ch5.play.text"
+
+[[step]]
+id    = "export"
+title = "ch5.export.title"
+text  = "ch5.export.text"

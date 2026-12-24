@@ -1,0 +1,20 @@
+Tessera Studio
+Copyright 2026 Tessera
+https://github.com/tessera-bricks/tessera-studio
+
+This product includes the Inter font (SIL Open Font License 1.1):
+see crates/tessera-studio-ui/assets/Inter-LICENSE.txt.
+
+This product includes the Hack font (MIT License, Copyright 2018 Source Foundry
+Authors; derived from DejaVu, public domain, and Bitstream Vera, Bitstream Vera
+License): see ../tessera-engine/crates/tessera-render/assets/Hack-LICENSE.md.
+
+This product includes the default fonts of egui (via epaint_default_fonts):
+Ubuntu-Light (Ubuntu Font Licence 1.0), NotoEmoji (SIL Open Font License 1.1),
+Hack (MIT License), emoji-icon-font and egui-icons (MIT License).
+
+The LDraw parts library is © LDraw.org and its contributors, licensed under
+CC BY 2.0. It is not shipped with Tessera: it is downloaded by the user.
+
+LEGO® is a trademark of the LEGO Group, which does not sponsor or endorse
+Tessera or LDraw.

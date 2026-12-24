@@ -1,0 +1,13 @@
+lights 1 1 320 dock-left
+cameras 1 1 321.84766 dock-left
+problems 1 0 320 dock-left
+composition 1 1 320 dock-left
+steps 1 1 320 dock-left
+capture 0 0 320 rail-left
+pois 0 0 320 rail-left
+model 1 0 320 dock-right
+setting 1 1 320 dock-right
+assembly 1 1 320 dock-right
+tree 0 0 320 rail-left
+parts 0 0 320 rail-left
+timeline 0 0 320 rail-left

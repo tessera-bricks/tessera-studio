@@ -1,0 +1,180 @@
+# Builds TesseraStudio for release: the desktop application (macOS, Windows, Linux) and the browser build
+# (wasm), packed as the npm package `@tessera/studio`.
+#   - manual run: builds everything and keeps the files as artifacts (nothing is published)
+#   - a tag `vX.Y.Z` (must match the workspace version in Cargo.toml and web/npm/package.json): the same, then
+#     npm publish and a GitHub release holding the desktop files, the web build and the checksums
+#
+# The three repositories depend on each other by relative paths (`../../../tessera-core/...`): each job checks
+# them out side by side.
+# Secrets: TESSERA_REPOS_TOKEN (read access to tessera-core, tessera-engine and tessera-studio), NPM_TOKEN
+# (publish rights on the @tessera scope). Optional, macOS: SIGN_IDENTITY and NOTARY_PROFILE would need a
+# certificate in the runner's keychain; without them the disk image is signed ad hoc (see scripts/package-macos.sh).
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          cargo_version="$(grep -m1 '^version' Cargo.toml | sed 's/.*"\(.*\)"/\1/')"
+          npm_version="$(node -p "require('./web/npm/package.json').version")"
+          [ "$cargo_version" = "$npm_version" ] || { echo "Cargo.toml says $cargo_version, web/npm/package.json says $npm_version" >&2; exit 1; }
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME#v}" != "$cargo_version" ]; then
+            echo "tag $GITHUB_REF_NAME but the version is $cargo_version" >&2; exit 1
+          fi
+          echo "version=$cargo_version" >> "$GITHUB_OUTPUT"
+
+  web:
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tessera-studio }
+      - uses: actions/checkout@v4
+        with: { repository: tessera-bricks/tessera-engine, path: tessera-engine, token: '${{ secrets.TESSERA_REPOS_TOKEN }}' }
+      - uses: actions/checkout@v4
+        with: { repository: tessera-bricks/tessera-core, path: tessera-core, token: '${{ secrets.TESSERA_REPOS_TOKEN }}' }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: wasm32-unknown-unknown }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: tessera-studio }
+      - name: Read the wasm-bindgen version
+        id: wb
+        working-directory: tessera-studio
+        run: echo "version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | sed -n 's/^version = "\(.*\)"/\1/p')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: wb-cache
+        with:
+          path: ~/.cargo/bin/wasm-bindgen
+          key: wasm-bindgen-cli-${{ steps.wb.outputs.version }}
+      - if: steps.wb-cache.outputs.cache-hit != 'true'
+        run: cargo install wasm-bindgen-cli --version "${{ steps.wb.outputs.version }}" --locked
+      - run: sudo apt-get update && sudo apt-get install -y binaryen
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: npm package
+        working-directory: tessera-studio
+        run: web/pack-npm.sh
+      - name: Web pages (without the LDraw library)
+        working-directory: tessera-studio
+        run: web/build.sh --no-ldraw
+      - name: Zip the pages
+        working-directory: tessera-studio/web/dist
+        # assets/models is a link to the sources: followed, so the demo models are in the zip
+        run: |
+          rm -f assets/models && cp -R ../src/assets/models assets/models
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          zip -qr "$GITHUB_WORKSPACE/out/tessera-studio-web-${{ needs.version.outputs.version }}.zip" .
+          cp ../*.tgz "$GITHUB_WORKSPACE/out/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-web
+          path: out/*
+          if-no-files-found: error
+
+  desktop:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, name: macos-arm64 }
+          - { os: windows-latest, name: windows-x64 }
+          - { os: ubuntu-latest, name: linux-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tessera-studio }
+      - uses: actions/checkout@v4
+        with: { repository: tessera-bricks/tessera-engine, path: tessera-engine, token: '${{ secrets.TESSERA_REPOS_TOKEN }}' }
+      - uses: actions/checkout@v4
+        with: { repository: tessera-bricks/tessera-core, path: tessera-core, token: '${{ secrets.TESSERA_REPOS_TOKEN }}' }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: tessera-studio }
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libasound2-dev libgl1-mesa-dev
+
+      - name: Tests
+        working-directory: tessera-studio
+        run: cargo test --workspace
+
+      - name: macOS disk image
+        if: runner.os == 'macOS'
+        working-directory: tessera-studio
+        env:
+          SIGN_IDENTITY: ${{ secrets.SIGN_IDENTITY }}
+          NOTARY_PROFILE: ${{ secrets.NOTARY_PROFILE }}
+        run: |
+          scripts/package-macos.sh
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp target/*.dmg target/*.dmg.sha256 "$GITHUB_WORKSPACE/out/"
+
+      - name: Windows and Linux archive
+        if: runner.os != 'macOS'
+        shell: bash
+        working-directory: tessera-studio
+        run: |
+          cargo build --release -p tessera-studio
+          name="Tessera-${{ needs.version.outputs.version }}-${{ matrix.name }}"
+          mkdir -p "target/$name"
+          for bin in tessera-studio tessera-tools; do
+            for file in "target/release/$bin" "target/release/$bin.exe"; do [ -f "$file" ] && cp "$file" "target/$name/"; done
+          done
+          cp LICENSE NOTICE "target/$name/"
+          if [ "$RUNNER_OS" = Windows ]; then
+            (cd target && 7z a -tzip "$name.zip" "$name" >/dev/null)
+            asset="target/$name.zip"
+          else
+            tar -C target -czf "target/$name.tar.gz" "$name"
+            asset="target/$name.tar.gz"
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp "$asset" "$GITHUB_WORKSPACE/out/"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-${{ matrix.name }}
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    needs: [version, web, desktop]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # the GitHub release
+      id-token: write   # npm provenance
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
+      - name: npm publish
+        run: npm publish dist/tessera-studio-*.tgz --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

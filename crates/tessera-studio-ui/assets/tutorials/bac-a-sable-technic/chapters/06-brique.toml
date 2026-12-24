@@ -1,0 +1,108 @@
+# Chapitre 6 : dessiner la brique 2 x 4 (3001) dans l'éditeur de pièce, en traçant ses faces.
+
+[[image]]
+view   = "top"
+file   = "media/brick-top.png"
+width  = 88.0
+centre = [0.0, 0.0]
+
+[[image]]
+view   = "bottom"
+file   = "media/brick-bottom.png"
+width  = 88.0
+centre = [0.0, 0.0]
+
+[[image]]
+view   = "front"
+file   = "media/brick-front.png"
+width  = 88.0
+centre = [0.0, 10.0]
+
+[[image]]
+view   = "back"
+file   = "media/brick-back.png"
+width  = 88.0
+centre = [0.0, 10.0]
+
+[[image]]
+view   = "right"
+file   = "media/brick-right.png"
+width  = 48.0
+centre = [0.0, 10.0]
+
+[[image]]
+view   = "left"
+file   = "media/brick-left.png"
+width  = 48.0
+centre = [0.0, 10.0]
+
+[[step]]
+id    = "vues"
+title = "ch6.vues.title"
+text  = "ch6.vues.text"
+check = [{ label = "ch6.vues.check", layout = "quad" }]
+
+[[step]]
+id    = "dessus"
+title = "ch6.dessus.title"
+text  = "ch6.dessus.text"
+hint  = "ch6.dessus.hint"
+check = [{ label = "ch6.dessus.check", quads_at = [[[-40, 0, -20], [40, 0, -20], [40, 0, 20], [-40, 0, 20]]] }]
+
+[[step]]
+id    = "face"
+title = "ch6.face.title"
+text  = "ch6.face.text"
+hint  = "ch6.face.hint"
+check = [{ label = "ch6.face.check", quads_at = [[[-40, 0, -20], [40, 0, -20], [40, 24, -20], [-40, 24, -20]], [[-40, 0, 20], [40, 0, 20], [40, 24, 20], [-40, 24, 20]]] }]
+
+[[step]]
+id    = "cotes"
+title = "ch6.cotes.title"
+text  = "ch6.cotes.text"
+hint  = "ch6.cotes.hint"
+check = [{ label = "ch6.cotes.check", quads_at = [[[-40, 0, -20], [-40, 0, 20], [-40, 24, 20], [-40, 24, -20]], [[40, 0, -20], [40, 0, 20], [40, 24, 20], [40, 24, -20]]] }]
+
+[[step]]
+id    = "coque"
+title = "ch6.coque.title"
+text  = "ch6.coque.text"
+focus = ["panel.ops"]
+hint  = "ch6.coque.hint"
+check = [{ label = "ch6.coque.check", quads_at = [[[-36, 4, -16], [36, 4, -16], [36, 4, 16], [-36, 4, 16]], [[-36, 4, -16], [36, 4, -16], [36, 24, -16], [-36, 24, -16]], [[-36, 4, 16], [36, 4, 16], [36, 24, 16], [-36, 24, 16]], [[-36, 4, -16], [-36, 4, 16], [-36, 24, 16], [-36, 24, -16]], [[36, 4, -16], [36, 4, 16], [36, 24, 16], [36, 24, -16]], [[-40, 24, -20], [40, 24, -20], [36, 24, -16], [-36, 24, -16]], [[-40, 24, 20], [40, 24, 20], [36, 24, 16], [-36, 24, 16]], [[-40, 24, -20], [-40, 24, 20], [-36, 24, 16], [-36, 24, -16]], [[40, 24, -20], [40, 24, 20], [36, 24, 16], [36, 24, -16]]] }]
+
+[[step]]
+id    = "tenons"
+title = "ch6.tenons.title"
+text  = "ch6.tenons.text"
+focus = ["panel.subfile"]
+hint  = "ch6.tenons.hint"
+check = [{ label = "ch6.tenons.check", refs_at = { part = "stud", at = [[-30, 0, -10], [-30, 0, 10], [-10, 0, -10], [-10, 0, 10], [10, 0, -10], [10, 0, 10], [30, 0, -10], [30, 0, 10]] } }]
+
+[[step]]
+id    = "tubes"
+title = "ch6.tubes.title"
+text  = "ch6.tubes.text"
+focus = ["panel.subfile"]
+hint  = "ch6.tubes.hint"
+check = [{ label = "ch6.tubes.check", refs_at = { part = "stud4", at = [[-20, 4, 0], [0, 4, 0], [20, 4, 0]], scale = [1, -5, 1] } }]
+
+[[step]]
+id    = "aretes"
+title = "ch6.aretes.title"
+text  = "ch6.aretes.text"
+focus = ["panel.ops"]
+hint  = "ch6.aretes.hint"
+check = [{ label = "ch6.aretes.check", edges_added = 12 }]
+
+[[step]]
+id    = "entete"
+title = "ch6.entete.title"
+text  = "ch6.entete.text"
+focus = ["panel.header"]
+
+[[step]]
+id    = "verifier"
+title = "ch6.verifier.title"
+text  = "ch6.verifier.text"
+focus = ["panel.problems"]

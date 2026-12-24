@@ -1,0 +1,23 @@
+{
+  "name": "@tessera/studio",
+  "version": "0.1.0",
+  "description": "TesseraStudio in the browser: the Tessera editor (WebAssembly, WebGPU with a WebGL2 fallback)",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Anthony Moutte",
+  "homepage": "https://tessera-bricks.github.io/",
+  "repository": { "type": "git", "url": "git+https://github.com/tessera-bricks/tessera-studio.git", "directory": "web" },
+  "keywords": ["ldraw", "lego", "editor", "webgpu", "wasm", "egui"],
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./ground-worker.js": "./ground-worker.js",
+    "./pkg/*": "./pkg/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": ["index.js", "index.d.ts", "ground-worker.js", "pkg/"],
+  "publishConfig": { "access": "public" }
+}

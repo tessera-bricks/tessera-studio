@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/tessera-favicon-32.png">
+<link rel="apple-touch-icon" href="assets/tessera-favicon-180.png">
+<title>Tessera - studio</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  body { overflow: hidden; }
+  #area { flex: 1; min-height: 0; position: relative; }
+  canvas#canvas { display: block; width: 100%; height: 100%; }
+  #perf.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  #msg { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  #msg.err { color: var(--ko); padding: 2em; text-align: center; }
+</style>
+</head>
+<body>
+<header></header>
+<button id="perf" hidden title="Performance bubble (F3)">Perf</button>
+<div id="area"><canvas id="canvas" tabindex="0"></canvas><div id="msg">loading…</div></div>
+<script type="module">
+  import { topbar } from './js/common.js';
+  topbar('Studio');
+</script>
+<script type="module" src="./js/studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Chapitre 4 : la notice de montage. Se joue sur le modèle ouvert (celui du chapitre 2 si on vient de le faire).
+
+[[step]]
+id    = "mode"
+title = "ch4.mode.title"
+text  = "ch4.mode.text"
+focus = ["topbar.modes"]
+hint  = "ch4.mode.hint"
+check = [{ label = "ch4.mode.check", mode = "notice" }]
+
+[[step]]
+id    = "pages"
+title = "ch4.pages.title"
+text  = "ch4.pages.text"
+
+[[step]]
+id    = "garde"
+title = "ch4.cover.title"
+text  = "ch4.cover.text"
+
+[[step]]
+id    = "camera"
+title = "ch4.camera.title"
+text  = "ch4.camera.text"
+hint  = "ch4.camera.hint"
+
+[[step]]
+id    = "perso"
+title = "ch4.custom.title"
+text  = "ch4.custom.text"
+hint  = "ch4.custom.hint"
+
+[[step]]
+id    = "export"
+title = "ch4.export.title"
+text  = "ch4.export.text"

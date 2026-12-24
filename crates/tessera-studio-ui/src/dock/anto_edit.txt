@@ -1,0 +1,8 @@
+model 0 0 320 rail-right
+header 0 0 320 rail-right
+properties 0 0 431.33203 rail-right
+palette 0 0 364.71094 rail-right h=350.60938
+parts 0 0 333.14063 rail-right h=517.53125
+steps 0 0 320 rail-left
+tree 0 0 320 rail-left
+history 0 0 320 rail-left

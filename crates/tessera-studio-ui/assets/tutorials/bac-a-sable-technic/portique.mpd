@@ -1,0 +1,19 @@
+0 FILE portique.mpd
+0 Portique Technic
+0 Name: portique.mpd
+0 Author: Tessera
+0 STEP
+1 71 0 -8 0 1 0 0 0 1 0 0 0 1 3020.dat
+0 STEP
+1 4 0 -32 -10 1 0 0 0 1 0 0 0 1 3701.dat
+1 4 0 -32 10 1 0 0 0 1 0 0 0 1 3701.dat
+0 STEP
+1 1 -20 -22 10 0 0 -1 0 1 0 1 0 0 6558.dat
+1 1 20 -22 10 0 0 -1 0 1 0 1 0 0 6558.dat
+0 STEP
+1 0 0 -22 30 0 0 1 1 0 0 0 1 0 32316.dat
+0 STEP
+1 0 0 -22 20 0 0 -1 0 1 0 1 0 0 3705.dat
+0 STEP
+1 71 0 -22 50 1 0 0 0 1 0 0 0 1 3647.dat
+0 STEP

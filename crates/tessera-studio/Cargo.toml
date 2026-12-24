@@ -1,0 +1,65 @@
+[package]
+name = "tessera-studio"
+default-run = "tessera-studio"
+description = "Viewer and editors: desktop binary, and a library that runs in the browser"
+edition.workspace = true
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "tessera-studio"
+path = "src/main.rs"
+
+[dependencies]
+tessera-studio-ui = { path = "../tessera-studio-ui" }
+tessera-core = { path = "../../../tessera-core/crates/tessera-core" }
+tessera-player = { path = "../../../tessera-engine/crates/tessera-player" }
+tessera-render = { path = "../../../tessera-engine/crates/tessera-render" }
+tessera-stage = { path = "../../../tessera-engine/crates/tessera-stage" }
+tessera-timeline = { path = "../../../tessera-engine/crates/tessera-timeline" }
+egui = { version = "0.37.0", features = ["default_fonts"] }
+glam = "0.34.3"
+image = "0.25.10"
+wgpu = "30.0.2"
+web-time = "1.1.0"
+serde_json = "1.0.154"
+winit = "0.30.13"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+egui-winit = "0.37.0"
+pollster = "1.0.3"
+# The MCP server (desktop only, never in the browser build): the official Rust SDK, over stdio.
+rmcp = { version = "3", features = ["server", "transport-io", "transport-streamable-http-server", "macros", "schemars"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+getrandom = "0.3"
+tokio-util = "0.7"
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "io-std", "net"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+base64 = "0.22"
+zip = { version = "9.8.1", default-features = false, features = ["deflate"] }
+rfd = "0.18.0"
+flate2 = "1.1"
+
+# The Dock icon: winit has no call for it on macOS (the versions winit 0.30 itself uses).
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.5"
+objc2-app-kit = { version = "0.2", features = ["NSApplication", "NSImage", "NSMenu", "NSMenuItem", "NSResponder"] }
+objc2-foundation = { version = "0.2", features = ["NSData", "NSProcessInfo", "NSString", "NSObject"] }
+
+# In the browser the clipboard crate (arboard) does not build: egui-winit goes without it.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+egui-winit = { version = "0.37.0", default-features = false, features = ["links"] }
+wasm-bindgen-futures = "0.4"
+wasm-bindgen = "=0.2.130"
+console_error_panic_hook = "0.1"
+wgpu = { version = "30.0.2", features = ["webgl"] }
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+
+[dev-dependencies]
+tessera-studio-ui = { path = "../tessera-studio-ui", features = ["testkit"] }
+tower-service = "0.3"

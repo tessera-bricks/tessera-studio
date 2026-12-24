@@ -1,0 +1,54 @@
+# Chapitre 2 : reproduire le portique (la cible, à droite du modèle) avec les pièces en vrac (à gauche), une étape de la cible à la fois.
+# Le modèle est vide : les boîtes en pointillés montrent où poser chaque pièce.
+# Les trous des briques 3701 sont à 10 unités sous leur face haute : y = -22 pour tout ce qui les traverse.
+# Les goupilles viennent avant la poutre : la poutre s'accroche ensuite aux goupilles qui dépassent.
+# Les pièces sont comptées dans le fichier que l'on édite : « une de plus qu'au début de l'étape ».
+
+[[step]]
+id    = "plaque"
+slot  = { part = "3020", at = [0.0, -8.0, 0.0] }
+title = "ch2.plate.title"
+text  = "ch2.plate.text"
+focus = ["panel.parts"]
+hint  = "ch2.plate.hint"
+check = [{ label = "ch2.plate.check", part_added = "3020" }]
+
+[[step]]
+id    = "briques"
+slot  = [{ part = "3701", at = [0.0, -32.0, -10.0] }, { part = "3701", at = [0.0, -32.0, 10.0] }]
+title = "ch2.bricks.title"
+text  = "ch2.bricks.text"
+hint  = "ch2.bricks.hint"
+check = [{ label = "ch2.bricks.check", part_added = "3701" }, { label = "ch2.bricks.dup", part_count = "3701", min = 2 }]
+
+[[step]]
+id    = "goupilles"
+slot  = [{ part = "6558", at = [-20.0, -22.0, 10.0], orient = [0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0] }, { part = "6558", at = [20.0, -22.0, 10.0], orient = [0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0] }]
+title = "ch2.pins.title"
+text  = "ch2.pins.text"
+hint  = "ch2.pins.hint"
+check = [{ label = "ch2.pins.check", part_added = "6558", min = 2 }]
+
+[[step]]
+id    = "poutre"
+slot  = { part = "32316", at = [0.0, -22.0, 30.0], orient = [0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0] }
+title = "ch2.beam.title"
+text  = "ch2.beam.text"
+hint  = "ch2.beam.hint"
+check = [{ label = "ch2.beam.check", part_added = "32316" }]
+
+[[step]]
+id    = "axe"
+slot  = { part = "3705", at = [0.0, -22.0, 20.0], orient = [0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0] }
+title = "ch2.axle.title"
+text  = "ch2.axle.text"
+hint  = "ch2.axle.hint"
+check = [{ label = "ch2.axle.check", part_added = "3705" }]
+
+[[step]]
+id    = "engrenage"
+slot  = { part = "3647", at = [0.0, -22.0, 50.0], orient = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0] }
+title = "ch2.gear.title"
+text  = "ch2.gear.text"
+hint  = "ch2.gear.hint"
+check = [{ label = "ch2.gear.check", part_added = "3647" }]

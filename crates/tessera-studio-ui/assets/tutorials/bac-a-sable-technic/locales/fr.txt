@@ -1,0 +1,145 @@
+tuto.title = Bac à sable Technic
+tuto.summary = Apprendre la vue et les outils sur un modèle vide, puis assembler un portique pas à pas.
+ch1.title = Découvrir la vue
+ch2.title = Assembler la cible
+
+ch1.add.title = Poser une première pièce
+ch1.add.text = Le modèle est vide. Ouvrez le panneau Pièces, cherchez la brique 3001 (Brick 2 x 4) et cliquez-la : elle est ajoutée au modèle.
+ch1.add.hint = Tapez 3001 dans la recherche du panneau Pièces, puis cliquez la ligne.
+ch1.add.bubble = Catégorie Brick
+ch1.add.check = Ajouter une brique 3001
+ch1.turn.title = Regarder autour
+ch1.turn.text = Trois gestes pour bouger la vue : clic gauche glissé sur le fond pour tourner autour du modèle, clic droit glissé pour la déplacer, molette pour zoomer.
+ch1.turn.hint = Appuyez sur le fond gris, pas sur une pièce, puis glissez. Chaque geste se coche quand il est fait.
+ch1.turn.orbit = Clic gauche glissé : tourner
+ch1.turn.pan = Clic droit glissé : déplacer la vue
+ch1.turn.zoom = Molette : zoomer
+ch1.pick.title = Choisir une pièce
+ch1.pick.text = Cliquez une pièce : elle est sélectionnée et ses propriétés s'affichent à droite.
+ch1.pick.hint = N'importe laquelle : cliquez la brique que vous venez de poser.
+ch1.pick.check = Sélectionner une pièce
+ch1.view.title = Cadrer le modèle
+ch1.view.text = F cadre la sélection, Maj + F cadre tout le modèle. Servez-vous-en dès que vous êtes perdu.
+ch1.view.bubble = Appuyez sur F, le pointeur sur la vue
+ch1.view.check = Appuyer sur F
+
+ch2.plate.title = La plaque de base
+ch2.plate.text = La pièce fantôme grise montre où poser chaque pièce du portique. Commencez par le sol : ajoutez une plaque 3020 (Plate 2 x 4) depuis le panneau Pièces, et posez-la au sol.
+ch2.plate.hint = Cherchez 3020 dans le panneau Pièces, puis cliquez la ligne : la pièce est ajoutée au modèle.
+ch2.plate.check = Ajouter la plaque 3020
+ch2.bricks.title = Deux briques Technic
+ch2.bricks.text = Posez une brique Technic 1 x 4 (3701) sur la plaque, tenons en haut, puis dupliquez-la : maintenez Alt (⌥) et glissez la brique pour en poser une copie à côté, trous alignés.
+ch2.bricks.hint = Alt (⌥) + glisser sur la brique : une copie vient avec le curseur. Cliquez pour la poser.
+ch2.bricks.check = Poser une brique 3701
+ch2.beam.title = La poutre
+ch2.beam.text = Posez la poutre 32316 (Beam 1 x 5) sur les goupilles qui dépassent, contre la face avant des briques : ses trous s'enfilent dessus. Si elle s'est mal emboîtée, glissez-la en tenant Cmd (⌘) pour la déboîter. Et si vous la glissez en visant un de ses trous, c'est ce trou qui s'aimante.
+ch2.beam.hint = R tourne la sélection d'un quart de tour : couchez la poutre, puis dressez-la. Elle s'accroche aux goupilles; Cmd (⌘) + glisser la dégage.
+ch2.beam.check = Ajouter la poutre 32316
+ch2.pins.title = Deux goupilles longues
+ch2.pins.text = Deux goupilles 6558 traversent les briques par les trous du bas : enfilez-les dans les trous qui s'alignent. Elles dépassent devant, là où ira la poutre.
+ch2.pins.hint = Une goupille approchée d'un trou s'y accroche quand elle s'y emboîte.
+ch2.pins.check = Ajouter deux goupilles 6558
+ch2.axle.title = L'axe
+ch2.axle.text = L'axe 3705 traverse le trou du milieu de la poutre. Une fois dans le trou, enfoncez-le avec les flèches du clavier : chaque appui le fait avancer d'un cran, jusqu'à ce qu'il dépasse de l'autre côté. Les flèches agissent sur la pièce sélectionnée.
+ch2.axle.hint = Glissez-le sur le trou du milieu : il s'y enclenche. Puis les flèches l'enfoncent (⌥ + flèches : en hauteur).
+ch2.axle.check = Ajouter l'axe 3705
+ch2.gear.title = L'engrenage
+ch2.gear.text = L'engrenage de 8 dents 3647 tourne sur l'axe : posez-le sur le bout qui dépasse.
+ch2.gear.hint = Glissez-le sur l'axe : il s'accroche quand il est centré.
+ch2.gear.check = Ajouter l'engrenage 3647
+
+ch3.title = L'emboîtement
+ch4.title = La notice de montage
+ch5.title = Caméras et animation
+
+ch3.brick.title = Une brique Technic
+ch3.brick.text = Ajoutez une brique Technic 1 x 4 (3701) depuis le panneau Pièces : elle se pose au sol, tenons en haut.
+ch3.brick.hint = Tapez 3701 dans la recherche du panneau Pièces, cliquez la ligne, puis déposez la pièce dans la vue d'un clic.
+ch3.brick.check = Ajouter la brique 3701
+ch3.beam.title = La poutre, trou contre trou
+ch3.beam.text = Ajoutez une poutre 32316 et approchez-la de la brique, un de ses trous près d'un trou de la brique : ils s'alignent tout seuls, pas besoin de couper l'aimantation.
+ch3.beam.hint = Tenez la poutre en main (le fantôme) et déplacez-la le long de la brique, ses trous face aux siens, puis cliquez.
+ch3.beam.check = Ajouter la poutre 32316
+ch3.pin.title = La goupille
+ch3.pin.text = Ajoutez une goupille 6558 et glissez-la sur un trou qui s'aligne : elle s'y enfile et traverse la brique et la poutre.
+ch3.pin.hint = Approchez la goupille du trou : un anneau montre le trou qui la prend; Alt la fait entrer par l'autre face.
+ch3.pin.check = Ajouter la goupille 6558
+ch3.free.title = Sans l'aimantation
+ch3.free.text = Quand l'aimantation gêne, tenez Cmd en déplaçant une pièce : elle va où vous la mettez. Les boutons Tenon, Plaque et Libre de la barre d'outils règlent la finesse de la grille.
+ch3.free.hint = Essayez : déplacez la poutre en tenant Cmd, puis sans.
+
+ch4.mode.title = Ouvrir la notice
+ch4.mode.text = La notice se prépare dans son propre mode. Choisissez Notice dans le sélecteur de modes, en haut. Ce chapitre ouvre un portique déjà monté : une notice a besoin d'un modèle avec des pièces et des étapes.
+ch4.mode.hint = Le sélecteur Viewer / Éditer / Notice est au milieu de la barre du haut.
+ch4.mode.check = Passer en mode Notice
+ch4.pages.title = Les pages
+ch4.pages.text = La notice prend les étapes de montage du modèle : une page par étape, avec la liste des pièces à poser. Les pages se règlent dans les panneaux de la fenêtre.
+ch4.cover.title = La page de garde
+ch4.cover.text = Sur la page de garde, orientez le modèle comme vous voulez qu'il apparaisse (glissez dans l'aperçu), puis choisissez un décor pour la page. Elle existe en deux styles : Classique ou Plein cadre.
+ch4.export.title = Exporter
+ch4.export.text = Une fois la notice prête, exportez-la depuis le menu Fichier pour l'imprimer ou la partager.
+
+ch5.mode.title = Ouvrir le Viewer
+ch5.mode.text = Les caméras de prise de vue et l'animation se règlent dans le Viewer. Choisissez Viewer dans le sélecteur de modes, en haut.
+ch5.mode.hint = Le sélecteur Viewer / Éditer / Notice est au milieu de la barre du haut.
+ch5.mode.check = Passer en mode Viewer
+ch5.cameras.title = Ajouter une caméra
+ch5.cameras.text = Une prise de vue est une caméra posée où vous voulez. Placez la vue, puis ajoutez une caméra dans le panneau Caméras : elle mémorise ce point de vue.
+ch5.timeline.title = Ouvrir la frise
+ch5.timeline.text = Ouvrez le panneau Frise (menu Fenêtre), puis activez le chrono : le bouton point clé. Tout changement fait ensuite écrit dans l'animation.
+ch5.export.title = Exporter l'animation
+ch5.export.text = Depuis le menu Fichier, exportez l'animation ou les prises de vue en images ou en vidéo.
+
+ch6.title = Dessiner une brique 2 × 4
+ch6.vues.title = Préparer l'établi
+ch6.vues.text = Nous allons dessiner la brique 2 × 4 (la 3001) en traçant ses faces. Dans l'éditeur de pièce, choisissez « Nouvelle pièce », puis la disposition « 2 x 2 » en haut à droite de la vue.\nLes images posées sur les vues servent de calque. Unités : 20 entre deux tenons, 24 de haut, Y vers le bas (le dessus est à y = 0).
+ch6.vues.check = Passer en disposition 2 x 2
+ch6.dessus.title = Le dessus
+ch6.dessus.text = Outil Quad (Q), dans la vue Dessus : cliquez les quatre coins du rectangle 80 × 40 en suivant l'image. Les règles et l'étiquette près du curseur donnent x et z.
+ch6.dessus.hint = Cliquez un coin, puis tapez 80 et Entrée, puis 40 et Entrée ; Maj garde les angles droits. Les coins sont à x = ±40 et z = ±20.
+ch6.dessus.check = Tracer le rectangle 80 × 40
+ch6.face.title = Avant et arrière
+ch6.face.text = Dans la vue Face, tracez un quad : cliquez d'abord les deux coins du dessus (le losange d'aimant le montre), puis les deux coins du bas à y = 24.\nPour la face arrière, sélectionnez-le puis faites Maj + clic sur « Miroir Z » dans Propriétés.
+ch6.face.hint = Commencer par un coin existant fixe la profondeur de la face. Échap quitte l'outil pour sélectionner.
+ch6.face.check = Faces avant et arrière, hautes de 24
+ch6.cotes.title = Les deux côtés
+ch6.cotes.text = Même chose dans la vue Droite (x = 40), puis Maj + clic sur « Miroir X » pour le côté gauche. Regardez le résultat dans la vue libre.
+ch6.cotes.hint = Le menu en bas de chaque vue permet d'afficher Gauche, Arrière ou Dessous.
+ch6.cotes.check = Côtés gauche et droit
+ch6.tenons.title = Les huit tenons
+ch6.tenons.text = Dans le panneau « Sous-fichier », cherchez « stud.dat » exactement (pour éviter les autres résultats), choisissez-le puis « Poser au curseur ». Dans la vue Dessus, posez-les sur les cercles de l'image (Maj + clic pour enchaîner).\nIls sont espacés de 20, à 10 des bords.
+ch6.tenons.hint = x = -30, -10, 10, 30 et z = -10, 10. Les guides en pointillés signalent l'alignement. Vous pouvez aussi corriger la position dans Propriétés.
+ch6.tenons.check = Tenons à leur place
+ch6.tubes.title = Les trois tubes
+ch6.tubes.text = Cherchez « stud4.dat » exactement dans le panneau Sous-fichier et posez-en trois dans la vue Dessous, sur les cercles (x = -20, 0, 20, z = 0). Puis, pour chacun, réglez dans Propriétés : position y = 4, échelle y = -5.
+ch6.tubes.hint = Le tube mesure 4 de haut : l'échelle 5 l'amène à 20, du plafond au bas de la brique. Le signe moins le dirige vers le bas.
+ch6.tubes.check = Tubes placés et réglés
+ch6.aretes.title = Les arêtes
+ch6.aretes.text = Dans « Opérations », lancez Edger2 sur tout le fichier et appliquez : il trace les arêtes entre les faces.
+ch6.aretes.hint = L'aperçu montre en vert ce qui sera ajouté. Ajoutez au besoin une arête à la main avec l'outil Ligne (L).
+ch6.aretes.check = Arêtes tracées
+ch6.entete.title = L'en-tête
+ch6.entete.text = Ouvrez le panneau « En-tête » : description (Brick 2 x 4), nom du fichier, auteur, type et licence.
+ch6.verifier.title = Vérifier et enregistrer
+ch6.verifier.text = BFC (Back Face Culling) ne dessine qu'un côté de chaque face : la face verte est celle vue de l'extérieur, la rouge celle vue de l'intérieur. Lancez « Harmoniser l'orientation » : toutes les faces s'alignent pour montrer leur côté vert à l'extérieur. Regardez en mode BFC : tout doit être vert vu de l'extérieur. « Tout vérifier » ne doit rien signaler. Enregistrez avec ⌘S.
+ch6.coque.title = L'intérieur : la coque
+ch6.coque.text = La brique est creuse, avec 4 d'épaisseur. Dans « Opérations », ouvrez « Coque… » : épaisseur 4, sens Intérieur, portée « Fichier ». L'aperçu montre en vert l'intérieur et le bord du dessous. Appliquez.
+ch6.coque.hint = Les cinq faces de l'extérieur doivent être en place : la coque se calcule à partir d'elles. Le dessous reste ouvert.
+ch6.coque.check = Intérieur et bord créés
+ch2.bricks.dup = La dupliquer (Alt + glisser)
+ch3.turn.title = Faire pivoter la poutre
+ch3.turn.text = Une poutre tenue par une seule goupille pivote autour d'elle. Sélectionnez la poutre et tournez-la avec R (un quart de tour à chaque appui), ou glissez-la : elle tourne autour de la goupille.
+ch3.turn.hint = R tourne la sélection. En glissant la poutre, le pivot reste sur la goupille.
+ch4.camera.title = Une caméra pour la notice
+ch4.camera.text = Une image de la notice vient d'une caméra de prise de vue. Revenez au Viewer, placez la vue comme vous le souhaitez et ajoutez une caméra (panneau Caméras), puis retournez dans la Notice.
+ch4.camera.hint = Le sélecteur de modes en haut permet d'aller et venir sans rien perdre.
+ch4.custom.title = Une page personnalisée
+ch4.custom.text = Ajoutez une page personnalisée juste après la page de garde. Placez-y trois blocs : un bloc texte, un bloc « 2 étapes » en mode Clay (le modèle en gris), et un bloc image qui montre la caméra que vous venez de créer.
+ch4.custom.hint = Le bouton « Ajouter une page » est dans la liste des pages ; chaque bloc se choisit dans les réglages de la page.
+ch5.cameras.hint = Orbite : glisser à gauche ; déplacement : glisser à droite ; zoom : molette.
+ch5.timeline.hint = Le chrono est le petit bouton rond près des commandes de lecture.
+ch5.key.title = Écrire des points clés
+ch5.key.text = Déplacez le curseur sur l'axe des temps, puis déplacez la caméra : un point clé se crée tout seul à cet instant. Recommencez à un autre instant.
+ch5.key.hint = Les points clés apparaissent comme des losanges sur la piste de la caméra.
+ch5.play.title = Jouer l'animation
+ch5.play.text = Revenez au début et lancez la lecture (Espace) : la caméra passe d'un point clé à l'autre, c'est l'interpolation.

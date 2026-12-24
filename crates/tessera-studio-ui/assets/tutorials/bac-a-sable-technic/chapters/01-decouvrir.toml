@@ -1,0 +1,33 @@
+# Chapitre 1 : prendre la vue en main, sur un modèle vide : la première étape y pose une pièce.
+
+[[step]]
+id    = "poser"
+title = "ch1.add.title"
+text  = "ch1.add.text"
+focus = ["panel.parts", "edit.parts.category", "edit.parts.item.3001"]
+bubble = { anchor = "edit.parts.category", text = "ch1.add.bubble" }
+hint  = "ch1.add.hint"
+check = [{ label = "ch1.add.check", part_added = "3001" }]
+
+[[step]]
+id    = "tourner"
+title = "ch1.turn.title"
+text  = "ch1.turn.text"
+focus = ["edit.viewport"]
+hint  = "ch1.turn.hint"
+check = [{ label = "ch1.turn.orbit", camera_orbited = true }, { label = "ch1.turn.pan", camera_panned = true }, { label = "ch1.turn.zoom", camera_zoomed = true }]
+
+[[step]]
+id     = "selectionner"
+title  = "ch1.pick.title"
+text   = "ch1.pick.text"
+focus  = ["edit.viewport"]
+hint   = "ch1.pick.hint"
+check  = [{ label = "ch1.pick.check", selected = 1 }]
+
+[[step]]
+id     = "vue"
+title  = "ch1.view.title"
+text   = "ch1.view.text"
+bubble  = { anchor = "edit.viewport", text = "ch1.view.bubble" }
+check  = [{ label = "ch1.view.check", key_pressed = "F" }]

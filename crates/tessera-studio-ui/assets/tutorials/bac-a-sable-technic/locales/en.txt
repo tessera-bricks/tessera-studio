@@ -1,0 +1,145 @@
+tuto.title = Technic sandbox
+tuto.summary = Learn the view and the tools on an empty model, then build a gantry step by step.
+ch1.title = Discover the view
+ch2.title = Build the target
+
+ch1.add.title = Add a first part
+ch1.add.text = The model is empty. Open the Parts panel, look for brick 3001 (Brick 2 x 4) and click it: it is added to the model.
+ch1.add.hint = Type 3001 in the Parts panel's search, then click the row.
+ch1.add.bubble = Brick category
+ch1.add.check = Add a 3001 brick
+ch1.turn.title = Look around
+ch1.turn.text = Three gestures move the view: left drag on the background turns around the model, right drag pans, the wheel zooms.
+ch1.turn.hint = Press on the grey background, not on a part, then drag. Each gesture ticks when done.
+ch1.turn.orbit = Left drag: turn
+ch1.turn.pan = Right drag: pan the view
+ch1.turn.zoom = Wheel: zoom
+ch1.pick.title = Pick a part
+ch1.pick.text = Click a part: it is selected and its properties show on the right.
+ch1.pick.hint = Any part will do: click the brick you have just put down.
+ch1.pick.check = Select one part
+ch1.view.title = Frame the model
+ch1.view.text = F frames the selection, Shift + F frames the whole model. Use it whenever you lose your way.
+ch1.view.bubble = Press F with the pointer over the view
+ch1.view.check = Press F
+
+ch2.plate.title = The base plate
+ch2.plate.text = The grey ghost part shows where each part of the gantry goes. Start with the ground: add a plate 3020 (Plate 2 x 4) from the Parts panel, and put it on the ground.
+ch2.plate.hint = Search 3020 in the Parts panel, then click the line: the part is added to the model.
+ch2.plate.check = Add the plate 3020
+ch2.bricks.title = Two Technic bricks
+ch2.bricks.text = Put a 1 x 4 Technic brick (3701) on the plate, studs up, then duplicate it: hold Alt (⌥) and drag the brick to drop a copy beside it, holes lined up.
+ch2.bricks.hint = Alt (⌥) + drag the brick: a copy comes with the cursor. Click to put it down.
+ch2.bricks.check = Put down a 3701 brick
+ch2.beam.title = The beam
+ch2.beam.text = Put the 32316 beam (Beam 1 x 5) on the pins that stick out, against the front of the bricks: its holes slide onto them. If it did not fit well, drag it while holding Cmd (⌘) to unplug it. And if you drag it by aiming at one of its holes, that hole is the one that snaps.
+ch2.beam.hint = R turns the selection a quarter turn: lay the beam down, then stand it up. It snaps onto the pins; Cmd (⌘) + drag frees it.
+ch2.beam.check = Add the beam 32316
+ch2.pins.title = Two long pins
+ch2.pins.text = Two 6558 pins go through the bricks by the holes: thread them into the holes that line up. They stick out in front, where the beam will go.
+ch2.pins.hint = A pin brought near a hole snaps in when it fits.
+ch2.pins.check = Add two pins 6558
+ch2.axle.title = The axle
+ch2.axle.text = The 3705 axle goes through the middle hole of the beam. Once in the hole, push it in with the arrow keys: each press moves it one notch, until it sticks out the other side. The arrows act on the selected part.
+ch2.axle.hint = Drag it onto the middle hole: it clicks in. Then the arrows push it in (⌥ + arrows: up and down).
+ch2.axle.check = Add the axle 3705
+ch2.gear.title = The gear
+ch2.gear.text = The 8-tooth gear 3647 turns on the axle: put it on the end that sticks out.
+ch2.gear.hint = Drag it over the axle: it is caught when it is centred.
+ch2.gear.check = Add the gear 3647
+
+ch3.title = Snapping together
+ch4.title = The building instructions
+ch5.title = Cameras and animation
+
+ch3.brick.title = A Technic brick
+ch3.brick.text = Add a Technic brick 1 x 4 (3701) from the Parts panel: it lands on the ground, studs up.
+ch3.brick.hint = Type 3701 in the Parts panel's search, click the row, then put the part down in the view with a click.
+ch3.brick.check = Add the 3701 brick
+ch3.beam.title = The beam, hole to hole
+ch3.beam.text = Add a 32316 beam and bring it close to the brick, one of its holes near a hole of the brick: they line up by themselves, no need to turn snapping off.
+ch3.beam.hint = Hold the beam in hand (the ghost) and slide it along the brick, its holes facing the brick's, then click.
+ch3.beam.check = Add the 32316 beam
+ch3.pin.title = The pin
+ch3.pin.text = Add a 6558 pin and slide it onto a hole that lines up: it goes in and through the brick and the beam.
+ch3.pin.hint = Bring the pin close to the hole: a ring shows the hole that takes it; Alt makes it go in by the other face.
+ch3.pin.check = Add the 6558 pin
+ch3.free.title = Without snapping
+ch3.free.text = When snapping is in the way, hold Cmd while moving a part: it goes where you put it. The Stud, Plate and Free buttons of the toolbar set the grid.
+ch3.free.hint = Try it: move the beam holding Cmd, then without.
+
+ch4.mode.title = Open the notice
+ch4.mode.text = The notice is made in its own mode. Pick Notice in the mode selector, at the top. This chapter opens a finished gantry: a notice needs a model with parts and steps.
+ch4.mode.hint = The Viewer / Edit / Notice selector is in the middle of the top bar.
+ch4.mode.check = Switch to Notice mode
+ch4.pages.title = The pages
+ch4.pages.text = The notice takes the model's building steps: one page per step, with the list of the parts to put down. The pages are set in the window's panels.
+ch4.cover.title = The cover page
+ch4.cover.text = On the cover page, turn the model the way you want it to show (drag in the preview), then pick a scene for the page. It comes in two styles: Classic or Full frame.
+ch4.export.title = Export
+ch4.export.text = When the notice is ready, export it from the File menu to print or share it.
+
+ch5.mode.title = Open the Viewer
+ch5.mode.text = Shooting cameras and the animation are set in the Viewer. Pick Viewer in the mode selector, at the top.
+ch5.mode.hint = The Viewer / Edit / Notice selector is in the middle of the top bar.
+ch5.mode.check = Switch to Viewer mode
+ch5.cameras.title = Add a camera
+ch5.cameras.text = A shot is a camera put where you want it. Set the view, then add a camera in the Cameras panel: it stores that point of view.
+ch5.timeline.title = Open the timeline
+ch5.timeline.text = Open the Timeline panel (Window menu), then turn the recorder on: the keyframe button. Every change you make then writes into the animation.
+ch5.export.title = Export the animation
+ch5.export.text = From the File menu, export the animation or the shots as images or video.
+
+ch6.title = Draw a 2 × 4 brick
+ch6.vues.title = Set up the bench
+ch6.vues.text = We will draw the 2 × 4 brick (part 3001) by tracing its faces. In the part editor, choose "New part", then the "2 x 2" layout at the top right of the view.\nThe pictures laid on the views are there to trace over. Units: 20 between two studs, 24 high, Y points down (the top is at y = 0).
+ch6.vues.check = Switch to the 2 x 2 layout
+ch6.dessus.title = The top
+ch6.dessus.text = Quad tool (Q), in the Top view: click the four corners of the 80 × 40 rectangle, following the picture. The rulers and the label by the pointer give x and z.
+ch6.dessus.hint = Click a corner, then type 80 and Enter, then 40 and Enter; Shift keeps right angles. The corners are at x = ±40 and z = ±20.
+ch6.dessus.check = Draw the 80 × 40 rectangle
+ch6.face.title = Front and back
+ch6.face.text = In the Front view, draw a quad: click the two top corners first (they are caught), then the two bottom ones at y = 24.\nFor the back face, select it and Shift + click "Mirror Z" in Properties.
+ch6.face.hint = Starting from an existing corner sets the depth of the face. Escape leaves the tool to select.
+ch6.face.check = Front and back faces, 24 high
+ch6.cotes.title = The two sides
+ch6.cotes.text = Same in the Right view (x = 40), then Shift + click "Mirror X" for the left side. Check the result in the free view.
+ch6.cotes.hint = The menu at the bottom of each view shows Left, Back or Bottom.
+ch6.cotes.check = Left and right sides
+ch6.tenons.title = The eight studs
+ch6.tenons.text = In the "Sub-file" panel, search for exactly "stud.dat" (to avoid the other results), pick it, then "Place at cursor". In the Top view, place them on the circles of the picture (Shift + click to go on).\nThey are 20 apart, 10 from the edges.
+ch6.tenons.hint = x = -30, -10, 10, 30 and z = -10, 10. The dashed guides show the alignment. You can also correct the position in Properties.
+ch6.tenons.check = Studs in place
+ch6.tubes.title = The three tubes
+ch6.tubes.text = Search for exactly "stud4.dat" in the Sub-file panel and place three in the Bottom view, on the circles (x = -20, 0, 20, z = 0). Then, for each, set in Properties: position y = 4, scale y = -5.
+ch6.tubes.hint = The tube is 4 high: a scale of 5 makes it 20, from the ceiling to the bottom of the brick. The minus sign points it down.
+ch6.tubes.check = Tubes placed and set
+ch6.aretes.title = The edges
+ch6.aretes.text = In "Operations", run Edger2 on the whole file and apply: it draws the edges between the faces.
+ch6.aretes.hint = The preview shows in green what will be added. Add an edge by hand with the Line tool (L) if needed.
+ch6.aretes.check = Edges drawn
+ch6.entete.title = The header
+ch6.entete.text = Open the "Header" panel: description (Brick 2 x 4), file name, author, type and licence.
+ch6.verifier.title = Check and save
+ch6.verifier.text = BFC (Back Face Culling) draws only one side of each face: green is the side seen from the outside, red the side seen from the inside. Run "Make faces agree": every face is turned so its green side is outside. Look in BFC mode: everything must be green from the outside. "Check all" must report nothing. Save with ⌘S.
+ch6.coque.title = The inside: a shell
+ch6.coque.text = The brick is hollow, 4 thick. In "Operations", open "Shell…": thickness 4, direction Inward, scope "File". The preview shows the inside and the bottom rim in green. Apply.
+ch6.coque.hint = The five outer faces must be there: the shell is worked out from them. The bottom stays open.
+ch6.coque.check = Inside and rim made
+ch2.bricks.dup = Duplicate it (Alt + drag)
+ch3.turn.title = Pivot the beam
+ch3.turn.text = A beam held by a single pin pivots around it. Select the beam and turn it with R (a quarter turn per press), or drag it: it turns about the pin.
+ch3.turn.hint = R turns the selection. When you drag the beam, the pivot stays on the pin.
+ch4.camera.title = A camera for the notice
+ch4.camera.text = A picture in the notice comes from a shot camera. Go back to the Viewer, set the view as you like and add a camera (Cameras panel), then return to the Notice.
+ch4.camera.hint = The mode selector at the top lets you go back and forth without losing anything.
+ch4.custom.title = A custom page
+ch4.custom.text = Add a custom page right after the cover. Put three blocks on it: a text block, a "2 steps" block in Clay mode (the model in grey) and an image block showing the camera you just created.
+ch4.custom.hint = The "Add a page" button is in the page list; each block is chosen in the page settings.
+ch5.cameras.hint = Orbit: left drag; pan: right drag; zoom: wheel.
+ch5.timeline.hint = The recorder is the small round button next to the playback controls.
+ch5.key.title = Write keyframes
+ch5.key.text = Move the cursor along the time axis, then move the camera: a keyframe is created by itself at that time. Do it again at another time.
+ch5.key.hint = Keyframes show as diamonds on the camera's track.
+ch5.play.title = Play the animation
+ch5.play.text = Go back to the start and press play (Space): the camera goes from one keyframe to the next, which is the interpolation.
