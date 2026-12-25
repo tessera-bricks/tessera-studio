@@ -98,6 +98,8 @@ pub struct ViewMode {
     thumb_pose: Option<tessera_player::archive::ThumbPose>,
     /// The view camera as it was before the thumbnail framing started, while the framing is on.
     thumb_saved: Option<Camera>,
+    /// The web build has chosen whether the montage is on (see `frame`): once per model.
+    montage_chosen: bool,
     /// While the picture is rendered: the camera to use instead of the view's.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     thumb_override: Option<Camera>,
@@ -624,7 +626,7 @@ impl ViewMode {
         }
         win.ui.state.step = info.step_count.max(1);
         win.ui.state.timeline.s.assembly.layout = Some(Self::assembly_layout(win, &loaded.model));
-        Ok(ViewMode { scene, loaded, split: None, start_split: false, start_timeline: false, pending_scene_text: None, part_pictures: Default::default(), pick: None, info, camera, view_rect: [0.0; 4], refit: true, mouse: PhysicalPosition::new(0.0, 0.0), drag: None, press: None, last_click: None, mods: ModifiersState::empty(), project: None, pending_scene: None, cli_stage: stage_arg.map(String::from), scene_path: None, model_path: None, draft: None, credits_for: None, pending_archive: None, archive_target: None, thumb_pose: None, thumb_saved: None, thumb_override: None, thumb_changed: false, #[cfg(not(target_arch = "wasm32"))] asked: Default::default() })
+        Ok(ViewMode { scene, loaded, split: None, start_split: false, start_timeline: false, pending_scene_text: None, part_pictures: Default::default(), pick: None, info, camera, view_rect: [0.0; 4], refit: true, mouse: PhysicalPosition::new(0.0, 0.0), drag: None, press: None, last_click: None, mods: ModifiersState::empty(), project: None, pending_scene: None, cli_stage: stage_arg.map(String::from), scene_path: None, model_path: None, draft: None, credits_for: None, pending_archive: None, archive_target: None, thumb_pose: None, thumb_saved: None, montage_chosen: false, thumb_override: None, thumb_changed: false, #[cfg(not(target_arch = "wasm32"))] asked: Default::default() })
     }
 
     /// Highlights what is selected (`ids`: parts, sub-models or lines of the tree) and takes `hidden` out (`ids`
@@ -857,6 +859,12 @@ impl ViewMode {
             None => vec![&self.scene],
         };
         let input = tessera_player::frame::FrameInput { ctx, scenes: &scenes, backdrop, view_rect: vp, model: &self.info.name, background: BACKGROUND };
+        // In the browser a model that has cuts opens in the montage: paused or playing, the view looks through the camera the cuts
+        // choose, with the same frame (else playing jumps from the free view to the 16:9 frame of the shooting camera).
+        if cfg!(target_arch = "wasm32") && !self.montage_chosen && !st.timeline.s.tl.cuts.is_empty() {
+            self.montage_chosen = true;
+            st.view.montage = true;
+        }
         st.timeline.s.montage = st.view.montage;
         w.renderer.set_look(tessera_render::Look::from_number(st.timeline.s.extras.model.look));
         w.renderer.set_clay_color(tessera_studio_ui::model_panels::clay_color(&w.ui.ctx));
