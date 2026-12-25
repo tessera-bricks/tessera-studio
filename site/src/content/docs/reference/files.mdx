@@ -1,0 +1,55 @@
+---
+title: "Files and folders"
+description: "What Tessera reads and writes, and where."
+sidebar:
+  order: 2
+---
+import OS from '../../../components/OS.astro';
+import Platform from '../../../components/Platform.astro';
+
+Every important file is written next to its destination, then renamed over the old one: a save that fails leaves the previous version untouched. A link is followed; a read-only file is refused.
+
+## Models
+
+The `.ldr`, `.mpd` and `.dat` formats, as LDraw defines them. Next to a model, with the same name:
+
+| File | Holds |
+|---|---|
+| `<name>.notice.json` | The settings of the building instructions |
+| `<name>.stock.csv` | The parts to build with |
+| `<name>.stock-links.txt` | The library part that matches each unknown line of the stock |
+
+A scene (setting, cameras, animation) is a `.json` file; the pictures of its backgrounds are in the same folder.
+
+## `.tsra` archives
+
+An archive holds a model and, as you choose, its setting, cameras, animation, instructions, stock and pictures.
+
+The Studio works on a copy of the model in the system's temporary folder (`tessera-archives/`) and rewrites the archive when you save. The instruction settings changed there are kept when the same archive is reopened, as long as the instructions of the archive itself do not change.
+
+## The user's folder
+
+Where the Studio keeps its own files:
+
+<OS>
+  <Fragment slot="macos">`~/Library/Application Support/Tessera`</Fragment>
+  <Fragment slot="windows">`%APPDATA%\Tessera`</Fragment>
+  <Fragment slot="linux">`~/.config/tessera` (or `$XDG_CONFIG_HOME/tessera`)</Fragment>
+</OS>
+
+The `TESSERA_CONFIG_DIR` variable replaces it on every platform.
+
+| File | Holds |
+|---|---|
+| `settings.txt` | The preferences |
+| `layout-<mode>.txt` | The place of the panels |
+| `mcp-token` | The token of the MCP server over HTTP |
+| `ldraw/` | The library installed by Tessera |
+
+<Platform os="macos">
+Preview pictures for Quick Look are kept in `~/Library/Caches/Tessera/thumbnails`; `TESSERA_NO_THUMBNAILS` switches them off. (Elsewhere the cache folder is `~/.cache/tessera/thumbnails`.)
+</Platform>
+
+## Output
+
+Captures and sequences go to `tessera-shots/`, under the working folder. When the application is opened from the Finder, there is no working folder: they go to `~/Pictures/Tessera`.

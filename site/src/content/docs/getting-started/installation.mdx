@@ -1,0 +1,61 @@
+---
+title: "Installation"
+description: "Install Tessera Studio on macOS, Windows or Linux, and open your files."
+sidebar:
+  order: 1
+---
+import OS from '../../../components/OS.astro';
+import Platform from '../../../components/Platform.astro';
+
+:::note
+Downloads are published as GitHub releases: [latest release](https://github.com/tessera-bricks/tessera-studio/releases/latest) (macOS disk image, Windows archive, Linux archive).
+:::
+
+## Install
+
+<OS>
+  <Fragment slot="macos">
+    Open the disk image and drag the application to `/Applications`. Double-click opens a file in the Studio, one window per file. The application opened alone shows the start screen.
+
+    It recognises two families of files in the Finder:
+
+    - **`.tsra`** compositions: a model with its setting, cameras and animation;
+    - **`.mpd`** and **`.ldr`** models. If another LDraw program is installed, it stays the default program for these models.
+  </Fragment>
+  <Fragment slot="windows">
+    Unpack the Windows archive anywhere and run `tessera-studio.exe`. To open a file with it, use **Open with…** on a `.tsra`, `.mpd` or `.ldr` file.
+  </Fragment>
+  <Fragment slot="linux">
+    Unpack the Linux archive and run `tessera-studio`:
+
+    ```sh
+    tar xzf tessera-studio-linux.tar.gz
+    ./tessera-studio/tessera-studio
+    ```
+  </Fragment>
+</OS>
+
+The first start asks for an [LDraw library](/tessera-studio/getting-started/ldraw-library/).
+
+## Preview in the Finder
+
+<Platform os="macos">
+The space bar shows a presentation page without starting the program (Quick Look):
+
+- for a `.tsra`: its picture, what it holds, the cameras and the animation;
+- for an `.mpd`: the name, the author, the sub-models, the parts and the steps.
+
+<img src="/tessera-studio/img/shots/en/quicklook.png" alt="Quick Look of a .tsra in the Finder: picture, cameras, animation" width="450" style="display:block;margin:1rem auto;border-radius:1rem;box-shadow:0 12px 40px rgb(0 0 0 / .45);max-width:100%;height:auto" />
+
+The 3D picture of a model is prepared by the Studio the first time it opens it. To prepare those of a folder in advance: `tessera-studio thumbnail <model|folder>` (see the [command line](/tessera-studio/reference/command-line/)). A `.tsra` saved with **File › Save as** holds a picture of the 3D view.
+
+If the icons do not change after an installation, the Finder may keep the old generic ones. Empty its cache:
+
+```sh
+sudo rm -rf /Library/Caches/com.apple.iconservices.store; killall Dock Finder
+```
+</Platform>
+
+## Without installing
+
+The Studio also runs in a [web page](/tessera-studio/reference/web-studio/), with the same modes (without the MCP server and the system dialogs).

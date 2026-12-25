@@ -1,0 +1,23 @@
+---
+// A block that only concerns one platform (a Quick Look preview, a Finder icon cache): a labelled bar on its left.
+import OsIcon from './OsIcon.astro';
+const { os, label } = Astro.props;
+const names = { macos: 'macOS', windows: 'Windows', linux: 'Linux' };
+const lang = Astro.currentLocale === 'fr';
+const only = label ?? `${names[os]} ${lang ? 'seulement' : 'only'}`;
+---
+<aside class="platform" data-for={os}>
+  <div class="tag"><OsIcon os={os} size={14} /><span>{only}</span></div>
+  <div class="body sl-markdown-content"><slot /></div>
+</aside>
+
+<style is:global>
+  .platform { margin-block: 1.25rem; border: 1px solid var(--sl-color-gray-5); border-left: 4px solid var(--sl-color-accent); border-radius: .5rem; background: var(--sl-color-bg-nav); }
+  .platform .tag { display: inline-flex; align-items: center; gap: .4rem; margin: .6rem 0 0 1rem; padding: .15rem .6rem; border-radius: 99px; font-size: var(--sl-text-xs); font-weight: 700; letter-spacing: .02em;
+    text-transform: uppercase; color: var(--sl-color-accent); background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent); }
+  .platform .body { padding: 0 1rem 1rem; }
+  .platform .body > :first-child { margin-top: .6rem; }
+  .platform .body > :last-child { margin-bottom: 0; }
+  /* the platform of the reader: another platform's block is toned down, not hidden */
+  html[data-os='macos'] .platform:not([data-for='macos']), html[data-os='windows'] .platform:not([data-for='windows']), html[data-os='linux'] .platform:not([data-for='linux']) { opacity: .72; }
+</style>

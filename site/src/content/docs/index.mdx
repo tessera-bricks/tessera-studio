@@ -1,0 +1,49 @@
+---
+title: "Tessera Studio"
+description: "The editor of the Tessera suite: view, build, edit and document brick models, on the desktop and in the browser."
+template: splash
+hero:
+  image:
+    html: '<figure class="shot"><button type="button" class="shot-open" aria-label="Tessera Studio in Viewer mode: a Defender model in a desert setting, with the Setting panel open"><img src="/tessera-studio/img/studio-viewer.jpg" alt="Tessera Studio in Viewer mode: a Defender model in a desert setting, with the Setting panel open" width="2600" height="1632" loading="eager"><span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span></button><dialog class="shot-dialog"><form method="dialog"><button class="shot-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><img data-src="/tessera-studio/img/studio-viewer.jpg" alt="Tessera Studio in Viewer mode: a Defender model in a desert setting, with the Setting panel open"></dialog></figure>'
+  tagline: View, build, edit and document brick models. One program, on the desktop and in your browser.
+  actions:
+    - text: Install
+      link: /tessera-studio/getting-started/installation/
+      icon: right-arrow
+    - text: Documentation
+      link: /tessera-studio/getting-started/first-model/
+      icon: open-book
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Tessera Studio reads and writes the [LDraw](https://www.ldraw.org) formats (`.ldr`, `.mpd`, `.dat`). It has four working modes, in one window.
+
+<CardGrid>
+  <Card title="Viewer" icon="rocket">
+    Look at a model step by step, in a setting, with shooting cameras, a timeline and an assembly animation.
+    [Navigation and steps](/tessera-studio/viewer/navigation/)
+  </Card>
+  <Card title="Model editor" icon="pencil">
+    Build a model part by part: studs that snap, colours, sub-models, a quality check.
+    [Placing parts](/tessera-studio/model-editor/parts/)
+  </Card>
+  <Card title="Part editor" icon="setting">
+    Edit a part line by line, with guides, mesh tools and the checks of a library part.
+    [Drawing a part](/tessera-studio/part-editor/drawing/)
+  </Card>
+  <Card title="Instructions" icon="document">
+    Lay out building instructions as pages, and export them as PDF or PNG.
+    [Pages and steps](/tessera-studio/instructions/pages/)
+  </Card>
+</CardGrid>
+
+## Where to go next
+
+- New here: [install the application](/tessera-studio/getting-started/installation/) and [open a first model](/tessera-studio/getting-started/first-model/).
+- Looking for a gesture: the [keyboard shortcuts](/tessera-studio/reference/shortcuts/).
+- From a terminal or an assistant: the [command line](/tessera-studio/reference/command-line/) and [MCP](/tessera-studio/reference/mcp/).
+- Embedding a model in a web page: that is the [Tessera Engine viewer](/tessera-engine/), not the Studio.
+- How it is built: the [developer documentation](/tessera-studio/developer/).

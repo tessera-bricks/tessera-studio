@@ -1,0 +1,97 @@
+---
+title: "Driving the Studio with MCP"
+description: "Let an assistant (Claude Code…) drive the Studio: scene, animation, model, instructions, captures."
+sidebar:
+  order: 4
+---
+import PanelMock from '../../../components/PanelMock.astro';
+
+An MCP-compatible assistant can set up a scene, animate it, edit the model, lay out the instructions and look at the result. This exists **in the desktop application only** (not in the web version).
+
+## Enable the server
+
+1. Open the **Help** menu, then **MCP server…**.
+2. Switch the toggle on: the state becomes **Listening**.
+3. Click **Copy the command** and paste it in a terminal: the assistant now knows the Studio.
+
+<PanelMock id="mcp-menu" items={["<strong>MCP server…</strong>: opens the server window. It is in the Help menu, in all three modes."]}>
+<div class="pm-row" style="gap:.1rem;padding:.45rem .4rem;background:#16171b;border-radius:8px 8px 0 0"><span class="pm-btn" style="padding:.2rem .4rem;background:transparent;">File</span><span class="pm-btn" style="padding:.2rem .4rem;background:transparent;">Edit</span><span class="pm-btn" style="padding:.2rem .4rem;background:transparent;">View</span><span class="pm-btn" style="padding:.2rem .4rem;background:transparent;">Tools</span><span class="pm-btn" style="padding:.2rem .4rem;background:transparent;background:#3b3223;color:#f6b73c">Help</span></div><div class="pm-body" style="gap:.15rem"><div class="pm-li" style="padding:.35rem .6rem"><span class="pm-grow">Tutorial…</span></div><div class="pm-li" style="padding:.35rem .6rem"><span class="pm-grow">Keyboard shortcuts</span></div><div class="pm-li" style="background:#3b3223;box-shadow:inset 0 0 0 1.5px #f6b73c;padding:.35rem .6rem"><span class="pm-grow">MCP server…</span><i class="pin" data-n="1"></i></div><div class="pm-li" style="padding:.35rem .6rem"><span class="pm-grow">Logs…</span></div><div style="height:1px;background:#353842"></div><div class="pm-li" style="padding:.35rem .6rem"><span class="pm-grow">Report a problem…</span><span class="pm-sec pm-small">Alt+Cmd+B</span></div><div class="pm-li" style="padding:.35rem .6rem"><span class="pm-grow">About Tessera</span></div></div>
+</PanelMock>
+
+### The window
+
+<PanelMock id="mcp-window" items={["<strong>State and switch</strong>: “Listening” with the address, or “Stopped”, and when the last call happened. The switch starts and stops the server.", "<strong>The switch</strong>: on, the server listens on <code>127.0.0.1</code> at the port below; off, nothing is open.", "<strong>Tabs</strong>: <strong>Connection</strong> (this one), <strong>Folders</strong> and <strong>Activity</strong>.", "<strong>Assistant</strong>: <strong>Claude Code</strong> gives a command to paste in a terminal; <strong>Other (JSON)</strong> gives the configuration to put in the file of another assistant.", "<strong>Port</strong>: 7878 by default. It can be changed while the server is stopped.", "<strong>The command</strong> to give the assistant. The token is shown by its two ends only; the copy button copies it whole.", "<strong>Copy the command</strong>: puts the full command, with the whole token, in the clipboard.", "<strong>Token</strong>: the secret that lets an assistant in, shown by its ends.", "<strong>Show, Copy, New token</strong>: reveal the whole token, copy it, or make a new one (the old one stops working at once).", "<strong>Start the server when the studio opens</strong>: the server comes back at every launch.", "<strong>A reminder</strong>: the token gives access to this studio; do not share it."]}>
+<div class="pm-head"><b style="text-align:center">MCP server</b><i class="ic x"></i></div><div class="pm-body"><div class="pm-row sb"><span><span class="pm-sw" style="display:inline-block;border-radius:50%;vertical-align:-2px;margin-right:.5rem!important"></span>Stopped<i class="pin" data-n="1"></i></span><span class="pm-tg"><i class="sw"></i><i class="pin" data-n="2"></i></span></div><span class="pm-sec pm-small">An assistant (Claude Code...) drives this window. It listens on 127.0.0.1 only.</span><div class="pm-seg"><span class="on">Connection</span><span>Folders</span><span>Activity</span></div><i class="pin" data-n="3"></i><div class="pm-row"><span class="pm-sec">Assistant</span><span class="pm-field">Claude Code ▾</span><i class="pin" data-n="4"></i><span class="pm-sec">Port</span><span class="pm-field">7878</span><i class="pin" data-n="5"></i></div><div class="pm-code" style="white-space:normal"><span style="white-space:normal;word-break:break-all">claude mcp add --transport http tessera http://127.0.0.1:7878/mcp --header "Authorization: Bearer 3f743625…90aa"</span></div><i class="pin" data-n="6"></i><div class="pm-row"><span class="pm-btn go">Copy the command</span><i class="pin" data-n="7"></i></div><span class="pm-label">Token</span><div class="pm-row"><span class="pm-field">3f743625…90aa</span><i class="pin" data-n="8"></i></div><div class="pm-row"><span class="pm-btn">Show</span><span class="pm-btn">Copy</span><span class="pm-btn">New token</span><i class="pin" data-n="9"></i></div><div class="pm-tg"><span>Start the server when the studio opens</span><i class="sw"></i><i class="pin" data-n="10"></i></div><span class="pm-small" style="color:#f6b73c!important">The token gives access to this studio: do not share it.</span><i class="pin" data-n="11"></i><div class="pm-row" style="justify-content:flex-end"><span class="pm-btn go">Close</span></div></div>
+</PanelMock>
+
+The texts of the window follow the language of the application. It is drawn in HTML from the code, in English.
+
+### The Folders and Activity tabs
+
+<PanelMock id="mcp-folders" items={["<strong>Folder of the open model</strong>: always readable, never removable.", "<strong>An added folder</strong>: readable, or readable and writable (drop-down); the cross removes it.", "<strong>Add a folder</strong>: opens the system folder picker."]}>
+<div class="pm-head"><b>Folders</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-row sb"><span class="pm-sec">Folder of the open model</span><span class="pm-sec pm-small">Read</span><i class="pin" data-n="1"></i></div><div class="pm-li"><span class="pm-grow pm-small" style="font-family:ui-monospace,monospace">&#126;/Lego/models</span><span class="pm-field" style="min-width:5.5rem">Read and write</span><span class="pm-sec">×</span><i class="pin" data-n="2"></i></div><div class="pm-li"><span class="pm-grow pm-small" style="font-family:ui-monospace,monospace">&#126;/Lego/references</span><span class="pm-field" style="min-width:5.5rem">Read</span><span class="pm-sec">×</span></div><div class="pm-btn">+ Add a folder<i class="pin" data-n="3"></i></div><span class="pm-sec pm-small">The folder of the open model can always be read. Writing: .json files and images only.</span></div>
+</PanelMock>
+
+<PanelMock id="mcp-activity" items={["<strong>The last calls</strong> of the assistant, with their time; a warning is orange, an error red.", "<strong>Open mcp.log</strong>: opens the full log in the system."]}>
+<div class="pm-head"><b>Activity</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-box" style="display:grid;gap:.4rem;padding:.5rem"><div class="pm-row" style="justify-content:flex-start;text-align:left"><span class="pm-sec pm-small" style="font-family:ui-monospace,monospace;flex:none">14:02:11</span><span class="pm-small" style="text-align:left;">set_params  stage_preset=jungle</span></div><div class="pm-row" style="justify-content:flex-start;text-align:left"><span class="pm-sec pm-small" style="font-family:ui-monospace,monospace;flex:none">14:02:12</span><span class="pm-small" style="text-align:left;">capture  camera=1</span></div><div class="pm-row" style="justify-content:flex-start;text-align:left"><span class="pm-sec pm-small" style="font-family:ui-monospace,monospace;flex:none">14:02:40</span><span class="pm-small" style="text-align:left;color:#ff9f40">edit_list  (not in this mode)</span></div><i class="pin" data-n="1"></i></div><div class="pm-btn">Open mcp.log<i class="pin" data-n="2"></i></div><span class="pm-sec pm-small">Example calls.</span></div>
+</PanelMock>
+
+:::caution[To check in the application]
+The Folders and Activity tabs are drawn from the code (the Connection window is drawn from a real screenshot). The example values are made up.
+:::
+
+### Other assistants
+
+With **Other (JSON)**, the window gives the configuration to put in the assistant's file:
+
+```json
+{"mcpServers":{"tessera":{"type":"http","url":"http://127.0.0.1:7878/mcp","headers":{"Authorization":"Bearer <token>"}}}}
+```
+
+For Claude Code, the command looks like:
+
+```sh
+claude mcp add --transport http tessera http://127.0.0.1:7878/mcp \
+  --header "Authorization: Bearer <token>"
+```
+
+### From the command line
+
+Two other ways to connect, without the window.
+
+| Option | Use |
+|---|---|
+| `--mcp` | Over standard input and output: the assistant starts the Studio itself and talks to it through a pipe. Nothing to protect. |
+| `--mcp-http [--mcp-port N]` | Over HTTP on `127.0.0.1` (port 7878 by default): the assistant connects to the Studio that is already open. |
+
+### Security
+
+- The server only listens on `127.0.0.1`.
+- Every request must carry `Authorization: Bearer <token>`. The token gives access to your Studio: do not share it. A button makes a new one.
+- A request that carries an `Origin` header (so coming from a web page) is refused, as is a `Host` that is not a local name.
+
+## What the assistant can touch
+
+- It **reads** the folder of the open model and the folders given by `--mcp-read` (or added in the *Folders* tab of the MCP window).
+- It **writes** only in the folders given by `--mcp-write`; if there are none, in `tessera-shots/`. Only `.json` files and pictures are accepted.
+
+A path that leaves these folders is refused, even through a symbolic link. The *Activity* tab shows the last calls; the full log is `mcp.log`.
+
+## Tools
+
+The mode on screen is the one that answers.
+
+| Group | Tools |
+|---|---|
+| State and parameters | `app_state`, `list_params`, `get_params`, `set_params`, `stage_preset` |
+| Cameras | `add_camera`, `update_camera`, `remove_camera`, `look_through` |
+| Animation | `set_key`, `remove_key`, `set_formula`, `add_cut`, `clear_timeline`, `set_timeline`, `set_time` |
+| Pictures | `capture`, `contact_sheet`, `render_sequence` |
+| Scene files | `save_scene`, `load_scene` |
+| Model editor | `edit_list`, `edit_select`, `edit_move`, `edit_rotate`, `edit_place`, `edit_add`, `edit_color`, `edit_delete`, `edit_duplicate`, `edit_clipboard`, `edit_step`, `edit_visibility`, `edit_open_file`, `edit_history`, `edit_options`, `edit_find_parts`, `edit_view`, `edit_save` |
+| Instructions | `notice_page_add`, `notice_page_remove`, `notice_block_set`, `notice_block_remove`, `notice_show_page`, `notice_export_pdf`, `notice_save` |
+
+- The **Viewer** accepts every tool except `edit_` and `notice_`.
+- The **model editor** accepts the `edit_` tools, plus `app_state` and `capture`.
+- The **Instructions** accept the `notice_` tools, plus `app_state` and `capture` (with the `page` parameter).
+- The part editor cannot be driven yet.

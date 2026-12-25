@@ -2,6 +2,9 @@ name: Documentation site and web Studio
 
 # Publishes at https://tessera-bricks.github.io/tessera-studio/ : the documentation (site/) and, under app/,
 # the web Studio, which reads the LDraw library from https://tessera-bricks.github.io/tessera-ldraw/.
+# The online demo is switched off until the library has a host that can serve it (GitHub Pages answers 429 to the thousands of
+# requests a model needs): set WEB_STUDIO to 'true' to build and publish it again (and rename site/src/pages/_try.astro and
+# fr/_try.astro to try.astro, the /try/ page).
 on:
   push:
     branches: [main]
@@ -16,6 +19,9 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
+
+env:
+  WEB_STUDIO: 'false'
 
 jobs:
   deploy:
@@ -41,28 +47,34 @@ jobs:
           npm run build
         env:
           ASTRO_TELEMETRY_DISABLED: 1
-      - uses: dtolnay/rust-toolchain@stable
+      - if: env.WEB_STUDIO == 'true'
+        uses: dtolnay/rust-toolchain@stable
         with: { targets: wasm32-unknown-unknown }
-      - uses: actions/cache@v4
+      - if: env.WEB_STUDIO == 'true'
+        uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
             tessera-studio/target
           key: studio-web-${{ hashFiles('tessera-studio/Cargo.lock') }}
-      - name: Read the wasm-bindgen version
+      - if: env.WEB_STUDIO == 'true'
+        name: Read the wasm-bindgen version
         id: wb
         working-directory: tessera-studio
         run: echo "version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | sed -n 's/^version = "\(.*\)"/\1/p')" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
+      - if: env.WEB_STUDIO == 'true'
+        uses: actions/cache@v4
         id: wbcli
         with:
           path: ~/.cargo/bin/wasm-bindgen
           key: wasm-bindgen-cli-${{ steps.wb.outputs.version }}
-      - if: steps.wbcli.outputs.cache-hit != 'true'
+      - if: env.WEB_STUDIO == 'true' && steps.wbcli.outputs.cache-hit != 'true'
         run: cargo install wasm-bindgen-cli --version "${{ steps.wb.outputs.version }}" --locked
-      - run: sudo apt-get update && sudo apt-get install -y binaryen
-      - name: Web Studio
+      - if: env.WEB_STUDIO == 'true'
+        run: sudo apt-get update && sudo apt-get install -y binaryen
+      - if: env.WEB_STUDIO == 'true'
+        name: Web Studio
         working-directory: tessera-studio
         run: |
           web/build.sh --ldraw-url https://tessera-bricks.github.io/tessera-ldraw

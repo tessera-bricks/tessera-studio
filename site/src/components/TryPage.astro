@@ -1,0 +1,81 @@
+---
+// The full-screen demo: the web Studio in an iframe under a slim bar. Used by /try/ and /fr/try/.
+import '../styles/site.css';
+import logo from '../assets/logo.svg';
+const { lang = 'en' } = Astro.props;
+const fr = lang === 'fr';
+const t = fr
+  ? { title: 'Essayer Tessera Studio', docs: 'Documentation', tab: 'Nouvel onglet', full: 'Plein écran', loading: 'Chargement du Studio…', hint: 'Le Studio web demande un navigateur récent avec WebGPU (Chrome) ; Safari utilise WebGL2.', other: 'English', otherHref: '/tessera-studio/try/', home: '/tessera-studio/fr/', docsHref: '/tessera-studio/fr/getting-started/first-model/', model: 'Un Defender 42110 est ouvert : changez de mode en haut de la fenêtre.' }
+  : { title: 'Try Tessera Studio', docs: 'Documentation', tab: 'New tab', full: 'Full screen', loading: 'Loading the Studio…', hint: 'The web Studio needs a recent browser with WebGPU (Chrome); Safari uses WebGL2.', other: 'Français', otherHref: '/tessera-studio/fr/try/', home: '/tessera-studio/', docsHref: '/tessera-studio/getting-started/first-model/', model: 'A 42110 Defender is open: switch modes at the top of the window.' };
+// Where the web Studio is served: next to the documentation once published; PUBLIC_TESSERA_APP_URL in development (make app).
+const base = (import.meta.env.PUBLIC_TESSERA_APP_URL ?? '/tessera-studio/app/').replace(/\/?$/, '/');
+const src = `${base}studio.html?model=assets/models/42110_Range_Roger_Defender.tsra&mode=viewer&lang=${lang}&embed=1`;
+---
+<!doctype html>
+<html lang={lang} data-product="studio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <link rel="icon" href="/tessera-studio/favicon.png" />
+    <script is:inline>
+      // same theme choice as the documentation
+      (() => { let m; try { m = localStorage.getItem('starlight-theme'); } catch {} if (!m) m = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = m; })();
+    </script>
+  </head>
+  <body class="try">
+    <header class="try-bar">
+      <a class="brand" href={t.home}><img src={logo.src} alt="" width="28" height="28" /><span>Tessera Studio</span></a>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="model">{t.model}</span>
+      <span class="grow"></span>
+      <a class="btn" href={t.docsHref}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4 4.5 7 4.5 12 6c5-1.500 8-1.500 10-.5V19c-2-1-5-1-10 .5C7 18 4 18 2 19z M12 6v13.500"/></svg>
+        {t.docs}
+      </a>
+      <a class="btn" href={src} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        {t.tab}
+      </a>
+      <button class="btn primary" id="full" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+        {t.full}
+      </button>
+      <a class="btn quiet" href={t.otherHref}>{t.other}</a>
+    </header>
+    <main class="try-stage">
+      <div class="veil" id="veil"><div class="spin" aria-hidden="true"></div><p>{t.loading}</p><p class="hint">{t.hint}</p></div>
+      <iframe id="app" src={src} title="Tessera Studio" allow="fullscreen; clipboard-read; clipboard-write; gamepad" allowfullscreen></iframe>
+    </main>
+    <script is:inline>
+      const app = document.getElementById('app');
+      app.addEventListener('load', () => setTimeout(() => document.getElementById('veil').classList.add('gone'), 600));
+      document.getElementById('full').addEventListener('click', () => (app.requestFullscreen || app.webkitRequestFullscreen).call(app));
+    </script>
+  </body>
+</html>
+<style is:global>
+  body.try { margin: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--c-window); color: var(--t-soft); font-family: var(--sl-font); font-size: 14px; }
+  body.try::before { display: none; }
+  .try-bar { flex: none; display: flex; align-items: center; gap: .6rem; height: 3.1rem; padding-inline: .9rem; background: var(--c-bar); border-bottom: 1px solid var(--c-line-bar); }
+  .try-bar .brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--t-main); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+  .try-bar .brand img { display: block; }
+  .try-bar .sep { width: 1px; height: 1.4rem; background: var(--c-line-menu); }
+  .try-bar .model { color: var(--t-secondary); font-size: .85rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .try-bar .grow { flex: 1; }
+  .try-bar .btn { display: inline-flex; align-items: center; gap: .45rem; height: 2.1rem; padding: 0 .8rem; border-radius: var(--r-button); border: 1px solid var(--c-line-menu); background: var(--c-button); color: var(--t-main);
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .try-bar .btn:hover { background: var(--c-hover); }
+  .try-bar .btn.primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--t-on-accent); }
+  .try-bar .btn.primary:hover { background: color-mix(in srgb, var(--c-accent) 88%, white); }
+  .try-bar .btn.quiet { background: transparent; border-color: transparent; color: var(--t-secondary); }
+  .try-stage { position: relative; flex: 1; min-height: 0; background: #121317; }
+  .try-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #121317; }
+  .veil { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; background: var(--c-window); color: var(--t-soft); transition: opacity .35s; }
+  .veil.gone { opacity: 0; pointer-events: none; }
+  .veil .hint { max-width: 28rem; text-align: center; color: var(--t-secondary); font-size: .85rem; margin: 0; }
+  .veil p { margin: 0; }
+  .spin { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 3px solid var(--c-line-menu); border-top-color: var(--c-accent); animation: try-spin .9s linear infinite; }
+  @keyframes try-spin { to { transform: rotate(360deg); } }
+  @media (max-width: 52rem) { .try-bar .model, .try-bar .sep { display: none; } .try-bar .btn span { display: none; } }
+</style>

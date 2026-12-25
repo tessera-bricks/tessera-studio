@@ -1,0 +1,65 @@
+---
+title: "Part editor gestures and shortcuts"
+description: "Mouse and keyboard in the part editor."
+sidebar:
+  order: 5
+---
+import InViewer from '../../../components/InViewer.astro';
+
+Shortcuts use **Cmd** on macOS and **Ctrl** on Windows and Linux. **Help › Keyboard shortcuts** shows the same list in the application.
+
+## Mouse
+
+| Gesture | Effect |
+|---|---|
+| Left click | Pick a vertex, a line or a face |
+| Drag a vertex | Move it in the plane facing the camera, snapped to the grid |
+| Drag (right button) | Orbit |
+| Drag (middle button), **Shift + drag** (right button) | Pan the view |
+| Wheel | Zoom |
+
+## Editing
+
+| Keys | Effect |
+|---|---|
+| **Cmd / Ctrl + Z** / **Shift + Z** | Undo / redo |
+| **Cmd / Ctrl + A** | Select all |
+| **Cmd / Ctrl + C** / **X** / **V** | Copy / cut / paste |
+| **Cmd / Ctrl + D** | Duplicate |
+| **Del** | Delete |
+| **V** | Select |
+| **G** / **R** / **S** | Move / rotate / scale |
+| **L** / **T** / **Q** / **C** | Line / triangle / quad / circle |
+| **E** | Extrude |
+| **M** | Merge vertices |
+| **X** / **Shift + X** | Mirror / mirrored copy |
+| **0** / **1** / **2** / **3** / **4** | Pick: auto, vertex, edge, face, subpart |
+| Arrows | Nudge by one grid step |
+
+## Camera and view
+
+| Keys or gesture | Effect |
+|---|---|
+| **0** / **1** / **3** / **7** | Angles: 3/4, front, right, top |
+| **Cmd / Ctrl + 1** / **3** / **7** | Opposite angles: back, left, bottom |
+| **Alt + 1** … **Alt + 9** | Look through shooting camera 1 to 9 |
+| **L** | Lock the view |
+| **Cmd / Ctrl + wheel**, **↑** **↓** | Fly forward or back along the view |
+| **Shift + arrows** | Move the camera sideways |
+| **Shift + click** | Focus on the part clicked (when looking through a camera) |
+| **Shift + wheel** | Aperture (blur) of the camera looked through |
+| **Alt + wheel** | Lens: field of view of the camera looked through, or of the view |
+| **G** | Show or hide the icons of the lights and cameras |
+
+## Common
+
+| Keys | Effect |
+|---|---|
+| **Cmd / Ctrl + O** | Open |
+| **Cmd / Ctrl + W** | Close the document |
+| **Cmd / Ctrl + S** | Save |
+| **Cmd / Ctrl + Shift + S** | Save as |
+| **Cmd / Ctrl + ,** | Settings |
+| **F** | Frame the model |
+| **F3** | Performance figures |
+| **?** | The list of shortcuts, in the application |

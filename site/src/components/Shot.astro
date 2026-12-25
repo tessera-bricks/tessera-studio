@@ -1,0 +1,14 @@
+---
+// A screenshot shown at page width; a click opens it full size in a dialog (Esc, a click or the button closes it).
+const { src, alt, width, height } = Astro.props;
+---
+<figure class="shot">
+  <button type="button" class="shot-open" aria-label={alt}>
+    <img src={src} alt={alt} width={width} height={height} loading="eager" />
+    <span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg></span>
+  </button>
+  <dialog class="shot-dialog">
+    <form method="dialog"><button class="shot-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></form>
+    <img data-src={src} alt={alt} />
+  </dialog>
+</figure>

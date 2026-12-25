@@ -1,0 +1,45 @@
+---
+title: "First start"
+description: "What you see the first time Tessera Studio opens, and what to do with it."
+sidebar:
+  order: 2
+---
+import Annotated from '../../../components/Annotated.astro';
+
+The first time you open Tessera Studio, and every time you open it without a file, you land on the **start screen**. Here is what is on it, in the order to follow on a first start.
+
+<Annotated
+  id="start"
+  src="/tessera-studio/img/shots/en/start.jpg"
+  alt="The start screen of Tessera Studio, with its areas numbered"
+  width={2200}
+  height={1380}
+  items={[
+    { box: [8.3, 20.1, 25.2, 7.8], text: '<strong>New empty model</strong>: an empty model, to build brick by brick.' },
+    { box: [8.3, 28.8, 25.2, 16.5], text: '<strong>Open…</strong> an LDraw model (<code>.mpd</code>, <code>.ldr</code>) or a Tessera archive (<code>.tsra</code>); <strong>New part</strong> opens the part editor.' },
+    { box: [8.3, 47.1, 25.2, 6.0], text: '<strong>Drop a file here</strong>: <code>.mpd</code>, <code>.ldr</code>, <code>.dat</code> or <code>.tsra</code>, from the Finder or the file explorer.' },
+    { box: [36.6, 20.9, 55, 32.2], text: '<strong>Learn</strong>: the Technic sandbox tutorial, about 10 minutes, 6 chapters, on an empty model.' },
+    { box: [8.3, 84.2, 27.4, 8.2], text: '<strong>LDraw library</strong>: the version in use, when it was installed, and whether it is checked for updates at start. <strong>Settings</strong> changes it.' },
+    { box: [36.4, 84.2, 27.3, 8.2], text: '<strong>Rebrickable</strong>: optional data, the official colours of the parts. “Not set up” is fine for now.' },
+    { box: [64.3, 84.2, 27.3, 8.2], text: '<strong>Tessera</strong>: the version, and a link to the code, the issues and the news.' },
+    { box: [83.5, 18.1, 8.2, 1.7], text: '<strong>Online documentation</strong>: this site.' },
+  ]}
+/>
+
+## The steps
+
+1. **Check the LDraw library** (card 5). Without it, parts cannot be drawn. If the card says “not installed”, open **Settings** (or use the window that offers to download it): it fetches the official library and installs it for you. See [LDraw library](/tessera-studio/getting-started/ldraw-library/). Once installed, the card shows its version and how long ago.
+2. **Pick where to begin** (1 to 3). With no file yet, the quickest way to see something is the tutorial; to build, take **New empty model**; to look at a model you already have, **Open…** or drop it on the screen.
+3. **Follow the tutorial** (4) if you are new: **Start the tutorial** guides you through six chapters (the view, building a target, snapping parts together, the building instructions, cameras and animation, drawing a 2 × 4 brick). **Open the model** opens the sandbox without the guidance.
+4. **Optionally set up Rebrickable** (6) later, for the official part and colour pairs in the colour tools (see [Colours](/tessera-studio/model-editor/colors/)).
+5. **Come back here whenever you like**: after your first files, the screen also lists your **Recent** files, with a filter, a search and a sort.
+
+:::note
+The language of the interface follows your system; change it from **Settings**. The start screen has three menus: **File**, **Edit** and **Help**; the other modes add their own once a document is open.
+:::
+
+:::caution[To check in the application]
+The window that downloads the LDraw library the very first time was not captured: the steps above describe it from the interface texts. Check its wording and buttons on a clean install.
+:::
+
+Next: [open your first model](/tessera-studio/getting-started/first-model/), or learn [the four modes](/tessera-studio/getting-started/modes/).

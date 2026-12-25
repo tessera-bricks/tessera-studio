@@ -1,0 +1,45 @@
+---
+title: "Premier lancement"
+description: "Ce que l'on voit à la première ouverture de Tessera Studio, et quoi en faire."
+sidebar:
+  order: 2
+---
+import Annotated from '../../../../components/Annotated.astro';
+
+À la première ouverture de Tessera Studio, et chaque fois qu'on l'ouvre sans fichier, on arrive sur l'**écran d'accueil**. Voici ce qu'il contient, dans l'ordre à suivre pour un premier lancement.
+
+<Annotated
+  id="start"
+  src="/tessera-studio/img/shots/en/start.jpg"
+  alt="L'écran d'accueil de Tessera Studio (interface en anglais), avec ses zones numérotées"
+  width={2200}
+  height={1380}
+  items={[
+    { box: [8.3, 20.1, 25.2, 7.8], text: '<strong>Nouveau modèle vide</strong> : un modèle vide, à construire pièce par pièce.' },
+    { box: [8.3, 28.8, 25.2, 16.5], text: '<strong>Ouvrir…</strong> un modèle LDraw (<code>.mpd</code>, <code>.ldr</code>) ou une archive Tessera (<code>.tsra</code>) ; <strong>Nouvelle pièce</strong> ouvre l\'éditeur de pièce.' },
+    { box: [8.3, 47.1, 25.2, 6.0], text: '<strong>Déposer un fichier ici</strong> : <code>.mpd</code>, <code>.ldr</code>, <code>.dat</code> ou <code>.tsra</code>, depuis le Finder ou l\'explorateur de fichiers.' },
+    { box: [36.6, 20.9, 55, 32.2], text: '<strong>Apprendre</strong> : le tutoriel « Bac à sable Technic », environ 10 minutes, 6 chapitres, sur un modèle vide.' },
+    { box: [8.3, 84.2, 27.4, 8.2], text: '<strong>Bibliothèque LDraw</strong> : la version utilisée, la date d\'installation et la vérification des mises à jour au démarrage. <strong>Réglages</strong> la modifie.' },
+    { box: [36.4, 84.2, 27.3, 8.2], text: '<strong>Rebrickable</strong> : des données facultatives, les couleurs officielles des pièces. « Non configuré » convient pour l\'instant.' },
+    { box: [64.3, 84.2, 27.3, 8.2], text: '<strong>Tessera</strong> : la version, et un lien vers le code, le suivi et les nouveautés.' },
+    { box: [83.5, 18.1, 8.2, 1.7], text: '<strong>Documentation en ligne</strong> : ce site.' },
+  ]}
+/>
+
+## Les étapes
+
+1. **Vérifier la bibliothèque LDraw** (carte 5). Sans elle, les pièces ne peuvent pas être dessinées. Si la carte indique « non installée », ouvrez les **Réglages** (ou la fenêtre qui propose de la télécharger) : elle récupère la bibliothèque officielle et l'installe pour vous. Voir [Bibliothèque LDraw](/tessera-studio/fr/getting-started/ldraw-library/). Une fois installée, la carte montre sa version et depuis quand.
+2. **Choisir par où commencer** (1 à 3). Sans fichier, le plus rapide pour voir quelque chose est le tutoriel ; pour construire, **Nouveau modèle vide** ; pour regarder un modèle que vous avez déjà, **Ouvrir…** ou déposez-le sur l'écran.
+3. **Suivre le tutoriel** (4) si vous débutez : **Commencer le tutoriel** vous guide sur six chapitres (la vue, assembler la cible, l'emboîtement, la notice de montage, caméras et animation, dessiner une brique 2 × 4). **Ouvrir le modèle** ouvre le bac à sable sans le guidage.
+4. **Configurer Rebrickable, si vous le voulez** (6), plus tard, pour les couples pièce et couleur officiels dans les outils de couleur (voir [Couleurs](/tessera-studio/fr/model-editor/colors/)).
+5. **Revenir ici quand on veut** : après vos premiers fichiers, l'écran liste aussi vos fichiers **Récents**, avec un filtre, une recherche et un tri.
+
+:::note
+La langue de l'interface suit celle du système ; on la change dans les **Réglages**. L'écran d'accueil a trois menus : **Fichier**, **Édition** et **Aide** ; les autres modes ajoutent les leurs une fois un document ouvert.
+:::
+
+:::caution[À vérifier dans l'application]
+La fenêtre qui télécharge la bibliothèque LDraw au tout premier lancement n'a pas été capturée : les étapes ci-dessus la décrivent d'après les textes de l'interface. Vérifiez ses libellés et ses boutons sur une installation vierge.
+:::
+
+Ensuite : [ouvrir votre premier modèle](/tessera-studio/fr/getting-started/first-model/), ou découvrir [les quatre modes](/tessera-studio/fr/getting-started/modes/).

@@ -1,0 +1,61 @@
+---
+title: "Installation"
+description: "Installer Tessera Studio sur macOS, Windows ou Linux, et ouvrir ses fichiers."
+sidebar:
+  order: 1
+---
+import OS from '../../../../components/OS.astro';
+import Platform from '../../../../components/Platform.astro';
+
+:::note
+Les téléchargements sont publiés comme versions GitHub : [dernière version](https://github.com/tessera-bricks/tessera-studio/releases/latest) (image disque macOS, archive Windows, archive Linux).
+:::
+
+## Installer
+
+<OS>
+  <Fragment slot="macos">
+    Ouvrez l'image disque et glissez l'application dans `/Applications`. Un double-clic ouvre un fichier dans le Studio, une fenêtre par fichier. L'application ouverte seule affiche l'écran d'accueil.
+
+    Elle reconnaît deux familles de fichiers dans le Finder :
+
+    - les compositions **`.tsra`** (un modèle avec son décor, ses caméras et son animation) ;
+    - les modèles **`.mpd`** et **`.ldr`**. Si un autre programme LDraw est installé, il reste le programme par défaut de ces modèles.
+  </Fragment>
+  <Fragment slot="windows">
+    Décompressez l'archive Windows où vous voulez et lancez `tessera-studio.exe`. Pour ouvrir un fichier avec lui, utilisez **Ouvrir avec…** sur un fichier `.tsra`, `.mpd` ou `.ldr`.
+  </Fragment>
+  <Fragment slot="linux">
+    Décompressez l'archive Linux et lancez `tessera-studio` :
+
+    ```sh
+    tar xzf tessera-studio-linux.tar.gz
+    ./tessera-studio/tessera-studio
+    ```
+  </Fragment>
+</OS>
+
+Le premier lancement demande une [bibliothèque LDraw](/tessera-studio/fr/getting-started/ldraw-library/).
+
+## Aperçu dans le Finder
+
+<Platform os="macos">
+La barre d'espace montre une page de présentation, sans lancer le programme (Quick Look) :
+
+- pour un `.tsra` : son image, ce qu'il contient, les caméras et l'animation ;
+- pour un `.mpd` : le nom, l'auteur, les sous-modèles, les pièces et les étapes.
+
+<img src="/tessera-studio/img/shots/en/quicklook.png" alt="Quick Look d'un .tsra dans le Finder : image, caméras, animation (Finder en français, aperçu en anglais)" width="450" style="display:block;margin:1rem auto;border-radius:1rem;box-shadow:0 12px 40px rgb(0 0 0 / .45);max-width:100%;height:auto" />
+
+L'image 3D d'un modèle est préparée par le Studio la première fois qu'il l'ouvre. Pour préparer celles d'un dossier à l'avance : `tessera-studio thumbnail <modèle|dossier>` (voir la [ligne de commande](/tessera-studio/fr/reference/command-line/)). Un `.tsra` enregistré par **Fichier › Enregistrer sous** contient une image de la vue 3D.
+
+Si les icônes ne changent pas après une installation, le Finder peut garder les anciennes icônes génériques. Videz son cache :
+
+```sh
+sudo rm -rf /Library/Caches/com.apple.iconservices.store; killall Dock Finder
+```
+</Platform>
+
+## Sans installer
+
+Le Studio fonctionne aussi dans une [page web](/tessera-studio/fr/reference/web-studio/), avec les mêmes modes (sans le serveur MCP ni les dialogues du système).

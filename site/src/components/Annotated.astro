@@ -1,0 +1,22 @@
+---
+// A screenshot with numbered highlights and a legend. The boxes are percentages of the picture (x, y, width, height),
+// so they do not depend on its size; the texts live in the page, so each language has its own. Hover or focus a legend line
+// to light up its box; click the picture to see it full size.
+//   <Annotated src="/tessera-studio/img/shots/en/start.jpg" alt="…" width={2200} height={1380}
+//     items={[{ box: [8.3, 20.1, 25.2, 7.8], text: 'New empty model: …' }]} />
+const { id = 'zone', src, alt, width, height, items = [] } = Astro.props;
+const fr = Astro.currentLocale === 'fr';
+const linkTitle = fr ? 'Copier le lien vers cet élément' : 'Copy the link to this item';
+const copiedTitle = fr ? 'Lien copié' : 'Link copied';
+---
+<figure class="annot" data-id={id}>
+  <div class="annot-stage">
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+    {items.map((it, i) => (
+      <span class="annot-box" id={`${id}-${i + 1}`} role="button" tabindex="0" aria-label={`${i + 1}`} data-n={i + 1} style={`left:${it.box[0]}%;top:${it.box[1]}%;width:${it.box[2]}%;height:${it.box[3]}%`}><b>{i + 1}</b></span>
+    ))}
+  </div>
+  <ol class="annot-legend">
+    {items.map((it, i) => <li tabindex="0" data-n={i + 1}><Fragment set:html={it.text} /><button type="button" class="annot-link" data-id={`${id}-${i + 1}`} data-copied={copiedTitle} title={linkTitle} aria-label={linkTitle}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button></li>)}
+  </ol>
+</figure>

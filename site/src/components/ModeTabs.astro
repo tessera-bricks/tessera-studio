@@ -1,0 +1,43 @@
+---
+// One content block per mode, in tabs: <ModeTabs labels={{…}}><Fragment slot="viewer">…</Fragment>…</ModeTabs>
+// Opens on the Viewer; the choice is kept in the address (#edit), so a link can open any tab.
+const { labels } = Astro.props;
+const modes = ['viewer', 'edit', 'part', 'notice'].filter((m) => Astro.slots.has(m));
+---
+<div class="mode-box">
+  <div class="mode-tabs" role="tablist">
+    {modes.map((m) => <button type="button" role="tab" data-mode={m}>{labels[m]}</button>)}
+  </div>
+  {Astro.slots.has('viewer') && <div class="mode-panel sl-markdown-content" role="tabpanel" data-mode="viewer"><slot name="viewer" /></div>}
+  {Astro.slots.has('edit') && <div class="mode-panel sl-markdown-content" role="tabpanel" data-mode="edit"><slot name="edit" /></div>}
+  {Astro.slots.has('part') && <div class="mode-panel sl-markdown-content" role="tabpanel" data-mode="part"><slot name="part" /></div>}
+  {Astro.slots.has('notice') && <div class="mode-panel sl-markdown-content" role="tabpanel" data-mode="notice"><slot name="notice" /></div>}
+</div>
+
+<style is:global>
+  .mode-box { margin-block: 1.25rem; }
+  .mode-tabs { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+  .mode-tabs button { margin: 0 !important; box-sizing: border-box; height: 2.4rem; padding: 0 1.1rem; border: 1px solid var(--c-line-panel); border-radius: var(--r-button); font: inherit; font-size: var(--sl-text-sm); font-weight: 600; line-height: 1;
+    background: var(--c-button); color: var(--t-soft); cursor: pointer; }
+  .mode-tabs button:hover { color: var(--t-main); background: var(--c-hover); }
+  html[data-mode='viewer'] .mode-tabs button[data-mode='viewer'], html[data-mode='edit'] .mode-tabs button[data-mode='edit'],
+  html[data-mode='part'] .mode-tabs button[data-mode='part'], html[data-mode='notice'] .mode-tabs button[data-mode='notice'] { background: var(--c-accent); border-color: var(--c-accent); color: var(--t-on-accent); }
+  .mode-panel { display: none; }
+  html[data-mode='viewer'] .mode-panel[data-mode='viewer'], html[data-mode='edit'] .mode-panel[data-mode='edit'],
+  html[data-mode='part'] .mode-panel[data-mode='part'], html[data-mode='notice'] .mode-panel[data-mode='notice'] { display: block; }
+  .mode-panel > :first-child { margin-top: 0; }
+  .mode-panel .mode-sub { margin: 1.75rem 0 .5rem; font-size: var(--sl-text-h3); font-weight: 600; color: var(--t-main); line-height: 1.2; }
+</style>
+
+<script is:inline>
+  (() => {
+    if (window.__tesseraMode) return;
+    window.__tesseraMode = true;
+    const modes = ['viewer', 'edit', 'part', 'notice'];
+    const set = (m, save) => { document.documentElement.dataset.mode = m; if (save) history.replaceState(null, '', '#' + m); };
+    let m = location.hash.slice(1).split('-')[0];
+    set(modes.includes(m) ? m : 'viewer', false);
+    window.addEventListener('hashchange', () => { const h = location.hash.slice(1).split('-')[0]; if (modes.includes(h)) set(h, false); });
+    document.addEventListener('click', (e) => { const b = e.target.closest?.('.mode-tabs button'); if (b) set(b.dataset.mode, true); });
+  })();
+</script>

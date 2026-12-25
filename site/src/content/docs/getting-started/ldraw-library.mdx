@@ -1,0 +1,41 @@
+---
+title: "LDraw library"
+description: "Where Tessera looks for the parts, how to install it and how to update it."
+sidebar:
+  order: 6
+---
+import OS from '../../../components/OS.astro';
+import Platform from '../../../components/Platform.astro';
+
+Tessera draws the parts from the official [LDraw](https://www.ldraw.org) library. It is not shipped with the software: install it once.
+
+## Built-in download
+
+The `tessera-studio setup` command (or the library window at the first start) downloads and installs it for you, in:
+
+<OS>
+  <Fragment slot="macos">`~/Library/Application Support/Tessera/ldraw`</Fragment>
+  <Fragment slot="windows">`%APPDATA%\Tessera\ldraw`</Fragment>
+  <Fragment slot="linux">`~/.config/tessera/ldraw` (or `$XDG_CONFIG_HOME/tessera/ldraw`)</Fragment>
+</OS>
+
+## Use an existing library
+
+If you already have an LDraw library (from another program, for example), Tessera finds it, or you point it there. It looks, in this order:
+
+1. the `--ldraw FOLDER` option;
+2. the `LDRAWDIR` environment variable;
+3. the folder chosen in the preferences;
+4. the one Tessera installed (see above);
+5. an `ldraw/` folder next to the current folder or its parents;
+6. the usual places of the system.
+
+## Updates
+
+The library window offers the updates. It keeps the old version next to the new one (`<folder>.bak`); if the update fails or is cancelled, the old one is put back.
+
+When in doubt, `tessera-tools doctor` checks the installation and `tessera-tools ldraw status` shows the version found (see the [command line](/tessera-studio/reference/command-line/)).
+
+## In the browser
+
+The web Studio does not read a folder: it loads the parts it needs from a library served over HTTP. The default is the library published with the project; `?ldraw=` points it elsewhere (see [Studio in the browser](/tessera-studio/reference/web-studio/)).

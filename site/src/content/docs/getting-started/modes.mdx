@@ -1,0 +1,52 @@
+---
+title: "The four modes"
+description: "What each mode of Tessera Studio is for, and which features they share."
+sidebar:
+  order: 5
+---
+import InViewer from '../../../components/InViewer.astro';
+
+
+Tessera Studio is one window with four modes. You switch between **Viewer**, **Edit** and **Instructions** in the top bar; the **part editor** is the edit mode for a single `.dat` part, opened with a `.dat` file or **New part**.
+
+| Mode | It is for | Open it with | Details |
+|---|---|---|---|
+| **Viewer** | Looking at a model: step by step, in a setting, with cameras, a timeline and an assembly animation | The default for a model or a `.tsra` | [Panels](/tessera-studio/viewer/panels/), [gestures](/tessera-studio/viewer/shortcuts/) |
+| **Model editor** | Building and changing a model: placing parts, colours, steps, sub-models, quality check | **Edit** in the top bar | [Panels](/tessera-studio/model-editor/panels/), [gestures](/tessera-studio/model-editor/shortcuts/) |
+| **Part editor** | Drawing and checking a single part, line by line | A `.dat` file, or **New part** | [Panels](/tessera-studio/part-editor/panels/), [gestures](/tessera-studio/part-editor/shortcuts/) |
+| **Instructions** | Laying out building instructions and exporting them as PDF or PNG | **Instructions** in the top bar | [Sections](/tessera-studio/instructions/panels/), [gestures](/tessera-studio/instructions/shortcuts/) |
+
+The Viewer is the reference: it holds the setting, the cameras and the animation, and the other modes reuse its view of the model. The small eye <InViewer /> in the tables of this documentation marks what is **also in the Viewer**.
+
+## Which mode has what
+
+| Feature | Viewer | Model editor | Part editor | Instructions |
+|---|:-:|:-:|:-:|:-:|
+| Orbit, pan and zoom the 3D view <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Model information and render style (colour, clay, BFC, facets) <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> |
+| Model tree <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> |
+| Build steps <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> |
+| Parts list <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> |
+| Problems and checks <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Setting and lights | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> |
+| Shooting cameras and pictures | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> |
+| Timeline, keys and formulas | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> |
+| Assembly animation | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> |
+| Place and move parts | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> |
+| Colours: pick, replace, filter | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Properties of the selection | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Undo history | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Edit the lines, vertices and faces of a part | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| LDraw text of the file | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Pages, cover and export to PDF or PNG | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> |
+
+:::caution[To check in the application]
+This table is built from the panels each mode registers and from the interface strings. A few cells (for example the setting and lights in Instructions, which draws the cover from a setting) describe what a mode uses rather than a panel of its own.
+:::
+
+## What the modes have in common
+
+- The same shortcuts for opening, saving, closing and framing: see [Keyboard shortcuts](/tessera-studio/reference/shortcuts/).
+- Panels you can move, dock, float or fold into the side rails; each mode remembers its own layout.
+- The model editor and the part editor share the camera gestures and the view shortcuts of the Viewer.
+- Everything is saved in the same files: a model, a scene, an archive `.tsra` (see [Files and folders](/tessera-studio/reference/files/)).

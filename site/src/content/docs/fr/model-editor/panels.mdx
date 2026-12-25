@@ -1,0 +1,70 @@
+---
+title: "Panneaux de l'éditeur de modèle"
+description: "Les panneaux de l'éditeur de modèle et leur utilité."
+sidebar:
+  order: 5
+---
+import PanelMock from '../../../../components/PanelMock.astro';
+import InViewer from '../../../../components/InViewer.astro';
+
+L'éditeur de modèle a deux colonnes : l'**arbre du modèle** et les **étapes de montage** à gauche ; le fichier, le modèle, les propriétés, les couleurs et les pièces à droite. L'**Historique** est dans le rail de droite. Les outils ont leur propre barre. Les panneaux communs avec le Viewer y sont décrits ; les autres sont dessinés ci-dessous, avec leurs zones numérotées : cliquez un numéro pour aller à son explication, ou l'icône de lien d'une explication pour copier un lien qui pointe sur cette zone.
+
+:::note
+Les panneaux sont dessinés en HTML d'après l'interface de l'application (en anglais, comme les captures). Les valeurs d'exemple sont signalées.
+:::
+
+## Arbre du modèle
+
+Le même panneau que dans le Viewer (voir [Arbre du modèle](/tessera-studio/fr/viewer/panels/#arbre-du-modèle)), avec l'édition : on choisit un sous-modèle pour y travailler, on groupe la sélection en sous-modèle (**Cmd / Ctrl + G**), et il y a une recherche par nom ou référence, un filtre par couleur et **Ne rien sélectionner**.
+
+## Étapes de montage
+
+Le même panneau que dans le Viewer (voir [Étapes de montage](/tessera-studio/fr/viewer/panels/#étapes-de-montage)), où l'on range aussi les pièces en étapes. Voir [Étapes de montage](/tessera-studio/fr/model-editor/steps/).
+
+## Fichier
+
+Les propriétés du document.
+
+<PanelMock id="ed-file" items={["<strong>Auteur, description, licence, mots-clés et lien</strong> : qui a fait la composition et ce qu'elle montre ; les mots-clés aident à la retrouver, et la licence dit comment on peut l'utiliser.", "<strong>Auteur de l'animation</strong> : crédité dans les vidéos.", "<strong>Le document contient</strong> : un résumé de ce que contient le fichier. Ces propriétés sont enregistrées dans le manifeste d'une archive <code>.tsra</code>."]}>
+<div class="pm-head"><b>File</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><span class="pm-label">Document properties</span><span class="pm-field">Author of the composition<i class="pin" data-n="1"></i></span><span class="pm-field">Description</span><span class="pm-field">Licence</span><span class="pm-field">Keywords: truck, desert, animation</span><span class="pm-field">Link</span><span class="pm-field">Animation author (credited in the videos)<i class="pin" data-n="2"></i></span><span class="pm-sec pm-small">The document holds: …<i class="pin" data-n="3"></i></span></div>
+</PanelMock>
+
+## Modèle
+
+Le même panneau que dans le Viewer (voir [Modèle](/tessera-studio/fr/viewer/panels/#modèle)) : les nombres et le style de rendu.
+
+## Propriétés
+
+Les valeurs des pièces sélectionnées, et leur rotation.
+
+<PanelMock id="ed-properties" items={["<strong>La sélection</strong> : avec des pièces choisies, leur position, rotation et couleur, en nombres ; sans, « Aucune pièce sélectionnée ».", "<strong>Tourner</strong> : tourne la sélection de l'angle réglé dans la barre, autour de l'axe choisi.", "<strong>Orienter</strong> : <strong>Prendre la première</strong> donne à chaque pièce choisie l'orientation de la première ; <strong>Rétablir</strong> remet la sélection dans son orientation d'origine.", "<strong>Couleur des prochaines pièces</strong> : la couleur donnée aux pièces que vous ajoutez."]}>
+<div class="pm-head"><b>Properties</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><span class="pm-label">Selection</span><span class="pm-sec">No part selected</span><i class="pin" data-n="1"></i><span class="pm-label">Turn</span><div class="pm-row"><span class="pm-btn ">X 90°</span><span class="pm-btn ">Y 90°</span><span class="pm-btn ">Z 90°</span><i class="pin" data-n="2"></i></div><span class="pm-label">Orient</span><div class="pm-row"><span class="pm-btn ">Match the first</span><span class="pm-btn ">Reset</span><i class="pin" data-n="3"></i></div><div class="pm-row">Colour of the next parts <i class="pm-sw" style="background:#9a9b95"></i><i class="pin" data-n="4"></i></div><span class="pm-sec pm-small">Without a selection some controls are inactive.</span></div>
+</PanelMock>
+
+## Couleurs
+
+Les couleurs LDraw : choisir, remplacer, filtrer.
+
+<PanelMock id="ed-palette" items={["<strong>Recherche</strong> : par nom, code de couleur ou <code>piece:3001</code> pour ne montrer que les couleurs d'une pièce (demande les données Rebrickable).", "<strong>Les couleurs</strong> : un clic la donne à la sélection ; une étoile l'ajoute aux favoris. La couleur cerclée est celle de la sélection.", "<strong>Portée</strong> : remplacer une couleur dans la sélection seulement, ou dans tout le modèle (le fichier et ses sous-modèles).", "<strong>Sélectionner ces pièces</strong> : sélectionne les pièces d'une couleur ; le bouton de remplacement demande la nouvelle couleur.", "<strong>Corriger les couleurs officielles</strong> : les pièces qui n'existent officiellement que dans une couleur peuvent être corrigées d'un coup."]}>
+<div class="pm-head"><b>Colours</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><span class="pm-field">Name, code or piece:3001…<i class="pin" data-n="1"></i></span><div class="pm-row sb"><span class="pm-sec pm-small">Colour layout</span><span class="pm-seg"><span class="on">Grid</span><span>List</span></span></div><div class="pm-row" style="flex-wrap:wrap;gap:.35rem"><i class="pm-sw" style="width:22px;height:22px;background:#c91a09"></i><i class="pm-sw" style="width:22px;height:22px;background:#0055bf"></i><i class="pm-sw" style="width:22px;height:22px;background:#237841"></i><i class="pm-sw" style="width:22px;height:22px;background:#f2cd37"></i><i class="pm-sw" style="width:22px;height:22px;background:#ffffff"></i><i class="pm-sw" style="width:22px;height:22px;background:#05131d"></i><i class="pm-sw" style="width:22px;height:22px;background:#fe8a18"></i><i class="pm-sw" style="width:22px;height:22px;background:#a0a5a9"></i><i class="pm-sw" style="width:22px;height:22px;background:#6c6e68"></i><i class="pm-sw" style="width:22px;height:22px;background:#720e0f"></i><i class="pin" data-n="2"></i></div><div class="pm-seg"><span class="on">Selection</span><span class="">Whole model</span><i class="pin" data-n="3"></i></div><div class="pm-row sb"><span class="pm-sec pm-small">Selection: 3 parts</span><span class="pm-btn ">Select these parts</span><i class="pin" data-n="4"></i></div><div class="pm-tg"><span>Fix official colours</span><i class="sw "></i><i class="pin" data-n="5"></i></div></div>
+</PanelMock>
+
+## Pièces
+
+Le catalogue : chercher une pièce et la poser ; les pièces utilisées par le modèle.
+
+<PanelMock id="ed-parts" items={["<strong>Recherche</strong> dans le catalogue par nom ou numéro.", "<strong>Catégories et « En stock »</strong> : réduire par catégorie, ou aux pièces que l'on possède quand un stock est chargé.", "<strong>Résultats</strong> : un clic la pose dans le modèle ; un clic droit en fait un favori."]}>
+<div class="pm-head"><b>Parts</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><span class="pm-field">brick 2 x 4, 3001, plate…<i class="pin" data-n="1"></i></span><div class="pm-row sb"><span class="pm-field">All categories</span><div class="pm-tg"><span>In hand</span><i class="sw "></i></div><i class="pin" data-n="2"></i></div><div class="pm-seg"><span class="on">Official</span><span class="">Unofficial</span><span class="">From the model</span></div><div class="pm-tiles"><span class="pm-tile">3001</span><span class="pm-tile">3002</span><span class="pm-tile">3003</span><i class="pin" data-n="3"></i></div><span class="pm-sec pm-small">Also: the parts of the model (“186 refs · 2617 parts”, Export…) and, with a parts list imported, the stock.</span></div>
+</PanelMock>
+
+## Historique
+
+La liste des modifications, pour revenir à une version antérieure.
+
+<PanelMock id="ed-history" items={["<strong>Marquer</strong> : nomme l'état actuel pour pouvoir y revenir. Un historique existe pour un modèle enregistré sur le disque.", "<strong>Les versions</strong> : modifications non enregistrées, versions marquées, enregistrements et ouverture du fichier, avec depuis combien de temps.", "<strong>Revenir</strong> : montre ce qui diffère (pièces ajoutées et retirées) et revient à une version ; le modèle tel qu'il est reste dans l'historique."]}>
+<div class="pm-head"><b>History</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-row"><span class="pm-field">Name of the version (optional)</span><span class="pm-btn ">Mark</span><i class="pin" data-n="1"></i></div><div class="pm-list"><div class="pm-li"><span class="pm-grow">Unsaved changes</span><span class="pm-sec pm-small">just now</span><i class="pin" data-n="2"></i></div><div class="pm-li"><span class="pm-grow">Marked version</span><span class="pm-sec pm-small">12 min ago</span></div><div class="pm-li"><span class="pm-grow">Save</span><span class="pm-sec pm-small">1 h ago</span></div><div class="pm-li"><span class="pm-grow">File opened</span><span class="pm-sec pm-small">2 h ago</span></div></div><div class="pm-row sb"><span class="pm-sec pm-small">+3 added · −1 removed</span><span class="pm-btn ">Go back</span><i class="pin" data-n="3"></i></div><span class="pm-sec pm-small">Example entries.</span></div>
+</PanelMock>
+
+:::caution[À vérifier dans l'application]
+Ces panneaux sont dessinés d'après les textes de l'interface et le code, pas d'après une capture de chacun : la disposition exacte et quelques contrôles sont à confirmer dans l'application.
+:::

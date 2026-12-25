@@ -1,0 +1,49 @@
+---
+title: "Tessera Studio"
+description: "L'éditeur de la suite Tessera : voir, construire, éditer et documenter des modèles en briques, sur le bureau et dans le navigateur."
+template: splash
+hero:
+  image:
+    html: '<figure class="shot"><button type="button" class="shot-open" aria-label="Tessera Studio en mode Viewer : un Defender dans un décor de désert, panneau du décor ouvert"><img src="/tessera-studio/img/studio-viewer.jpg" alt="Tessera Studio en mode Viewer : un Defender dans un décor de désert, panneau du décor ouvert" width="2600" height="1632" loading="eager"><span class="shot-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span></button><dialog class="shot-dialog"><form method="dialog"><button class="shot-close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><img data-src="/tessera-studio/img/studio-viewer.jpg" alt="Tessera Studio en mode Viewer : un Defender dans un décor de désert, panneau du décor ouvert"></dialog></figure>'
+  tagline: Voir, construire, éditer et documenter des modèles en briques. Un seul programme, sur le bureau et dans le navigateur.
+  actions:
+    - text: Installer
+      link: /tessera-studio/fr/getting-started/installation/
+      icon: right-arrow
+    - text: Documentation
+      link: /tessera-studio/fr/getting-started/first-model/
+      icon: open-book
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+
+Tessera Studio lit et écrit les formats [LDraw](https://www.ldraw.org) (`.ldr`, `.mpd`, `.dat`). Il a quatre modes de travail, dans une seule fenêtre.
+
+<CardGrid>
+  <Card title="Viewer" icon="rocket">
+    Regarder un modèle étape par étape, dans un décor, avec des caméras de prise de vue, une timeline et une animation de montage.
+    [Navigation et étapes](/tessera-studio/fr/viewer/navigation/)
+  </Card>
+  <Card title="Éditeur de modèle" icon="pencil">
+    Construire un modèle pièce par pièce : tenons aimantés, couleurs, sous-modèles, contrôle de qualité.
+    [Placer des pièces](/tessera-studio/fr/model-editor/parts/)
+  </Card>
+  <Card title="Éditeur de pièce" icon="setting">
+    Éditer une pièce ligne par ligne, avec des guides, des outils de maillage et les contrôles d'une pièce de bibliothèque.
+    [Dessiner une pièce](/tessera-studio/fr/part-editor/drawing/)
+  </Card>
+  <Card title="Notice" icon="document">
+    Mettre en page une notice de montage, l'exporter en PDF ou en PNG.
+    [Pages et étapes](/tessera-studio/fr/instructions/pages/)
+  </Card>
+</CardGrid>
+
+## Pour continuer
+
+- Pour commencer : [installer l'application](/tessera-studio/fr/getting-started/installation/) et [ouvrir un premier modèle](/tessera-studio/fr/getting-started/first-model/).
+- Un geste à retrouver : les [raccourcis clavier](/tessera-studio/fr/reference/shortcuts/).
+- Depuis un terminal ou un assistant : la [ligne de commande](/tessera-studio/fr/reference/command-line/) et [MCP](/tessera-studio/fr/reference/mcp/).
+- Intégrer un modèle dans une page web : c'est le [viewer Tessera Engine](/tessera-engine/), pas le Studio.
+- Comment il est construit : la [documentation développeur](/tessera-studio/fr/developer/).

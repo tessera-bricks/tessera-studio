@@ -1,0 +1,160 @@
+---
+title: "Démarrage rapide"
+description: "Les grandes zones de chaque mode, et où en lire plus sur chacune."
+sidebar:
+  order: 3
+---
+import Annotated from '../../../../components/Annotated.astro';
+import ModeTabs from '../../../../components/ModeTabs.astro';
+
+Choisissez un mode : chaque onglet montre ses grandes zones sur une capture, les premiers pas, et où en lire plus. Les modes sont décrits dans [les quatre modes](/tessera-studio/fr/getting-started/modes/).
+
+<ModeTabs labels={{ viewer: 'Viewer', edit: 'Éditeur de modèle', part: 'Éditeur de pièce', notice: 'Notice' }}>
+<Fragment slot="viewer">
+
+Le **Viewer** sert à regarder un modèle : étape par étape, dans un décor, par des caméras de prise de vue, avec une animation. C'est le mode dans lequel un modèle s'ouvre. Voici ses grandes zones.
+
+<Annotated
+  id="viewer"
+  src="/tessera-studio/img/shots/en/mode-viewer.jpg"
+  alt="Le Viewer, avec ses grandes zones numérotées"
+  width={2200}
+  height={1380}
+  items={[
+    { box: [0.0, 0.0, 17.27, 3.33], text: '<strong>Menus</strong> : Fichier, Édition, Affichage, Outils et Aide. L\'ouverture, l\'enregistrement et les réglages sont ici.' },
+    { box: [0.64, 3.77, 22.27, 4.06], text: '<strong>Sélecteur de mode</strong> : Viewer, Éditer et Notice. Voir <a href="/tessera-studio/fr/getting-started/modes/">les quatre modes</a>.' },
+    { box: [76.82, 3.77, 22.73, 4.06], text: '<strong>Nom du fichier, Enregistrer et Exporter</strong> : le modèle ouvert, et la sortie du programme (images, vidéo, glTF…). Voir <a href="/tessera-studio/fr/reference/files/">Fichiers et dossiers</a>.' },
+    { box: [0.0, 10.72, 22.73, 81.88], text: '<strong>Panneaux de gauche</strong> (et le rail d\'icônes tout à gauche) : lumières, caméras, composition, étapes de montage… Chaque panneau s\'ouvre, se replie, se déplace ou se détache. Voir <a href="/tessera-studio/fr/viewer/panels/">Panneaux du Viewer</a>.' },
+    { box: [22.73, 10.72, 57.45, 81.88], text: '<strong>La vue 3D</strong> : tourner, déplacer et zoomer le modèle dans son décor. La barre en haut à gauche choisit l\'angle de vue ou une caméra de prise de vue, et verrouille la vue. Voir <a href="/tessera-studio/fr/viewer/navigation/">Navigation et étapes</a>.' },
+    { box: [80.27, 10.72, 19.55, 81.88], text: '<strong>Panneaux de droite</strong> : le modèle (nombres et style de rendu), le décor et l\'assemblage. Voir <a href="/tessera-studio/fr/viewer/settings/">Décor et lumières</a>.' },
+    { box: [0.0, 92.9, 100.0, 4.49], text: '<strong>Timeline</strong> : lecture, le temps, les caméras de prise de vue en clips et les coupes entre elles. Voir <a href="/tessera-studio/fr/viewer/animation/">Animation</a>.' },
+    { box: [0.0, 97.54, 100.0, 2.46], text: '<strong>Barre d\'aide</strong> : la souris et les touches du moment. Tous les raccourcis sont dans <a href="/tessera-studio/fr/viewer/shortcuts/">Gestes et raccourcis du Viewer</a>.' },
+  ]}
+/>
+
+<p class="mode-sub">Premiers pas</p>
+
+1. **Ouvrez un modèle** par **Fichier › Ouvrir** (**Cmd / Ctrl + O**) ou déposez-le sur la fenêtre.
+2. **Tournez autour** : glisser pour l'orbite, glisser avec le bouton droit pour déplacer, molette pour zoomer ; **F** cadre tout le modèle.
+3. **Parcourez les étapes** avec **←** et **→**, ou ouvrez le panneau **Étapes de montage**.
+4. **Changez l'aspect** dans le panneau **Modèle** (couleur, argile, facettes) et le décor dans **Décor**.
+5. **Ajoutez une caméra de prise de vue**, puis **Espace** pour lire la timeline.
+
+<p class="mode-sub">Pour aller plus loin</p>
+
+- [Navigation et étapes](/tessera-studio/fr/viewer/navigation/), [Décor et lumières](/tessera-studio/fr/viewer/settings/), [Caméras](/tessera-studio/fr/viewer/cameras/), [Animation](/tessera-studio/fr/viewer/animation/)
+- [Panneaux du Viewer](/tessera-studio/fr/viewer/panels/) et [gestes et raccourcis](/tessera-studio/fr/viewer/shortcuts/)
+
+</Fragment>
+<Fragment slot="edit">
+
+L'**éditeur de modèle** sert à construire et modifier un modèle : poser des pièces, les colorer, ordonner les étapes, les grouper en sous-modèles. Choisissez **Éditer** dans la barre du haut, ou partez de **Nouveau modèle vide**. Voici ses grandes zones.
+
+<Annotated
+  id="edit"
+  src="/tessera-studio/img/shots/en/mode-edit.jpg"
+  alt="L'éditeur de modèle, avec ses grandes zones numérotées"
+  width={2200}
+  height={1380}
+  items={[
+    { box: [0.64, 3.77, 22.27, 4.06], text: '<strong>Sélecteur de mode</strong> : vous êtes dans <strong>Éditer</strong>. Les menus sont au-dessus, le nom du fichier, <strong>Enregistrer</strong> et <strong>Exporter</strong> à droite.' },
+    { box: [0.0, 8.12, 22.73, 2.61], text: '<strong>Annuler, Rétablir</strong> et le nombre de pièces du modèle.' },
+    { box: [0.64, 10.87, 33.64, 2.61], text: '<strong>Grille et aimantation</strong> : le pas du déplacement (tenon, demi, plaque, libre), l\'angle d\'une rotation, et les aides qui attirent les pièces entre elles. Voir <a href="/tessera-studio/fr/model-editor/parts/">Pièces</a>.' },
+    { box: [0.27, 13.77, 2.55, 39.49], text: '<strong>Outils</strong> : sélectionner (V), déplacer (G), tourner (R), ajouter (A), aligner (M), peindre (P), pipette (E), masquer (H) et cadrer (F). Voir <a href="/tessera-studio/fr/model-editor/parts/">Pièces</a> et <a href="/tessera-studio/fr/model-editor/colors/">Couleurs</a>.' },
+    { box: [3.0, 13.77, 2.91, 16.67], text: '<strong>Rail de gauche</strong> : l\'arbre du modèle, les étapes de montage, la vue et l\'historique, en panneaux qu\'on ouvre au besoin. Voir <a href="/tessera-studio/fr/model-editor/steps/">Étapes de montage</a>.' },
+    { box: [5.91, 13.62, 91.18, 3.33], text: '<strong>Onglet du (sous-)modèle ouvert</strong> : on travaille dans le modèle principal ou dans l\'un de ses sous-modèles.' },
+    { box: [5.91, 17.1, 91.18, 80.14], text: '<strong>La vue 3D</strong> : cliquer pour sélectionner, glisser pour déplacer avec aimantation. La sélection montre ses dimensions en tenons. Voir <a href="/tessera-studio/fr/model-editor/parts/">Pièces</a>.' },
+    { box: [97.18, 13.77, 2.82, 23.91], text: '<strong>Rail de droite</strong> : propriétés, couleurs, pièces et fichier, en panneaux. Voir <a href="/tessera-studio/fr/model-editor/panels/">Panneaux de l\'éditeur de modèle</a>.' },
+    { box: [0.0, 97.54, 100.0, 2.46], text: '<strong>Barre d\'aide</strong> : ce que font la souris et les touches à l\'instant. Voir <a href="/tessera-studio/fr/model-editor/shortcuts/">gestes et raccourcis</a>.' },
+  ]}
+/>
+
+<p class="mode-sub">Premiers pas</p>
+
+1. **Commencez** par **Nouveau modèle vide** ou ouvrez un modèle, puis choisissez **Éditer**.
+2. **Ajoutez une pièce** avec **A**, cherchez-la dans le panneau **Pièces** et cliquez dans la vue : elle s'emboîte sur ce qui est dessous.
+3. **Déplacez et tournez-la** avec **G** et **R** ; **Alt + glisser** déplace une copie.
+4. **Colorez-la** avec le panneau **Couleurs** et l'outil de peinture (**P**).
+5. **Vérifiez** avec le contrôle de qualité, puis **Enregistrez** (**Cmd / Ctrl + S**).
+
+<p class="mode-sub">Pour aller plus loin</p>
+
+- [Pièces](/tessera-studio/fr/model-editor/parts/), [Couleurs](/tessera-studio/fr/model-editor/colors/), [Étapes de montage](/tessera-studio/fr/model-editor/steps/), [Contrôle de qualité](/tessera-studio/fr/model-editor/quality-check/)
+- [Panneaux de l'éditeur de modèle](/tessera-studio/fr/model-editor/panels/) et [gestes et raccourcis](/tessera-studio/fr/model-editor/shortcuts/)
+
+</Fragment>
+<Fragment slot="part">
+
+L'**éditeur de pièce** sert à dessiner et vérifier une seule pièce, ligne par ligne. Ouvrez un fichier `.dat`, ou choisissez **Nouvelle pièce** sur l'écran d'accueil. Voici ses grandes zones.
+
+<Annotated
+  id="part"
+  src="/tessera-studio/img/shots/en/mode-part.jpg"
+  alt="L'éditeur de pièce, avec ses grandes zones numérotées"
+  width={2200}
+  height={1380}
+  items={[
+    { box: [0.64, 3.99, 13.64, 3.48], text: '<strong>Titre et fichier</strong> : l\'éditeur de pièce n\'a pas de sélecteur de mode. Le nom de la pièce et <strong>Enregistrer</strong> sont à droite.' },
+    { box: [0.64, 8.12, 19.09, 2.61], text: '<strong>Annuler, Rétablir</strong> et le nombre de lignes de la pièce.' },
+    { box: [0.64, 10.87, 22.27, 2.75], text: '<strong>Ce qu\'on choisit</strong> : tout, sommet, ligne, face, sous-pièce ; et si une modification est <strong>Liée</strong> à ce qui partage le sommet ou <strong>Seule</strong>.' },
+    { box: [23.64, 10.87, 40.0, 2.75], text: '<strong>Affichage, grille et aimants</strong> : comment la pièce est dessinée, le pas de la grille, et les aides qui s\'aimantent aux tenons et aux plaques. Voir <a href="/tessera-studio/fr/part-editor/guides/">Guides</a>.' },
+    { box: [0.27, 13.77, 2.0, 42.75], text: '<strong>Outils</strong> : sélectionner, déplacer, tourner, mettre à l\'échelle, et les outils de dessin (ligne, triangle, quadrilatère, cercle). Voir <a href="/tessera-studio/fr/part-editor/drawing/">Dessiner une pièce</a>.' },
+    { box: [3.18, 17.03, 18.86, 78.99], text: '<strong>Panneaux de gauche</strong> : le contenu de la pièce (les lignes, par groupes), l\'image de référence à décalquer, et le texte LDraw du fichier.' },
+    { box: [22.5, 13.62, 57.64, 83.7], text: '<strong>La vue 3D</strong> : cliquer pour choisir un sommet, une ligne ou une face ; glisser pour la déplacer sur la grille. Les boutons en haut à droite divisent la vue en une, deux ou quatre. Voir <a href="/tessera-studio/fr/part-editor/drawing/">Dessiner une pièce</a>.' },
+    { box: [80.82, 17.03, 18.86, 78.99], text: '<strong>Panneaux de droite</strong> : la taille de la pièce en tenons et plaques, les propriétés de la sélection, et les sous-fichiers à insérer. Voir <a href="/tessera-studio/fr/part-editor/panels/">Panneaux de l\'éditeur de pièce</a>.' },
+    { box: [0.0, 97.54, 100.0, 2.46], text: '<strong>Barre d\'aide</strong> : la souris et les touches du moment. Voir <a href="/tessera-studio/fr/part-editor/shortcuts/">gestes et raccourcis</a>.' },
+  ]}
+/>
+
+<p class="mode-sub">Premiers pas</p>
+
+1. **Ouvrez une pièce** (un `.dat`) ou choisissez **Nouvelle pièce**.
+2. **Choisissez** un sommet, une ligne ou une face, et faites-la glisser : elle s'aimante à la grille.
+3. **Dessinez** avec les outils ligne, triangle, quadrilatère et cercle (**L**, **T**, **Q**, **C**).
+4. **Insérez un sous-fichier** (un tenon, un cylindre…) depuis le panneau **Sous-fichier**.
+5. **Vérifiez** la pièce selon les règles de la bibliothèque, puis **Enregistrez**.
+
+<p class="mode-sub">Pour aller plus loin</p>
+
+- [Dessiner une pièce](/tessera-studio/fr/part-editor/drawing/), [Guides](/tessera-studio/fr/part-editor/guides/), [Vérifications](/tessera-studio/fr/part-editor/checks/)
+- [Panneaux de l'éditeur de pièce](/tessera-studio/fr/part-editor/panels/) et [gestes et raccourcis](/tessera-studio/fr/part-editor/shortcuts/)
+
+</Fragment>
+<Fragment slot="notice">
+
+Le mode **Notice** met en page la notice de montage d'un modèle en pages et l'exporte en PDF ou en PNG. Choisissez **Notice** dans la barre du haut. Voici ses grandes zones.
+
+<Annotated
+  id="notice"
+  src="/tessera-studio/img/shots/en/mode-notice.jpg"
+  alt="Le mode Notice, avec ses grandes zones numérotées"
+  width={2200}
+  height={1380}
+  items={[
+    { box: [0.64, 3.77, 22.73, 4.06], text: '<strong>Sélecteur de mode</strong> : vous êtes dans <strong>Notice</strong>.' },
+    { box: [81.36, 3.77, 18.18, 4.06], text: '<strong>Export</strong> : le nom du modèle, et le bouton qui écrit la notice en PDF ou en PNG (<strong>Cmd / Ctrl + E</strong>). Voir <a href="/tessera-studio/fr/instructions/export/">Export</a>.' },
+    { box: [0.45, 11.59, 19.32, 4.35], text: '<strong>Réglages de page</strong> : la mise en page commune à toutes les pages (papier, grille, aspect). Voir <a href="/tessera-studio/fr/instructions/pages/">Pages et étapes</a>.' },
+    { box: [0.45, 16.3, 19.32, 60.14], text: '<strong>Pages et étapes</strong> : les chapitres et les étapes du modèle, avec une vignette de chacun. Un clic affiche sa page.' },
+    { box: [20.0, 10.87, 57.95, 2.61], text: '<strong>Barre de la page</strong> : page précédente et suivante, une page, deux pages ou grille, la langue des textes, zoom et ajustement.' },
+    { box: [35.82, 15.36, 26.36, 59.42], text: '<strong>La page</strong> : les pièces à ajouter, l\'image 3D de l\'étape, le numéro de l\'étape. Glisser le modèle tourne sa vue.' },
+    { box: [78.86, 11.59, 20.68, 64.86], text: '<strong>Inspecteur</strong> : les réglages de la page ou de l\'étape choisie : étapes par page, texte sous la page, chapitres, pièces ajoutées et vue 3D. Voir <a href="/tessera-studio/fr/instructions/pages/">Pages et étapes</a>.' },
+    { box: [0.0, 78.62, 100.0, 14.49], text: '<strong>Bande des pages</strong> : toutes les pages dans l\'ordre, page de garde et liste des pièces comprises. Voir <a href="/tessera-studio/fr/instructions/cover/">Page de garde</a> et <a href="/tessera-studio/fr/instructions/parts-list/">Liste des pièces</a>.' },
+    { box: [0.0, 97.54, 100.0, 2.46], text: '<strong>Barre d\'état</strong> : le nombre de pages et d\'étapes, les sous-assemblages, et le degré d\'estompage des pièces déjà posées.' },
+  ]}
+/>
+
+<p class="mode-sub">Premiers pas</p>
+
+1. **Ouvrez un modèle avec des étapes** et choisissez **Notice** : les pages sont construites à partir de ses étapes.
+2. **Choisissez une page** dans la bande, et réglez combien d'étapes elle contient dans l'**Inspecteur**.
+3. **Ajustez la mise en page** dans **Réglages de page**, et la page de garde dans sa propre section.
+4. **Vérifiez la liste des pièces** de la fin.
+5. **Exportez** en PDF ou en PNG (**Cmd / Ctrl + E**).
+
+<p class="mode-sub">Pour aller plus loin</p>
+
+- [Pages et étapes](/tessera-studio/fr/instructions/pages/), [Page de garde](/tessera-studio/fr/instructions/cover/), [Liste des pièces](/tessera-studio/fr/instructions/parts-list/), [Export](/tessera-studio/fr/instructions/export/)
+- [Sections de la Notice](/tessera-studio/fr/instructions/panels/) et [gestes et raccourcis](/tessera-studio/fr/instructions/shortcuts/)
+
+</Fragment>
+</ModeTabs>

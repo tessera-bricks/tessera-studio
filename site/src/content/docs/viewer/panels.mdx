@@ -1,0 +1,120 @@
+---
+title: "Viewer panels"
+description: "The panels of the Viewer and what each one is for."
+sidebar:
+  order: 5
+---
+import PanelMock from '../../../components/PanelMock.astro';
+import InViewer from '../../../components/InViewer.astro';
+
+The Viewer keeps its panels in the left rail; open one with its icon, drag it into the view to float it, or dock it. Each is drawn below as the application shows it, with its areas numbered: click a number to go to its explanation, or the link icon of an explanation to copy a link that points at that area. The **Timeline** is a switch that opens the bar at the bottom.
+
+:::note
+The panels are drawn in HTML from the application's interface (in English, like the screenshots). Example values are flagged.
+:::
+
+## Model
+
+The numbers of the model and how it is drawn.
+
+<PanelMock id="vw-model" items={["<strong>The counts</strong>: parts, references, groups and steps of the open model.", "<strong>Render</strong>: <strong>Colour</strong> (real colours), <strong>Clay</strong> (one colour for every part, to read the shapes), <strong>BFC</strong> (checks the winding of faces) and <strong>Facets</strong>.", "<strong>Edges</strong> and <strong>Conditional lines</strong>: draw the outlines of the parts, and the optional lines of the LDraw files."]}>
+<div class="pm-head"><b>Model</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-counts"><div>2617<small>parts</small></div><div>186<small>references</small></div><div>261<small>groups</small></div><div>407<small>steps</small></div><i class="pin" data-n="1"></i></div><span class="pm-label">Render</span><div class="pm-seg"><span class="on">Colour</span><span class="">Clay</span><span class="">BFC</span><span class="">Facets</span><i class="pin" data-n="2"></i></div><div class="pm-tg"><span>Edges</span><i class="sw on"></i><i class="pin" data-n="3"></i></div><div class="pm-tg"><span>Conditional lines</span><i class="sw on"></i></div></div>
+</PanelMock>
+
+## Problems
+
+What could not be drawn, because a part or a sub-model is missing.
+
+<PanelMock id="vw-problems" items={["<strong>What is missing</strong>: sub-models or parts the library could not find, with how many, where, and “not drawn”. The icon of the panel carries a badge with the count.", "<strong>Show in the view</strong> picks the places in the 3D view; <strong>Copy the list</strong> copies the list of missing parts."]}>
+<div class="pm-head"><b>Problems</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><span class="pm-strong">Missing parts</span><div class="pm-li"><span class="pm-grow">3 parts · in “frontaxle” · not drawn</span><i class="pin" data-n="1"></i></div><div class="pm-row"><span class="pm-btn ">Show in the view</span><span class="pm-btn ">Copy the list</span><i class="pin" data-n="2"></i></div><span class="pm-sec pm-small">Example values. With nothing missing the panel says “Everything is found.”</span></div>
+</PanelMock>
+
+## Build steps
+
+The steps of the open (sub-)model, one at a time.
+
+<PanelMock id="vw-steps" items={["<strong>Chapter</strong>: the model's blocks; previous and next chapter.", "<strong>The current step</strong>: its number, and where it stands in the chapter and in the whole model.", "<strong>Moving through the steps</strong>: first, previous, next and last, like the arrow keys. A step shows only the parts placed up to it."]}>
+<div class="pm-head"><b>Build steps</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><span class="pm-label">Chapter</span><div class="pm-row sb"><span class="pm-btn sq">‹</span><span class="pm-strong">frontaxle</span><span class="pm-btn sq">›</span><i class="pin" data-n="1"></i></div><span class="pm-label">Build steps</span><div class="pm-card"><span class="pm-strong">Step 12</span><span class="pm-sec pm-small">12 / 64 of the chapter · 76 / 407 in all</span><i class="pin" data-n="2"></i></div><div class="pm-row"><span class="pm-btn sq">⏮</span><span class="pm-btn sq">◀</span><span class="pm-btn sq">▶</span><span class="pm-btn sq">⏭</span><i class="pin" data-n="3"></i></div><span class="pm-sec pm-small">Example values.</span></div>
+</PanelMock>
+
+## Model tree
+
+The sub-models, with their part counts.
+
+<PanelMock id="vw-model-tree" items={["<strong>A sub-model</strong>: its name and its part count; click to open it in the view.", "<strong>The eye</strong> hides or shows a sub-model in the view."]}>
+<div class="pm-head"><b>Model tree</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-list"><div class="pm-li" style="padding-left:0.25rem"><svg class="pm-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Defender</span><span class="n">2617</span><svg class="pm-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="pm-li" style="padding-left:1.25rem"><svg class="pm-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><i class="pin" data-n="1"></i><span>frontaxle</span><span class="n">412</span><svg class="pm-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="pm-li" style="padding-left:1.25rem"><svg class="pm-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>rearaxle</span><span class="n">388</span><svg class="pm-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="pm-li" style="padding-left:1.25rem"><svg class="pm-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>chassis</span><span class="n">905</span><svg class="pm-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="pm-li" style="padding-left:1.25rem"><svg class="pm-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>body</span><span class="n">612</span><svg class="pm-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div></div><span class="pm-sec pm-small">Example names and counts.</span></div>
+</PanelMock>
+
+## Parts
+
+The parts the model uses, with their counts.
+
+<PanelMock id="vw-parts" items={["<strong>Filter</strong>: narrow the list by name or reference.", "<strong>View</strong>: a list, or a grid of pictures.", "<strong>The parts</strong>: colour, name and quantity. Each part is marked Official, Unofficial or Missing (not found in the library). Click one to see where it is used.", "<strong>Export…</strong>: copy the list as CSV or save it as a CSV file. The example rows are made up."]}>
+<div class="pm-head"><b>Parts</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><span class="pm-field">Filter the parts of the model…<i class="pin" data-n="1"></i></span><div class="pm-row sb"><span class="pm-sec pm-small">186 refs · 2617 parts</span><span class="pm-seg"><span class="on">List</span><span>Grid</span></span><i class="pin" data-n="2"></i></div><div class="pm-list"><div class="pm-li"><i class="pm-sw" style="background:#3a3d47"></i><span>Technic Pin 3L</span><span class="n">212</span></div><div class="pm-li"><i class="pm-sw" style="background:#2c4fa3"></i><span>Technic Axle 5</span><span class="n">64</span></div><div class="pm-li"><i class="pm-sw" style="background:#c0392b"></i><span>Plate 2 x 4</span><span class="n">18</span></div><i class="pin" data-n="3"></i></div><div class="pm-row sb"><span class="pm-sec pm-small">Official · Unofficial · Missing</span><span class="pm-btn ">Export…</span><i class="pin" data-n="4"></i></div></div>
+</PanelMock>
+
+## Assembly
+
+How the parts come together, for the assembly animation.
+
+<PanelMock id="vw-assembly" items={["<strong>Progress, Spread, Distance, Stagger, Spin</strong>: how far the model is assembled, how the parts spread out, how far they come from, the delay between parts, and how much they turn. Each can be keyed in the timeline.", "<strong>Settings</strong> and <strong>Reset</strong>: reset removes the assembly tracks and restores the defaults. The assembly is an attribute of the model."]}>
+<div class="pm-head"><b>Assembly</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-sl"><span class="pm-sec">Progress</span><i class="tr" style="--v:60%"></i><span class="v">60 %</span><i class="pin" data-n="1"></i></div><div class="pm-sl"><span class="pm-sec">Spread</span><i class="tr" style="--v:35%"></i><span class="v">35</span></div><div class="pm-sl"><span class="pm-sec">Distance</span><i class="tr" style="--v:50%"></i><span class="v">50</span></div><div class="pm-sl"><span class="pm-sec">Stagger</span><i class="tr" style="--v:20%"></i><span class="v">20 %</span></div><div class="pm-sl"><span class="pm-sec">Spin</span><i class="tr" style="--v:10%"></i><span class="v">10°</span></div><div class="pm-row sb"><div class="pm-fold">Settings</div><span class="pm-btn ">Reset</span><i class="pin" data-n="2"></i></div><span class="pm-sec pm-small">Example values.</span></div>
+</PanelMock>
+
+## Setting
+
+The background of the model: sky, ground, horizon and what is placed on it.
+
+<PanelMock id="vw-setting" items={["<strong>Show the setting</strong>: turns the background on or off. Lights need it on to light the model.", "<strong>Gallery</strong>: the settings provided with the program, and your own. Pick one to start from.", "<strong>Groups</strong> of settings: horizon, placement (size, position), image, ground surface, placed props (stones, kept clear of the model), backdrops and platform. Each folds.", "<strong>Save as…</strong> keeps your changes as your own setting; <strong>Revert</strong> goes back to the one you started from."]}>
+<div class="pm-head"><b>Setting</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-tg"><span>Show the setting</span><i class="sw on"></i><i class="pin" data-n="1"></i></div><span class="pm-label">Gallery</span><div class="pm-seg"><span class="on">Provided</span><span class="">My settings</span></div><div class="pm-tiles"><span class="pm-tile">Desert</span><span class="pm-tile">Studio</span><span class="pm-tile">Forest</span></div><i class="pin" data-n="2"></i><div class="pm-fold">Horizon<i class="pin" data-n="3"></i></div><div class="pm-fold">Placement</div><div class="pm-fold">Image</div><div class="pm-fold">Ground surface</div><div class="pm-fold">Placed props</div><div class="pm-fold">Backdrop</div><div class="pm-fold">Platform</div><div class="pm-row sb"><span class="pm-btn ">Save as…</span><span class="pm-btn ">Revert</span><i class="pin" data-n="4"></i></div><span class="pm-sec pm-small">Names of the example tiles are made up.</span></div>
+</PanelMock>
+
+## Lights
+
+The lights of the scene.
+
+<PanelMock id="vw-lights" items={["<strong>The list</strong>: the number of lights and the limit; <strong>Add</strong> puts one more.", "<strong>A light</strong>: its intensity, azimuth and elevation, whether it casts shadows, and for spots the aim, cone and soft edge. Duplicate or remove it. Its handle also appears in the 3D view.", "<strong>The scene sun</strong>: the sun of the setting, which follows the setting's own parameters."]}>
+<div class="pm-head"><b>Lights</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-row sb"><span class="pm-strong">Lights · 2 / 8</span><span class="pm-btn ">Add</span><i class="pin" data-n="1"></i></div><div class="pm-card"><span class="pm-strong">Lamp 1</span><div class="pm-sl"><span class="pm-sec">intensity</span><i class="tr" style="--v:70%"></i><span class="v">1.4</span></div><div class="pm-sl"><span class="pm-sec">azimuth</span><i class="tr" style="--v:30%"></i><span class="v">40°</span></div><div class="pm-sl"><span class="pm-sec">elevation</span><i class="tr" style="--v:45%"></i><span class="v">45°</span></div><div class="pm-tg"><span>shadows</span><i class="sw on"></i></div><div class="pm-row"><span class="pm-btn ">Duplicate</span><span class="pm-btn ">Remove</span></div><i class="pin" data-n="2"></i></div><div class="pm-card"><span class="pm-strong">Scene sun</span><i class="pin" data-n="3"></i><div class="pm-sl"><span class="pm-sec">intensity</span><i class="tr" style="--v:55%"></i><span class="v">1.0</span></div></div><span class="pm-sec pm-small">Example values.</span></div>
+</PanelMock>
+
+## Cameras
+
+The shooting cameras.
+
+<PanelMock id="vw-cameras" items={["<strong>Add a camera</strong>: a shooting camera that stands where the view camera is.", "<strong>A camera</strong>: select it to edit it, look through it, lock it so it no longer moves.", "<strong>Placement, Lens and Sharpness</strong>: where it stands and what it aims at, the focal length or field, and the depth of field (focus and aperture).", "<strong>Split screen</strong>: shows the shooting cameras side by side in the 3D view."]}>
+<div class="pm-head"><b>Cameras</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-row sb"><span class="pm-strong">Cameras</span><span class="pm-btn ">+ from the view</span><i class="pin" data-n="1"></i></div><div class="pm-li"><span class="pm-grow">Free view</span><span class="pm-sec pm-small">not a shooting camera</span></div><div class="pm-card"><span class="pm-strong">decouverte</span><i class="pin" data-n="2"></i><span class="pm-label">Placement</span><span class="pm-small pm-sec">position (eye) · aimed at</span><span class="pm-label">Lens</span><div class="pm-sl"><span class="pm-sec">focal length</span><i class="tr" style="--v:40%"></i><span class="v">35 mm</span></div><span class="pm-label">Sharpness</span><div class="pm-seg"><span class="on">All sharp</span><span class="">Depth of field</span></div><i class="pin" data-n="3"></i></div><div class="pm-tg"><span>Split screen (live)</span><i class="sw "></i><i class="pin" data-n="4"></i></div><span class="pm-sec pm-small">Example values.</span></div>
+</PanelMock>
+
+## Take pictures
+
+Pictures of the model, from the cameras.
+
+<PanelMock id="vw-capture" items={["<strong>Take a picture</strong> and <strong>Settings…</strong>: shoot now, or open the full settings.", "<strong>Source</strong>: the current camera, all the cameras, or all the compositions.", "<strong>Format and size</strong> of the pictures. They are saved in the <code>tessera-shots</code> folder and a toast says how many and where."]}>
+<div class="pm-head"><b>Take pictures</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-row"><span class="pm-btn go">Take a picture</span><span class="pm-btn ">Settings…</span><i class="pin" data-n="1"></i></div><span class="pm-label">Source</span><div class="pm-seg"><span class="on">Current camera</span><span class="">All cameras</span><span class="">All compositions</span><i class="pin" data-n="2"></i></div><span class="pm-label">Format</span><div class="pm-seg"><span class="on">PNG</span><span class="">JPEG</span></div><span class="pm-label">Size</span><span class="pm-field">1920 × 1080</span><i class="pin" data-n="3"></i><span class="pm-sec pm-small">Example choices. Taking pictures works in the desktop application.</span></div>
+</PanelMock>
+
+## Composition
+
+Several cameras in one frame: layers, masks, opacity and transitions.
+
+<PanelMock id="vw-composition" items={["<strong>Compositions</strong>: several cameras in one frame; create one, rename, duplicate, delete. The panel suggests starting layouts.", "<strong>Layers</strong>: each layer shows a camera or a picture; the last one is on top. Add, duplicate, reorder.", "<strong>A layer</strong>: its source, its shape (four corners, rectangle, ellipse or a mask), and its look: opacity, soft edge, border. K adds a key on what you set."]}>
+<div class="pm-head"><b>Composition</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-row sb"><span class="pm-strong">Compositions</span><span class="pm-btn ">New composition</span><i class="pin" data-n="1"></i></div><div class="pm-card"><span class="pm-strong">Composition 1</span> <span class="pm-sec pm-small">2 layers</span><span class="pm-label">Background</span><span class="pm-label">Layers (the last is on top)</span><div class="pm-li"><span>Layer 1</span><span class="n">decouverte</span></div><div class="pm-li"><span>Layer 2</span><span class="n">galerie</span><i class="pin" data-n="2"></i></div><span class="pm-btn ">Add a layer</span></div><div class="pm-card"><span class="pm-label">Layer</span><span class="pm-label">Source</span><div class="pm-seg"><span class="on">Camera</span><span class="">Picture</span></div><span class="pm-label">Shape</span><div class="pm-seg"><span class="">4 corners</span><span class="on">Rectangle</span><span class="">Ellipse</span></div><div class="pm-sl"><span class="pm-sec">Opacity</span><i class="tr" style="--v:100%"></i><span class="v">100 %</span></div><div class="pm-sl"><span class="pm-sec">Soft edge</span><i class="tr" style="--v:10%"></i><span class="v">10 %</span></div><div class="pm-sl"><span class="pm-sec">Border</span><i class="tr" style="--v:0%"></i><span class="v">0</span></div><i class="pin" data-n="3"></i></div></div>
+</PanelMock>
+
+## Points of interest
+
+Named places of the model that cameras can aim at.
+
+<PanelMock id="vw-pois" items={["<strong>Add</strong>: a named point put where the view looks.", "<strong>A point</strong>: its name, its position, a lock so it no longer moves with the mouse, and buttons to make the selected camera aim at it or to go to it. Cameras can then aim at it, also during an animation."]}>
+<div class="pm-head"><b>Points of interest</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-row sb"><span class="pm-strong">Points · 2</span><span class="pm-btn ">+</span><i class="pin" data-n="1"></i></div><div class="pm-list"><div class="pm-li"><span class="pm-grow">Point 1</span><span class="pm-sec pm-small">position</span><span class="pm-btn sq">🔒</span><span class="pm-btn sq">⌖</span></div><div class="pm-li"><span class="pm-grow">winch</span><span class="pm-sec pm-small">position</span><span class="pm-btn sq">🔓</span><span class="pm-btn sq">⌖</span></div><i class="pin" data-n="2"></i></div><span class="pm-sec pm-small">Without any: “None. A point of interest can be aimed at from a camera.” Example names.</span></div>
+</PanelMock>
+
+## Timeline
+
+The timeline is a switch, not a panel: it opens the bar at the bottom of the window, with the transport (go to start, play, go to end), the time code, the shooting cameras as clips, the cuts between them and the loop button. It is described in [Animation](/tessera-studio/viewer/animation/).
+
+:::caution[To check in the application]
+These panels are drawn from the interface strings and the code, not from screenshots of each one: the exact layout and a few controls are to be confirmed in the application.
+:::
+
+The other modes reuse some of these panels: see [the four modes](/tessera-studio/getting-started/modes/).

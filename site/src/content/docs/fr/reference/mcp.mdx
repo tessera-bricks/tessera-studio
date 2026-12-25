@@ -1,0 +1,97 @@
+---
+title: "Pilotage par MCP"
+description: "Laisser un assistant (Claude Code…) piloter le studio Tessera : scène, animation, modèle, notice, captures."
+sidebar:
+  order: 4
+---
+import PanelMock from '../../../../components/PanelMock.astro';
+
+Un assistant compatible MCP peut régler une scène, l'animer, modifier le modèle, composer la notice et regarder le résultat. Cette fonction existe **dans l'application de bureau seulement** (pas dans la version web).
+
+## Activer le serveur
+
+1. Ouvrez le menu **Aide**, puis **Serveur MCP…**.
+2. Allumez l'interrupteur : l'état passe à **En écoute**.
+3. Cliquez **Copier la commande** et collez-la dans un terminal : l'assistant connaît désormais le studio.
+
+<PanelMock id="mcp-menu" items={["<strong>Serveur MCP…</strong> : ouvre la fenêtre du serveur. Elle est dans le menu Aide, dans les trois modes."]}>
+<div class="pm-row" style="gap:.1rem;padding:.45rem .4rem;background:#16171b;border-radius:8px 8px 0 0"><span class="pm-btn" style="padding:.2rem .4rem;background:transparent;">Fichier</span><span class="pm-btn" style="padding:.2rem .4rem;background:transparent;">Édition</span><span class="pm-btn" style="padding:.2rem .4rem;background:transparent;">Affichage</span><span class="pm-btn" style="padding:.2rem .4rem;background:transparent;">Outils</span><span class="pm-btn" style="padding:.2rem .4rem;background:transparent;background:#3b3223;color:#f6b73c">Aide</span></div><div class="pm-body" style="gap:.15rem"><div class="pm-li" style="padding:.35rem .6rem"><span class="pm-grow">Tutoriel…</span></div><div class="pm-li" style="padding:.35rem .6rem"><span class="pm-grow">Raccourcis clavier</span></div><div class="pm-li" style="background:#3b3223;box-shadow:inset 0 0 0 1.5px #f6b73c;padding:.35rem .6rem"><span class="pm-grow">Serveur MCP…</span><i class="pin" data-n="1"></i></div><div class="pm-li" style="padding:.35rem .6rem"><span class="pm-grow">Journaux…</span></div><div style="height:1px;background:#353842"></div><div class="pm-li" style="padding:.35rem .6rem"><span class="pm-grow">Signaler un problème…</span><span class="pm-sec pm-small">Alt+Cmd+B</span></div><div class="pm-li" style="padding:.35rem .6rem"><span class="pm-grow">À propos de Tessera</span></div></div>
+</PanelMock>
+
+### La fenêtre
+
+<PanelMock id="mcp-window" items={["<strong>État et interrupteur</strong> : « En écoute » avec l'adresse, ou « Arrêté », et l'heure du dernier appel. L'interrupteur démarre et arrête le serveur.", "<strong>L'interrupteur</strong> : allumé, le serveur écoute sur <code>127.0.0.1</code> au port indiqué dessous ; éteint, rien n'est ouvert.", "<strong>Onglets</strong> : <strong>Connexion</strong> (celui-ci), <strong>Dossiers</strong> et <strong>Activité</strong>.", "<strong>Assistant</strong> : <strong>Claude Code</strong> donne une commande à coller dans un terminal ; <strong>Autre (JSON)</strong> donne la configuration à mettre dans le fichier d'un autre assistant.", "<strong>Port</strong> : 7878 par défaut. On peut le changer tant que le serveur est arrêté.", "<strong>La commande</strong> à donner à l'assistant. Le jeton n'est montré que par ses deux bouts ; le bouton de copie le copie en entier.", "<strong>Copier la commande</strong> : met dans le presse-papiers la commande complète, avec le jeton entier.", "<strong>Jeton</strong> : le secret qui laisse entrer un assistant, montré par ses bouts.", "<strong>Afficher, Copier, Nouveau jeton</strong> : montrer le jeton entier, le copier, ou en créer un nouveau (l'ancien cesse aussitôt de marcher).", "<strong>Démarrer le serveur à l'ouverture du studio</strong> : le serveur revient à chaque lancement.", "<strong>Un rappel</strong> : le jeton donne accès à ce studio ; ne le partagez pas."]}>
+<div class="pm-head"><b style="text-align:center">Serveur MCP</b><i class="ic x"></i></div><div class="pm-body"><div class="pm-row sb"><span><span class="pm-sw" style="display:inline-block;border-radius:50%;vertical-align:-2px;margin-right:.5rem!important"></span>Arrêté<i class="pin" data-n="1"></i></span><span class="pm-tg"><i class="sw"></i><i class="pin" data-n="2"></i></span></div><span class="pm-sec pm-small">Un assistant (Claude Code…) pilote cette fenêtre. Il écoute sur 127.0.0.1 uniquement.</span><div class="pm-seg"><span class="on">Connexion</span><span>Dossiers</span><span>Activité</span></div><i class="pin" data-n="3"></i><div class="pm-row"><span class="pm-sec">Assistant</span><span class="pm-field">Claude Code ▾</span><i class="pin" data-n="4"></i><span class="pm-sec">Port</span><span class="pm-field">7878</span><i class="pin" data-n="5"></i></div><div class="pm-code" style="white-space:normal"><span style="white-space:normal;word-break:break-all">claude mcp add --transport http tessera http://127.0.0.1:7878/mcp --header "Authorization: Bearer 3f743625…90aa"</span></div><i class="pin" data-n="6"></i><div class="pm-row"><span class="pm-btn go">Copier la commande</span><i class="pin" data-n="7"></i></div><span class="pm-label">Jeton</span><div class="pm-row"><span class="pm-field">3f743625…90aa</span><i class="pin" data-n="8"></i></div><div class="pm-row"><span class="pm-btn">Afficher</span><span class="pm-btn">Copier</span><span class="pm-btn">Nouveau jeton</span><i class="pin" data-n="9"></i></div><div class="pm-tg"><span>Démarrer le serveur à l'ouverture du studio</span><i class="sw"></i><i class="pin" data-n="10"></i></div><span class="pm-small" style="color:#f6b73c!important">Le jeton donne accès à ce studio : ne le partagez pas.</span><i class="pin" data-n="11"></i><div class="pm-row" style="justify-content:flex-end"><span class="pm-btn go">Fermer</span></div></div>
+</PanelMock>
+
+Les textes de la fenêtre suivent la langue de l'application. Elle est dessinée en HTML d'après le code.
+
+### Les onglets Dossiers et Activité
+
+<PanelMock id="mcp-folders" items={["<strong>Dossier du modèle ouvert</strong> : toujours lisible, jamais retirable.", "<strong>Un dossier ajouté</strong> : lisible, ou lisible et inscriptible (liste déroulante) ; la croix le retire.", "<strong>Ajouter un dossier</strong> : ouvre le sélecteur de dossier du système."]}>
+<div class="pm-head"><b>Dossiers</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-row sb"><span class="pm-sec">Dossier du modèle ouvert</span><span class="pm-sec pm-small">Lecture</span><i class="pin" data-n="1"></i></div><div class="pm-li"><span class="pm-grow pm-small" style="font-family:ui-monospace,monospace">&#126;/Lego/models</span><span class="pm-field" style="min-width:5.5rem">Lecture et écriture</span><span class="pm-sec">×</span><i class="pin" data-n="2"></i></div><div class="pm-li"><span class="pm-grow pm-small" style="font-family:ui-monospace,monospace">&#126;/Lego/references</span><span class="pm-field" style="min-width:5.5rem">Lecture</span><span class="pm-sec">×</span></div><div class="pm-btn">+ Ajouter un dossier<i class="pin" data-n="3"></i></div><span class="pm-sec pm-small">Le dossier du modèle ouvert est toujours lisible. Écriture : fichiers .json et images seulement.</span></div>
+</PanelMock>
+
+<PanelMock id="mcp-activity" items={["<strong>Les derniers appels</strong> de l'assistant, avec l'heure ; un avertissement est en orange, une erreur en rouge.", "<strong>Ouvrir mcp.log</strong> : ouvre le journal complet dans le système."]}>
+<div class="pm-head"><b>Activité</b><i class="ic min"></i><i class="ic dock"></i><i class="ic x"></i></div><div class="pm-body"><div class="pm-box" style="display:grid;gap:.4rem;padding:.5rem"><div class="pm-row" style="justify-content:flex-start;text-align:left"><span class="pm-sec pm-small" style="font-family:ui-monospace,monospace;flex:none">14:02:11</span><span class="pm-small" style="text-align:left;">set_params  stage_preset=jungle</span></div><div class="pm-row" style="justify-content:flex-start;text-align:left"><span class="pm-sec pm-small" style="font-family:ui-monospace,monospace;flex:none">14:02:12</span><span class="pm-small" style="text-align:left;">capture  camera=1</span></div><div class="pm-row" style="justify-content:flex-start;text-align:left"><span class="pm-sec pm-small" style="font-family:ui-monospace,monospace;flex:none">14:02:40</span><span class="pm-small" style="text-align:left;color:#ff9f40">edit_list  (not in this mode)</span></div><i class="pin" data-n="1"></i></div><div class="pm-btn">Ouvrir mcp.log<i class="pin" data-n="2"></i></div><span class="pm-sec pm-small">Exemples d'appels.</span></div>
+</PanelMock>
+
+:::caution[À vérifier dans l'application]
+Les onglets Dossiers et Activité sont dessinés d'après le code (comme la fenêtre Connexion, dessinée d'après une capture). Les valeurs d'exemple sont inventées.
+:::
+
+### Autres assistants
+
+Avec **Autre (JSON)**, la fenêtre donne la configuration à mettre dans le fichier de l'assistant :
+
+```json
+{"mcpServers":{"tessera":{"type":"http","url":"http://127.0.0.1:7878/mcp","headers":{"Authorization":"Bearer <jeton>"}}}}
+```
+
+Pour Claude Code, la commande ressemble à :
+
+```sh
+claude mcp add --transport http tessera http://127.0.0.1:7878/mcp \
+  --header "Authorization: Bearer <jeton>"
+```
+
+### En ligne de commande
+
+Deux autres façons de se connecter, sans la fenêtre.
+
+| Option | Usage |
+|---|---|
+| `--mcp` | Par l'entrée et la sortie standard : l'assistant lance lui-même le studio et lui parle par un tube. Rien à protéger. |
+| `--mcp-http [--mcp-port N]` | Par HTTP sur `127.0.0.1` (port 7878 par défaut) : l'assistant se branche sur le studio déjà ouvert. |
+
+### Sécurité
+
+- Le serveur n'écoute que sur `127.0.0.1`.
+- Chaque requête doit porter `Authorization: Bearer <jeton>`. Le jeton donne accès à votre studio : ne le partagez pas. Un bouton en génère un nouveau.
+- Une requête qui porte un en-tête `Origin` (donc venant d'une page web) est refusée, tout comme un `Host` qui n'est pas un nom local.
+
+## Ce que l'assistant peut toucher
+
+- Il **lit** le dossier du modèle ouvert et les dossiers donnés par `--mcp-read` (ou ajoutés dans l'onglet *Dossiers* de la fenêtre MCP).
+- Il **écrit** seulement dans les dossiers donnés par `--mcp-write` ; s'il n'y en a aucun, dans `tessera-shots/`. Seuls les fichiers `.json` et les images sont acceptés.
+
+Un chemin qui sort de ces dossiers est refusé, même par un lien symbolique. L'onglet *Activité* montre les derniers appels ; le journal complet est `mcp.log`.
+
+## Outils
+
+Le mode affiché à l'écran est celui qui répond.
+
+| Groupe | Outils |
+|---|---|
+| État et paramètres | `app_state`, `list_params`, `get_params`, `set_params`, `stage_preset` |
+| Caméras | `add_camera`, `update_camera`, `remove_camera`, `look_through` |
+| Animation | `set_key`, `remove_key`, `set_formula`, `add_cut`, `clear_timeline`, `set_timeline`, `set_time` |
+| Images | `capture`, `contact_sheet`, `render_sequence` |
+| Fichiers de scène | `save_scene`, `load_scene` |
+| Éditeur de modèle | `edit_list`, `edit_select`, `edit_move`, `edit_rotate`, `edit_place`, `edit_add`, `edit_color`, `edit_delete`, `edit_duplicate`, `edit_clipboard`, `edit_step`, `edit_visibility`, `edit_open_file`, `edit_history`, `edit_options`, `edit_find_parts`, `edit_view`, `edit_save` |
+| Notice | `notice_page_add`, `notice_page_remove`, `notice_block_set`, `notice_block_remove`, `notice_show_page`, `notice_export_pdf`, `notice_save` |
+
+- Le **Viewer** accepte tous les outils sauf `edit_` et `notice_`.
+- L'**éditeur de modèle** accepte les outils `edit_`, plus `app_state` et `capture`.
+- La **Notice** accepte les outils `notice_`, plus `app_state` et `capture` (avec le paramètre `page`).
+- L'éditeur de pièce n'est pas encore pilotable.

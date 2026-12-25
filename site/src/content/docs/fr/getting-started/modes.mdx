@@ -1,0 +1,52 @@
+---
+title: "Les quatre modes"
+description: "À quoi sert chaque mode de Tessera Studio, et ce qu'ils ont en commun."
+sidebar:
+  order: 5
+---
+import InViewer from '../../../../components/InViewer.astro';
+
+
+Tessera Studio est une seule fenêtre à quatre modes. On passe de **Viewer** à **Éditer** puis **Notice** dans la barre du haut ; l'**éditeur de pièce** est le mode d'édition d'une seule pièce `.dat`, ouvert par un fichier `.dat` ou **Nouvelle pièce**.
+
+| Mode | Sert à | Pour l'ouvrir | Détails |
+|---|---|---|---|
+| **Viewer** | Regarder un modèle : étape par étape, dans un décor, avec des caméras, une timeline et une animation de montage | Le mode par défaut d'un modèle ou d'un `.tsra` | [Panneaux](/tessera-studio/fr/viewer/panels/), [gestes](/tessera-studio/fr/viewer/shortcuts/) |
+| **Éditeur de modèle** | Construire et modifier un modèle : poser des pièces, couleurs, étapes, sous-modèles, contrôle de qualité | **Éditer** dans la barre du haut | [Panneaux](/tessera-studio/fr/model-editor/panels/), [gestes](/tessera-studio/fr/model-editor/shortcuts/) |
+| **Éditeur de pièce** | Dessiner et vérifier une seule pièce, ligne par ligne | Un fichier `.dat`, ou **Nouvelle pièce** | [Panneaux](/tessera-studio/fr/part-editor/panels/), [gestes](/tessera-studio/fr/part-editor/shortcuts/) |
+| **Notice** | Mettre en page la notice de montage et l'exporter en PDF ou en PNG | **Notice** dans la barre du haut | [Sections](/tessera-studio/fr/instructions/panels/), [gestes](/tessera-studio/fr/instructions/shortcuts/) |
+
+Le Viewer est la référence : il contient le décor, les caméras et l'animation, et les autres modes reprennent sa vue du modèle. Le petit œil <InViewer /> dans les tableaux de cette documentation indique ce qui est **aussi dans le Viewer**.
+
+## Quel mode a quoi
+
+| Fonction | Viewer | Éditeur de modèle | Éditeur de pièce | Notice |
+|---|:-:|:-:|:-:|:-:|
+| Orbite, déplacement et zoom de la vue 3D <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Informations du modèle et style de rendu (couleur, argile, BFC, facettes) <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> |
+| Arbre du modèle <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> |
+| Étapes de montage <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> |
+| Liste des pièces <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> |
+| Problèmes et contrôles <InViewer /> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Décor et lumières | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> |
+| Caméras de prise de vue et images | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> |
+| Timeline, clés et formules | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> |
+| Animation de montage | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> |
+| Poser et déplacer des pièces | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> |
+| Couleurs : choisir, remplacer, filtrer | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Propriétés de la sélection | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Historique des annulations | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Éditer les lignes, sommets et faces d'une pièce | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Texte LDraw du fichier | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> | <span class="no-mark">—</span> |
+| Pages, page de garde et export PDF ou PNG | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="no-mark">—</span> | <span class="yes-mark">✓</span> |
+
+:::caution[À vérifier dans l'application]
+Ce tableau vient des panneaux que chaque mode déclare et des textes de l'interface. Quelques cases (par exemple le décor et les lumières dans la Notice, qui dessine la page de garde à partir d'un décor) décrivent ce qu'un mode utilise plutôt qu'un panneau qui lui est propre.
+:::
+
+## Ce que les modes ont en commun
+
+- Les mêmes raccourcis pour ouvrir, enregistrer, fermer et cadrer : voir [Raccourcis clavier](/tessera-studio/fr/reference/shortcuts/).
+- Des panneaux qu'on déplace, amarre, détache ou range dans les rails sur les côtés ; chaque mode retient sa propre disposition.
+- L'éditeur de modèle et l'éditeur de pièce partagent les gestes de caméra et les raccourcis de vue du Viewer.
+- Tout s'enregistre dans les mêmes fichiers : un modèle, une scène, une archive `.tsra` (voir [Fichiers et dossiers](/tessera-studio/fr/reference/files/)).

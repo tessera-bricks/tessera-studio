@@ -1,0 +1,160 @@
+---
+title: "Quick start"
+description: "The main areas of each mode, and where to read more about each."
+sidebar:
+  order: 3
+---
+import Annotated from '../../../components/Annotated.astro';
+import ModeTabs from '../../../components/ModeTabs.astro';
+
+Pick a mode: each tab shows its main areas on a screenshot, the first steps, and where to read more. The modes are described in [the four modes](/tessera-studio/getting-started/modes/).
+
+<ModeTabs labels={{ viewer: 'Viewer', edit: 'Model editor', part: 'Part editor', notice: 'Instructions' }}>
+<Fragment slot="viewer">
+
+The **Viewer** is where you look at a model: step by step, in a setting, from shooting cameras, with an animation. It is the mode a model opens in. Here are its main areas.
+
+<Annotated
+  id="viewer"
+  src="/tessera-studio/img/shots/en/mode-viewer.jpg"
+  alt="The Viewer, with its main areas numbered"
+  width={2200}
+  height={1380}
+  items={[
+    { box: [0.0, 0.0, 17.27, 3.33], text: '<strong>Menus</strong>: File, Edit, View, Tools and Help. Open, save and settings are here.' },
+    { box: [0.64, 3.77, 22.27, 4.06], text: '<strong>Mode switch</strong>: Viewer, Edit and Instructions. See <a href="/tessera-studio/getting-started/modes/">the four modes</a>.' },
+    { box: [76.82, 3.77, 22.73, 4.06], text: '<strong>File name, Save and Export</strong>: the model open, and where it leaves the program (pictures, video, glTF…). See <a href="/tessera-studio/reference/files/">Files and folders</a>.' },
+    { box: [0.0, 10.72, 22.73, 81.88], text: '<strong>Left panels</strong> (and the icon rail on the far left): lights, cameras, composition, build steps… Each panel can be opened, folded, moved or floated. See <a href="/tessera-studio/viewer/panels/">Viewer panels</a>.' },
+    { box: [22.73, 10.72, 57.45, 81.88], text: '<strong>The 3D view</strong>: orbit, pan and zoom the model in its setting. The bar at the top left picks the viewing angle or a shooting camera and locks the view. See <a href="/tessera-studio/viewer/navigation/">Navigation and steps</a>.' },
+    { box: [80.27, 10.72, 19.55, 81.88], text: '<strong>Right panels</strong>: the model (counts and render style), the setting and the assembly. See <a href="/tessera-studio/viewer/settings/">Setting and lights</a>.' },
+    { box: [0.0, 92.9, 100.0, 4.49], text: '<strong>Timeline</strong>: play, the time, the shooting cameras as clips and the cuts between them. See <a href="/tessera-studio/viewer/animation/">Animation</a>.' },
+    { box: [0.0, 97.54, 100.0, 2.46], text: '<strong>Hint bar</strong>: the mouse and keys of the moment. All the shortcuts are in <a href="/tessera-studio/viewer/shortcuts/">Viewer gestures and shortcuts</a>.' },
+  ]}
+/>
+
+<p class="mode-sub">First steps</p>
+
+1. **Open a model** with **File › Open** (**Cmd / Ctrl + O**) or drop it on the window.
+2. **Turn around it**: drag to orbit, right-drag to pan, wheel to zoom; **F** frames the whole model.
+3. **Walk through the steps** with **←** and **→**, or open the **Build steps** panel.
+4. **Change the look** in the **Model** panel (colour, clay, facets) and the setting in **Setting**.
+5. **Add a shooting camera**, then press **Space** to play the timeline.
+
+<p class="mode-sub">Read more</p>
+
+- [Navigation and steps](/tessera-studio/viewer/navigation/), [Setting and lights](/tessera-studio/viewer/settings/), [Cameras](/tessera-studio/viewer/cameras/), [Animation](/tessera-studio/viewer/animation/)
+- [Viewer panels](/tessera-studio/viewer/panels/) and [gestures and shortcuts](/tessera-studio/viewer/shortcuts/)
+
+</Fragment>
+<Fragment slot="edit">
+
+The **model editor** is where you build and change a model: place parts, colour them, order the steps, group them into sub-models. Choose **Edit** in the top bar, or start from **New empty model**. Here are its main areas.
+
+<Annotated
+  id="edit"
+  src="/tessera-studio/img/shots/en/mode-edit.jpg"
+  alt="The model editor, with its main areas numbered"
+  width={2200}
+  height={1380}
+  items={[
+    { box: [0.64, 3.77, 22.27, 4.06], text: '<strong>Mode switch</strong>: you are in <strong>Edit</strong>. The menus are above, the file name, <strong>Save</strong> and <strong>Export</strong> at the right.' },
+    { box: [0.0, 8.12, 22.73, 2.61], text: '<strong>Undo, Redo</strong> and the number of parts of the model.' },
+    { box: [0.64, 10.87, 33.64, 2.61], text: '<strong>Grid and snapping</strong>: the step of the move (stud, half, plate, free), the angle of a turn, and the aids that attract parts to each other. See <a href="/tessera-studio/model-editor/parts/">Placing parts</a>.' },
+    { box: [0.27, 13.77, 2.55, 39.49], text: '<strong>Tools</strong>: select (V), move (G), rotate (R), add (A), align (M), paint (P), eyedropper (E), hide (H) and frame (F). See <a href="/tessera-studio/model-editor/parts/">Placing parts</a> and <a href="/tessera-studio/model-editor/colors/">Colours</a>.' },
+    { box: [3.0, 13.77, 2.91, 16.67], text: '<strong>Left rail</strong>: the model tree, build steps, the view and the history, as panels you open on demand. See <a href="/tessera-studio/model-editor/steps/">Build steps</a>.' },
+    { box: [5.91, 13.62, 91.18, 3.33], text: '<strong>Tab of the open (sub-)model</strong>: you can work in the main model or in one of its sub-models.' },
+    { box: [5.91, 17.1, 91.18, 80.14], text: '<strong>The 3D view</strong>: click to select, drag to move with snapping. The selection shows its size in studs. See <a href="/tessera-studio/model-editor/parts/">Placing parts</a>.' },
+    { box: [97.18, 13.77, 2.82, 23.91], text: '<strong>Right rail</strong>: properties, colours, parts and the file, as panels. See <a href="/tessera-studio/model-editor/panels/">Model editor panels</a>.' },
+    { box: [0.0, 97.54, 100.0, 2.46], text: '<strong>Hint bar</strong>: what the mouse and keys do right now. See <a href="/tessera-studio/model-editor/shortcuts/">gestures and shortcuts</a>.' },
+  ]}
+/>
+
+<p class="mode-sub">First steps</p>
+
+1. **Start** with **New empty model** or open a model, then choose **Edit**.
+2. **Add a part** with **A**, search it in the **Parts** panel and click in the view: it snaps onto what is below.
+3. **Move and turn** it with **G** and **R**; **Alt + drag** moves a copy.
+4. **Colour** it with the **Colours** panel and the paint tool (**P**).
+5. **Check** with the quality check, then **Save** (**Cmd / Ctrl + S**).
+
+<p class="mode-sub">Read more</p>
+
+- [Placing parts](/tessera-studio/model-editor/parts/), [Colours](/tessera-studio/model-editor/colors/), [Build steps](/tessera-studio/model-editor/steps/), [Quality check](/tessera-studio/model-editor/quality-check/)
+- [Model editor panels](/tessera-studio/model-editor/panels/) and [gestures and shortcuts](/tessera-studio/model-editor/shortcuts/)
+
+</Fragment>
+<Fragment slot="part">
+
+The **part editor** is where you draw and check a single part, line by line. Open a `.dat` file, or choose **New part** on the start screen. Here are its main areas.
+
+<Annotated
+  id="part"
+  src="/tessera-studio/img/shots/en/mode-part.jpg"
+  alt="The part editor, with its main areas numbered"
+  width={2200}
+  height={1380}
+  items={[
+    { box: [0.64, 3.99, 13.64, 3.48], text: '<strong>Title and file</strong>: the part editor has no mode switch. The name of the part and <strong>Save</strong> are at the right.' },
+    { box: [0.64, 8.12, 19.09, 2.61], text: '<strong>Undo, Redo</strong> and the number of lines of the part.' },
+    { box: [0.64, 10.87, 22.27, 2.75], text: '<strong>What you pick</strong>: all, vertex, line, face, sub-part; and whether a change is <strong>Linked</strong> to what shares the vertex or <strong>Alone</strong>.' },
+    { box: [23.64, 10.87, 40.0, 2.75], text: '<strong>Display, grid and magnets</strong>: how the part is drawn, the grid step, and the aids that snap to studs and plates. See <a href="/tessera-studio/part-editor/guides/">Guides</a>.' },
+    { box: [0.27, 13.77, 2.0, 42.75], text: '<strong>Tools</strong>: select, move, rotate, scale, and the drawing tools (line, triangle, quad, circle). See <a href="/tessera-studio/part-editor/drawing/">Drawing a part</a>.' },
+    { box: [3.18, 17.03, 18.86, 78.99], text: '<strong>Left panels</strong>: part contents (the lines, in groups), the reference picture to trace from, and the LDraw text of the file.' },
+    { box: [22.5, 13.62, 57.64, 83.7], text: '<strong>The 3D view</strong>: click to pick a vertex, a line or a face; drag to move it on the grid. The buttons at the top right split the view in one, two or four. See <a href="/tessera-studio/part-editor/drawing/">Drawing a part</a>.' },
+    { box: [80.82, 17.03, 18.86, 78.99], text: '<strong>Right panels</strong>: the size of the part in studs and plates, the properties of the pick, and the sub-files to insert. See <a href="/tessera-studio/part-editor/panels/">Part editor panels</a>.' },
+    { box: [0.0, 97.54, 100.0, 2.46], text: '<strong>Hint bar</strong>: the mouse and keys of the moment. See <a href="/tessera-studio/part-editor/shortcuts/">gestures and shortcuts</a>.' },
+  ]}
+/>
+
+<p class="mode-sub">First steps</p>
+
+1. **Open a part** (a `.dat`) or choose **New part**.
+2. **Pick** a vertex, a line or a face, and drag it: it snaps to the grid.
+3. **Draw** with the line, triangle, quad and circle tools (**L**, **T**, **Q**, **C**).
+4. **Insert a sub-file** (a stud, a cylinder…) from the **Sub-file** panel.
+5. **Check** the part against the library rules, then **Save**.
+
+<p class="mode-sub">Read more</p>
+
+- [Drawing a part](/tessera-studio/part-editor/drawing/), [Guides](/tessera-studio/part-editor/guides/), [Checks](/tessera-studio/part-editor/checks/)
+- [Part editor panels](/tessera-studio/part-editor/panels/) and [gestures and shortcuts](/tessera-studio/part-editor/shortcuts/)
+
+</Fragment>
+<Fragment slot="notice">
+
+The **Instructions** mode lays out the building instructions of a model as pages and exports them as PDF or PNG. Choose **Instructions** in the top bar. Here are its main areas.
+
+<Annotated
+  id="notice"
+  src="/tessera-studio/img/shots/en/mode-notice.jpg"
+  alt="The Instructions mode, with its main areas numbered"
+  width={2200}
+  height={1380}
+  items={[
+    { box: [0.64, 3.77, 22.73, 4.06], text: '<strong>Mode switch</strong>: you are in <strong>Instructions</strong>.' },
+    { box: [81.36, 3.77, 18.18, 4.06], text: '<strong>Export</strong>: the name of the model, and the button that writes the instructions as PDF or PNG (<strong>Cmd / Ctrl + E</strong>). See <a href="/tessera-studio/instructions/export/">Export</a>.' },
+    { box: [0.45, 11.59, 19.32, 4.35], text: '<strong>Page settings</strong>: the layout shared by all pages (paper, grid, look). See <a href="/tessera-studio/instructions/pages/">Pages and steps</a>.' },
+    { box: [0.45, 16.3, 19.32, 60.14], text: '<strong>Pages and steps</strong>: the chapters and steps of the model, with a thumbnail of each. Click one to show its page.' },
+    { box: [20.0, 10.87, 57.95, 2.61], text: '<strong>Page toolbar</strong>: previous and next page, one page, two pages or grid, the language of the texts, zoom and fit.' },
+    { box: [35.82, 15.36, 26.36, 59.42], text: '<strong>The page</strong>: parts to add, the 3D picture of the step, the number of the step. Drag the model to turn its view.' },
+    { box: [78.86, 11.59, 20.68, 64.86], text: '<strong>Inspector</strong>: the settings of the page or step selected: steps per page, text under the page, chapters, the parts added and the 3D view. See <a href="/tessera-studio/instructions/pages/">Pages and steps</a>.' },
+    { box: [0.0, 78.62, 100.0, 14.49], text: '<strong>Page strip</strong>: every page in order, the cover and the parts list included. See <a href="/tessera-studio/instructions/cover/">Cover</a> and <a href="/tessera-studio/instructions/parts-list/">Parts list</a>.' },
+    { box: [0.0, 97.54, 100.0, 2.46], text: '<strong>Status bar</strong>: the number of pages and steps, the sub-assemblies, and how much the parts already placed are faded.' },
+  ]}
+/>
+
+<p class="mode-sub">First steps</p>
+
+1. **Open a model with steps** and choose **Instructions**: the pages are built from its steps.
+2. **Pick a page** in the strip, and set how many steps it holds in the **Inspector**.
+3. **Adjust the layout** in **Page settings**, and the cover in its own section.
+4. **Check the parts list** at the end.
+5. **Export** to PDF or PNG (**Cmd / Ctrl + E**).
+
+<p class="mode-sub">Read more</p>
+
+- [Pages and steps](/tessera-studio/instructions/pages/), [Cover](/tessera-studio/instructions/cover/), [Parts list](/tessera-studio/instructions/parts-list/), [Export](/tessera-studio/instructions/export/)
+- [Instructions sections](/tessera-studio/instructions/panels/) and [gestures and shortcuts](/tessera-studio/instructions/shortcuts/)
+
+</Fragment>
+</ModeTabs>

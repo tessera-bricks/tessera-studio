@@ -1,0 +1,35 @@
+/* Numbered highlights: screenshots (Annotated) and HTML panel mock-ups (PanelMock) */
+  figure.annot { margin: 1.5rem 0 2rem; }
+  .annot-stage { position: relative; border: 1px solid var(--c-line-panel); border-radius: var(--r-panel); overflow: hidden; background: var(--c-window); }
+  .annot-stage img { display: block; width: 100%; height: auto; }
+  .annot-box { position: absolute; border: 2px solid var(--c-accent); border-radius: 6px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-window) 70%, transparent), 0 0 18px color-mix(in srgb, var(--c-accent) 45%, transparent); cursor: pointer; transition: box-shadow .15s, background .15s; }
+  .annot-box b { position: absolute; left: 3px; top: 3px; display: grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding-inline: .2rem; border-radius: 99px;
+    font-size: .72rem; font-weight: 700; line-height: 1; background: var(--c-accent); color: var(--t-on-accent); box-shadow: 0 1px 4px rgb(0 0 0 / .5); }
+  .annot-stage:has(li:hover) .annot-box, .annot:has(.annot-legend li:hover) .annot-box, .annot:has(.annot-legend li:focus) .annot-box { opacity: .35; }
+  .annot:has(li[data-n='1']:hover) .annot-box[data-n='1'], .annot:has(li[data-n='1']:focus) .annot-box[data-n='1'],
+  .annot:has(li[data-n='2']:hover) .annot-box[data-n='2'], .annot:has(li[data-n='2']:focus) .annot-box[data-n='2'],
+  .annot:has(li[data-n='3']:hover) .annot-box[data-n='3'], .annot:has(li[data-n='3']:focus) .annot-box[data-n='3'],
+  .annot:has(li[data-n='4']:hover) .annot-box[data-n='4'], .annot:has(li[data-n='4']:focus) .annot-box[data-n='4'],
+  .annot:has(li[data-n='5']:hover) .annot-box[data-n='5'], .annot:has(li[data-n='5']:focus) .annot-box[data-n='5'],
+  .annot:has(li[data-n='6']:hover) .annot-box[data-n='6'], .annot:has(li[data-n='6']:focus) .annot-box[data-n='6'],
+  .annot:has(li[data-n='7']:hover) .annot-box[data-n='7'], .annot:has(li[data-n='7']:focus) .annot-box[data-n='7'],
+  .annot:has(li[data-n='8']:hover) .annot-box[data-n='8'], .annot:has(li[data-n='8']:focus) .annot-box[data-n='8'] { opacity: 1; background: color-mix(in srgb, var(--c-accent) 16%, transparent); box-shadow: 0 0 0 2px var(--c-accent), 0 0 26px color-mix(in srgb, var(--c-accent) 70%, transparent); }
+  .annot-legend { list-style: none; counter-reset: a; margin: 1rem 0 0; padding: 0; display: grid; gap: .45rem; }
+  .annot-legend li { counter-increment: a; position: relative; margin: 0; padding: .55rem .8rem .55rem 2.8rem; border: 1px solid var(--c-line-panel); border-radius: var(--r-card); background: var(--c-panel); color: var(--t-soft); outline: none; }
+  .annot-legend li::before { content: counter(a); position: absolute; left: .8rem; top: .6rem; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 99px; font-size: .75rem; font-weight: 700; background: var(--c-accent); color: var(--t-on-accent); }
+  .annot-legend li:hover, .annot-legend li:focus { border-color: var(--c-accent); }
+  .annot-box:hover, .annot-box:focus-visible { background: color-mix(in srgb, var(--c-accent) 16%, transparent); outline: none; box-shadow: 0 0 0 2px var(--c-accent), 0 0 26px color-mix(in srgb, var(--c-accent) 70%, transparent); }
+  .annot-legend li.flash { animation: annot-flash 1.4s ease-out; }
+  @keyframes annot-flash { 0%, 35% { background: color-mix(in srgb, var(--c-accent) 28%, var(--c-panel)); border-color: var(--c-accent); } 100% { background: var(--c-panel); } }
+  @media (prefers-reduced-motion: reduce) { .annot-legend li.flash { animation: none; } }
+  .annot-legend li { padding-right: 2.6rem; }
+  .annot-link { position: absolute; right: .55rem; top: .5rem; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; padding: 0; border: 0; border-radius: var(--r-button); background: transparent; color: var(--t-secondary); cursor: pointer; opacity: .55; }
+  .annot-legend li:hover .annot-link, .annot-link:focus-visible { opacity: 1; background: var(--c-button); color: var(--t-main); }
+  .annot-link.copied { opacity: 1; color: var(--c-accent); }
+  .annot-box.pulse { animation: annot-pulse 1.2s ease-in-out infinite; z-index: 2; }
+  .annot-box.pulse b { animation: annot-pop 1.2s ease-in-out infinite; }
+  @keyframes annot-pulse { 0%, 100% { box-shadow: 0 0 0 2px var(--c-accent), 0 0 14px color-mix(in srgb, var(--c-accent) 55%, transparent); background: color-mix(in srgb, var(--c-accent) 8%, transparent); }
+    50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-accent) 60%, transparent), 0 0 38px var(--c-accent); background: color-mix(in srgb, var(--c-accent) 22%, transparent); } }
+  @keyframes annot-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+  @media (prefers-reduced-motion: reduce) { .annot-box.pulse, .annot-box.pulse b { animation: none; box-shadow: 0 0 0 4px var(--c-accent), 0 0 30px var(--c-accent); } }
+  .annot-legend li strong { color: var(--t-main); }

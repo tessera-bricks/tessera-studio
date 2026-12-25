@@ -1,0 +1,225 @@
+/* Tessera Studio charter, as in the application: Inter, the dark "Sombre" and light "Clair" tokens of the mock-ups
+   (figcraft, collection « Thème »), amber accent, flat window with panels, 6/8/10/12 px radii. */
+
+@font-face { font-family: 'Inter'; src: url('/tessera-studio/fonts/Inter-Regular.ttf') format('truetype'); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/tessera-studio/fonts/Inter-Bold.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
+
+:root {
+  --sl-font: 'Inter', system-ui, sans-serif;
+  --r-button: 6px; --r-card: 8px; --r-panel: 10px; --r-dialog: 12px;
+}
+
+/* ---- Sombre ---- */
+:root, :root[data-theme='dark'] {
+  --c-window: #121317; --c-bar: #1c1d22; --c-panel: #23252b; --c-header: #282a31;
+  --c-button: #2a2c33; --c-button-strong: #2e3038; --c-field: #16171b; --c-hover: #3a3d47; --c-menu: #2c2c32; --c-selection: #34507a;
+  --c-line-bar: #2a2c33; --c-line-panel: #2e3038; --c-line-menu: #3a3d47;
+  --t-main: #ecedf2; --t-soft: #c8cad3; --t-secondary: #8a8d99; --t-dim: #585b68; --t-on-selection: #ffffff;
+  --c-accent: #8ea2ff; --t-on-accent: #10142b; --c-accent-veil: color-mix(in srgb, #8ea2ff 18%, #23252b); --c-amber: #ffb300;
+  --c-ok: #3ddc84; --c-warn: #ffb300; --c-critical: #ff6b6b; --c-danger-bg: #4a2327; --c-danger-text: #ff8f8f; --c-float: #8ea2ff;
+}
+/* ---- Clair ---- */
+:root[data-theme='light'] {
+  --c-window: #e4e6ec; --c-bar: #f2f3f6; --c-panel: #ffffff; --c-header: #eef0f4;
+  --c-button: #e1e3ea; --c-button-strong: #d9dce4; --c-field: #f7f8fa; --c-hover: #d0d3dc; --c-menu: #ffffff; --c-selection: #cfddf5;
+  --c-line-bar: #d5d8e0; --c-line-panel: #d0d3dc; --c-line-menu: #c4c8d2;
+  --t-main: #1b1d24; --t-soft: #3c404d; --t-secondary: #6a6e7b; --t-dim: #a0a4b0; --t-on-selection: #1b2a4a;
+  --c-accent: #4f5fd0; --t-on-accent: #ffffff; --c-accent-veil: #dde2fb; --c-amber: #b36b00;
+  --c-ok: #1e9e55; --c-warn: #e08a00; --c-critical: #d32f2f; --c-danger-bg: #fbe3e3; --c-danger-text: #c62828; --c-float: #5c6bd8;
+}
+
+/* Starlight variables, from the tokens (gray-1 lightest … gray-6 darkest, white = main text, black = window) */
+:root, :root[data-theme='dark'] {
+  --sl-color-white: var(--t-main); --sl-color-gray-1: var(--t-main); --sl-color-gray-2: var(--t-soft); --sl-color-gray-3: var(--t-secondary);
+  --sl-color-gray-4: var(--t-dim); --sl-color-gray-5: var(--c-line-panel); --sl-color-gray-6: var(--c-panel); --sl-color-black: var(--c-window);
+  --sl-color-bg: var(--c-window); --sl-color-bg-nav: var(--c-bar); --sl-color-bg-sidebar: var(--c-bar); --sl-color-hairline: var(--c-line-bar);
+  --sl-color-hairline-light: var(--c-line-panel); --sl-color-hairline-shade: var(--c-line-bar); --sl-color-text: var(--t-soft); --sl-color-text-accent: var(--c-accent);
+  --sl-color-bg-inline-code: var(--c-button); --sl-color-bg-accent: var(--c-accent);
+  --sl-color-accent-low: var(--c-accent-veil); --sl-color-accent: var(--c-accent); --sl-color-accent-high: color-mix(in srgb, var(--c-accent) 65%, white);
+}
+:root[data-theme='light'] {
+  --sl-color-white: var(--t-main); --sl-color-gray-1: var(--t-main); --sl-color-gray-2: var(--t-soft); --sl-color-gray-3: var(--t-secondary);
+  --sl-color-gray-4: var(--t-dim); --sl-color-gray-5: var(--c-line-panel); --sl-color-gray-6: var(--c-header); --sl-color-gray-7: var(--c-bar); --sl-color-black: var(--c-panel);
+  --sl-color-bg: var(--c-window); --sl-color-bg-nav: var(--c-bar); --sl-color-bg-sidebar: var(--c-bar); --sl-color-hairline: var(--c-line-bar);
+  --sl-color-text: var(--t-soft); --sl-color-text-accent: var(--c-accent); --sl-color-bg-inline-code: var(--c-button); --sl-color-bg-accent: var(--c-accent);
+  --sl-color-accent-low: var(--c-accent-veil); --sl-color-accent: var(--c-accent); --sl-color-accent-high: var(--t-main);
+}
+/* the product pill of the navbar and the Download button follow the Studio accent */
+:root, :root[data-theme='dark'], :root[data-theme='light'] { --tessera-orange: var(--c-accent); }
+:root { --on-accent: var(--t-on-accent); }
+/* the Download call to action */
+.header a.dl { background: var(--c-accent); color: var(--t-on-accent); border-radius: var(--r-button); }
+
+/* ---- Page: the window, with a blueprint grid and a bluish glow at the top ---- */
+body { background: var(--c-window); }
+.header { background: var(--c-bar); border-bottom: 1px solid var(--c-line-bar); }
+.sidebar-pane { background: var(--c-bar); border-inline-end: 1px solid var(--c-line-bar); }
+.right-sidebar { border-inline-start: 0; }
+
+/* ---- Text ---- */
+.sl-markdown-content h1, h1#_top { font-weight: 700; letter-spacing: -.01em; color: var(--t-main); }
+.sl-markdown-content h2 { font-weight: 700; font-size: var(--sl-text-2xl); color: var(--t-main); }
+.sl-markdown-content h3 { font-weight: 700; color: var(--t-main); }
+.sl-markdown-content a:not(.sl-link-button):not(.card a) { color: var(--c-accent); text-decoration-color: color-mix(in srgb, var(--c-accent) 45%, transparent); }
+:root[data-theme='light'] .sl-markdown-content a:not(.sl-link-button) { text-decoration-color: var(--t-dim); }
+.sl-markdown-content :not(pre) > code { background: var(--c-button); color: var(--t-main); border: 1px solid var(--c-line-panel); border-radius: 4px; padding: .1em .35em; font-size: .86em; }
+kbd { background: var(--c-button-strong); color: var(--t-main); border: 1px solid var(--c-line-menu); border-bottom-width: 2px; border-radius: 4px; padding: .05em .4em; font: inherit; font-size: .85em; font-weight: 600; }
+
+/* ---- Sidebar: current entry like the selected row of a panel ---- */
+.sidebar-content a { border-radius: var(--r-button); color: var(--t-soft); }
+.sidebar-content a:hover { background: var(--c-button); color: var(--t-main); }
+.sidebar-content a[aria-current='page'] { background: var(--c-accent); color: var(--t-on-accent); font-weight: 700; }
+.sidebar-content summary { color: var(--t-main); font-weight: 700; }
+.right-sidebar a[aria-current='true'] { color: var(--c-accent); }
+
+/* ---- Buttons (hero, cards, search) ---- */
+.sl-link-button { border-radius: var(--r-button); font-weight: 700; padding: .65em 1.3em; border: 1px solid transparent; transition: background .12s, border-color .12s; }
+.sl-link-button.primary { background: var(--c-accent); color: var(--t-on-accent); border-color: var(--c-accent); }
+.sl-link-button.primary:hover { background: color-mix(in srgb, var(--c-accent) 88%, white); border-color: transparent; }
+.sl-link-button.secondary { background: var(--c-button); color: var(--t-main); border-color: var(--c-line-menu); }
+.sl-link-button.secondary:hover { background: var(--c-hover); }
+site-search button[data-open-modal] { background: var(--c-field); border: 1px solid var(--c-line-panel); border-radius: var(--r-button); }
+.site-title { color: var(--t-main); font-weight: 700; }
+
+/* ---- Panels: cards, tables, code, asides ---- */
+.card { background: var(--c-panel); border: 1px solid var(--c-line-panel); border-radius: var(--r-panel); }
+.card .title { color: var(--t-main); font-weight: 700; }
+.sl-markdown-content .card p, .card { color: var(--t-soft); }
+.expressive-code .frame { border-radius: var(--r-card); }
+.expressive-code { --ec-brdRad: var(--r-card); --ec-brdCol: var(--c-line-panel); --ec-codeBg: var(--c-field); --ec-frm-edBg: var(--c-field); --ec-frm-edTabBarBg: var(--c-header); --ec-frm-trmTtbBg: var(--c-header); --ec-frm-trmBg: var(--c-field); }
+.starlight-aside { border-radius: var(--r-card); border: 1px solid var(--c-line-panel); border-inline-start-width: 4px; background: var(--c-panel); }
+.starlight-aside--note { border-color: var(--t-secondary); background: var(--c-panel); }
+.starlight-aside--note .starlight-aside__title { color: var(--t-main); }
+.starlight-aside--tip { border-color: var(--c-ok); background: color-mix(in srgb, var(--c-ok) 9%, var(--c-panel)); }
+.starlight-aside--caution { border-color: var(--c-warn); background: color-mix(in srgb, var(--c-warn) 10%, var(--c-panel)); }
+.starlight-aside--danger { border-color: var(--c-critical); background: var(--c-danger-bg); }
+:root[data-theme='light'] .starlight-aside--danger { background: var(--c-danger-bg); }
+.starlight-aside--danger .starlight-aside__title { color: var(--c-danger-text); }
+
+/* OS box and platform blocks follow the same panels */
+.os-box { border-radius: var(--r-panel); background: var(--c-panel); border-color: var(--c-line-panel); }
+.os-tabs { background: var(--c-header); border-color: var(--c-line-panel); }
+.os-tabs button { border-radius: var(--r-button) var(--r-button) 0 0; }
+html[data-os='macos'] .os-tabs button[data-os='macos'], html[data-os='windows'] .os-tabs button[data-os='windows'], html[data-os='linux'] .os-tabs button[data-os='linux'] { background: var(--c-panel); border-top-color: var(--c-accent); }
+.platform { background: var(--c-panel); border-color: var(--c-line-panel); border-inline-start-color: var(--c-accent); border-radius: var(--r-card); }
+.platform .tag { color: var(--c-accent); background: color-mix(in srgb, var(--c-accent) 14%, transparent); }
+.shot-open { border-radius: var(--r-panel); border-color: var(--c-line-panel); }
+.shot-dialog img { border-radius: var(--r-dialog); }
+
+/* Home hero */
+html[data-has-hero] .hero { padding-block: 1.5rem 1.25rem; min-height: 0; }
+html[data-has-hero] .main-pane > .sl-container, html[data-has-hero] main { --sl-content-pad-x: 1.5rem; }
+.sl-markdown-content { margin-top: 0; }
+.content-panel:first-child { padding-block-start: 1.25rem; }
+.content-panel + .content-panel { border-top: 0; }
+.hero ~ * { margin-top: 0; }
+html[data-has-hero] .hero h1 { font-weight: 700; letter-spacing: -.02em; color: var(--t-main); }
+html[data-has-hero] .hero .tagline { color: var(--t-soft); }
+
+/* Screenshots (Shot component) */
+  figure.shot { margin: 0 0 2.5rem; }
+  .shot-open { all: unset; position: relative; display: block; cursor: zoom-in; border-radius: .75rem; overflow: hidden; border: 1px solid var(--sl-color-gray-5);
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / .6); }
+  .shot-open img { display: block; width: 100%; height: auto; transition: transform .3s; }
+  .shot-open:hover img { transform: scale(1.012); }
+  .shot-open:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 3px; }
+  .shot-hint { position: absolute; right: .75rem; bottom: .75rem; width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center; border-radius: var(--r-button, 6px); line-height: 0;
+    color: var(--t-main, #fff); background: color-mix(in srgb, var(--c-window, #000) 70%, transparent); border: 1px solid var(--c-line-menu, transparent); backdrop-filter: blur(6px); }
+  dialog.shot-dialog { position: fixed; inset: 0; margin: auto; padding: 0; border: 0; background: transparent; width: fit-content; height: fit-content; max-width: 96vw; max-height: 96vh; overflow: visible; cursor: zoom-out; }
+  .shot-dialog::backdrop { background: rgb(5 8 14 / .88); backdrop-filter: blur(4px); }
+  .shot-dialog img { display: block; max-width: 96vw; max-height: calc(96vh - 3rem); margin-top: 3rem; width: auto; height: auto; border-radius: .6rem; box-shadow: 0 30px 90px rgb(0 0 0 / .7); }
+  .shot-close { position: absolute; top: 0; right: 0; width: 2.25rem; height: 2.25rem; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 0; cursor: pointer;
+    border-radius: var(--r-button, 6px); border: 1px solid var(--c-line-menu, #3a3d47); color: var(--t-main, #fff); background: var(--c-button, #2a2c33); }
+  .shot-close:hover { background: var(--c-hover, #3a3d47); }
+  .shot-close:focus-visible { outline: none; border-color: var(--c-accent, #ffb300); }
+
+/* Home hero: the screenshot sits to the right of the text, tilted like a label. */
+html[data-has-hero] .hero { align-items: center; }
+@media (min-width: 50rem) { html[data-has-hero] .hero { grid-template-columns: 6fr 5fr; gap: 1rem; } }
+html[data-has-hero] .hero-html { perspective: 1800px; }
+html[data-has-hero] .hero-html figure.shot { margin: 0; transform: rotateY(-14deg) rotateZ(2deg) rotateX(3deg); transform-origin: 70% 50%; transition: transform .35s ease; }
+html[data-has-hero] .hero-html figure.shot:hover { transform: rotateY(-6deg) rotateZ(1deg) rotateX(1deg); }
+html[data-has-hero] .hero-html .shot-open { box-shadow: 28px 34px 60px -18px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .04); }
+@media (max-width: 49.99rem) { html[data-has-hero] .hero-html figure.shot { transform: none; } }
+
+/* "Documentation →": the book icon before the text, an arrow after it */
+.sl-link-button.minimal { padding-inline: .6em; }
+.sl-link-button.minimal svg { order: -1; }
+.sl-link-button.minimal::after { content: '→'; font-weight: 700; }
+
+/* Opening and closing of the screenshot dialog: the backdrop fades, the picture moves in shot.js */
+dialog.shot-dialog::backdrop { animation: shot-backdrop-in .35s ease-out; }
+dialog.shot-dialog.closing::backdrop { animation: shot-backdrop-out .32s ease-in forwards; }
+dialog.shot-dialog.closing .shot-close { opacity: 0; transition: opacity .12s; }
+dialog.shot-dialog .shot-close { animation: shot-close-in .3s .25s both; }
+@keyframes shot-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shot-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes shot-close-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { dialog.shot-dialog::backdrop, dialog.shot-dialog .shot-close { animation: none; } }
+
+/* Hero screenshot: a slow, discreet float and a hint of sway, so the label feels alive. Stops on hover and while the dialog is open. */
+html[data-has-hero] .hero-html .shot-open { animation: shot-float 7s ease-in-out infinite alternate; will-change: transform; }
+html[data-has-hero] .hero-html figure.shot:hover .shot-open, html[data-has-hero] .hero-html figure.shot:has(dialog[open]) .shot-open { animation-play-state: paused; }
+@keyframes shot-float {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  35%  { transform: translate3d(3px, -7px, 0) rotate(.5deg); }
+  70%  { transform: translate3d(-2px, -3px, 0) rotate(-.4deg); }
+  100% { transform: translate3d(1px, -9px, 0) rotate(.3deg); }
+}
+@media (prefers-reduced-motion: reduce) { html[data-has-hero] .hero-html .shot-open { animation: none; } }
+
+/* Tables: a panel with padded cells, a header row, thin separators */
+.sl-markdown-content table { display: table; width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--c-line-panel); border-radius: var(--r-card); overflow: hidden; background: var(--c-panel); font-size: var(--sl-text-sm); }
+.sl-markdown-content :is(th, td) { padding: .65rem 1rem; text-align: start; vertical-align: top; border: 0; border-bottom: 1px solid var(--c-line-panel); line-height: 1.5; }
+.sl-markdown-content :is(th, td):not(:last-child) { border-inline-end: 1px solid var(--c-line-panel); }
+.sl-markdown-content tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.sl-markdown-content th { background: var(--c-header); color: var(--t-main); font-weight: 700; white-space: nowrap; }
+.sl-markdown-content td { color: var(--t-soft); }
+.sl-markdown-content td:first-child { color: var(--t-main); }
+.sl-markdown-content tbody tr:hover td { background: color-mix(in srgb, var(--c-hover) 35%, transparent); }
+.sl-markdown-content table :not(pre) > code { white-space: nowrap; }
+@media (max-width: 40rem) { .sl-markdown-content table { display: block; overflow-x: auto; } }
+
+/* Mode tables: centred check marks */
+.sl-markdown-content td.yes, .sl-markdown-content th.yes { text-align: center; }
+.sl-markdown-content .yes-mark { color: var(--c-ok); font-weight: 700; }
+.sl-markdown-content .no-mark { color: var(--t-dim); }
+
+/* Grid and glow behind the page: a grid every 20 px (stronger every 100), a blue haze fading from the top edge */
+:root { --grid-tint: #8ea2ff; --glow: #5b6fe0; }
+:root[data-theme='light'] { --grid-tint: #4f5fd0; --glow: #7b8cf0; }
+body::before {
+  --fin: color-mix(in srgb, var(--grid-tint) 6%, transparent);
+  --gros: color-mix(in srgb, var(--grid-tint) 12%, transparent);
+  background-image:
+    radial-gradient(ellipse 70% 38rem at 50% -8rem, color-mix(in srgb, var(--glow) 46%, transparent), transparent 72%),
+    linear-gradient(var(--gros) 1px, transparent 1px), linear-gradient(90deg, var(--gros) 1px, transparent 1px),
+    linear-gradient(var(--fin) 1px, transparent 1px), linear-gradient(90deg, var(--fin) 1px, transparent 1px);
+  background-size: 100% 100%, 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  mask-image: linear-gradient(180deg, #000 0, #000 18rem, #0005 60%, #0002 100%);
+}
+:root[data-theme='light'] body::before { background-image:
+    radial-gradient(ellipse 70% 38rem at 50% -8rem, color-mix(in srgb, var(--glow) 28%, transparent), transparent 72%),
+    linear-gradient(var(--gros) 1px, transparent 1px), linear-gradient(90deg, var(--gros) 1px, transparent 1px),
+    linear-gradient(var(--fin) 1px, transparent 1px), linear-gradient(90deg, var(--fin) 1px, transparent 1px); }
+
+/* Narrower table of contents on the right */
+@media (min-width: 72rem) {
+  .right-sidebar-container { width: 13.5rem; }
+  .right-sidebar { width: 13.5rem; }
+  .right-sidebar-panel { padding-inline: 1rem; }
+  starlight-toc a, .right-sidebar-panel a { display: block; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.35; padding-block: .25rem; }
+}
+
+starlight-toc a { overflow: visible; text-overflow: clip; }
+
+/* the container of the table of contents followed the sidebar width: let it fill the narrower column */
+.right-sidebar .sl-container { width: auto; max-width: none; }
+
+/* Fixed, narrower left sidebar; fluid content (no reading-width cap) on the documentation pages only: the home page keeps Starlight's width */
+:root { --sl-sidebar-width: 15rem; }
+:root:not([data-has-hero]) { --sl-content-width: 100%; }
+@media (min-width: 50rem) { .sidebar-pane { width: 15rem; } }
+html:not([data-has-hero]) .main-pane .sl-container, html:not([data-has-hero]) .main-pane main { max-width: none; }
+html:not([data-has-hero]) .content-panel .sl-container { max-width: none; }
+html:not([data-has-hero]) .sl-markdown-content { max-width: none; }

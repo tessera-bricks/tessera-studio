@@ -1,0 +1,31 @@
+---
+title: "Navigation and steps"
+description: "Mouse and keyboard in the Viewer, steps, model tree."
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The Viewer is for looking at a model and staging it: assembly steps, model tree, setting and lights, shooting cameras, compositions and timeline.
+
+## Mouse and keyboard
+
+Drag with the left button to orbit around the model, with the right or middle button to pan, wheel to zoom, <kbd>←</kbd> <kbd>→</kbd> to change step, <kbd>F</kbd> to frame. The complete list is in the [keyboard shortcuts](/tessera-studio/reference/shortcuts/#viewer).
+
+<Aside type="tip">A `.dat` file is a part: it opens the [part editor](/tessera-studio/part-editor/drawing/) directly.</Aside>
+
+## Panels
+
+| Tab | Holds |
+|---|---|
+| **Model tree** | sub-models and parts, search, hide and isolate |
+| **Build steps** | the steps of the model |
+| **Setting**, **Lights** | the [setting](/tessera-studio/viewer/settings/) |
+| **Cameras** | [shooting cameras](/tessera-studio/viewer/cameras/) |
+| **Timeline**, **Assembly** | the [animation](/tessera-studio/viewer/animation/) |
+| **Composition** | several cameras on screen at once |
+
+## Performance
+
+The chip in the top bar sets the quality level: **Quality** (everything drawn), **Balanced** (almost the same picture, lighter in motion), **Eco** (small devices and battery) or **Custom** (anti-aliasing, 3D resolution, frames per second, lighten while moving). Captures, videos and instructions always stay in full quality. **F3** shows the measures, and the diagnostic can be copied.
