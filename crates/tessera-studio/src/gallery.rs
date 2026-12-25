@@ -160,9 +160,9 @@ impl App {
         self.last = now;
 
         let names: Vec<String> = self.tiles.iter().map(|t| t.name.clone()).collect();
-        let raw = w.egui_state.take_egui_input(&w.window);
+        let raw = w.take_input();
         let (mut output, rects) = lay_out(&mut w.ui, raw, &names, self.cols, self.turntable);
-        w.egui_state.handle_platform_output(&w.window, std::mem::take(&mut output.platform_output));
+        w.give_output(std::mem::take(&mut output.platform_output));
         let repaint_now = output.viewport_output.get(&egui::ViewportId::ROOT).is_some_and(|v| v.repaint_delay.is_zero());
         let ppp = output.pixels_per_point;
 

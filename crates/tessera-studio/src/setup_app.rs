@@ -1014,7 +1014,7 @@ impl Mode for SetupMode {
             return flow;
         }
         let ctx = win.ui.ctx.clone();
-        let raw = win.egui_state.take_egui_input(&win.window);
+        let raw = win.take_input();
         let mut act = None;
         let mut output = ctx.run_ui(raw, |ui| {
             let first = self.screen != Screen::Prefs;
@@ -1035,7 +1035,7 @@ impl Mode for SetupMode {
                 });
             });
         });
-        win.egui_state.handle_platform_output(&win.window, std::mem::take(&mut output.platform_output));
+        win.give_output(std::mem::take(&mut output.platform_output));
         let repaint_now = output.viewport_output.get(&egui::ViewportId::ROOT).is_some_and(|v| v.repaint_delay.is_zero());
         if let Some(tex) = win.acquire() {
             let view = tex.texture.create_view(&Default::default());

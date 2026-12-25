@@ -699,7 +699,7 @@ impl ViewMode {
         }
 
         self.tell_of_draft(w);
-        let raw = w.egui_state.take_egui_input(&w.window);
+        let raw = w.take_input();
         // nothing to write: the entry is greyed
         let st = &mut w.ui.state;
         if st.shell.tutorial.active() {
@@ -735,7 +735,7 @@ impl ViewMode {
                 w.ui.state.toast.show(crate::i18n::t("parts.copied"));
             }
         }
-        w.egui_state.handle_platform_output(&w.window, std::mem::take(&mut frame.output.platform_output));
+        w.give_output(std::mem::take(&mut frame.output.platform_output));
         // the draft banner: open the editor, which offers the draft, or leave it be for now
         match w.ui.state.banner.as_ref().and_then(|b| b.clicked) {
             Some(0) => {

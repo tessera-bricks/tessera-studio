@@ -71,7 +71,7 @@ impl PartMode {
     fn draw(&mut self, win: &mut Win) -> Flow {
         let (d, l) = (&mut self.data, &mut self.live);
         let ctx = win.ui.ctx.clone();
-        let raw = win.egui_state.take_egui_input(&win.window);
+        let raw = win.take_input();
         let title = d.title();
         if win.ui.state.shell.tutorial.active() {
             if let Some(chapter) = win.ui.state.shell.tutorial.player().map(|p| p.current_chapter().clone()).filter(|c| c.part) {
@@ -87,7 +87,7 @@ impl PartMode {
         }
         let mut panels = d.panels(&l.camera, Some(&mut win.ui.state.shell));
         let (mut out, actions, vp_pts) = draw(&ctx, raw, &mut panels);
-        win.egui_state.handle_platform_output(&win.window, std::mem::take(&mut out.platform_output));
+        win.give_output(std::mem::take(&mut out.platform_output));
         // Commands from the menu bar.
         let mut actions = actions;
         match win.ui.state.shell.take_command() {

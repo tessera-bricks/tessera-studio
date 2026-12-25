@@ -16,7 +16,7 @@ impl Mode for NoticeMode {
         self.ensure_big(&ctx);
         self.ensure_big_next(&ctx);
         let card = self.stream.as_ref().map(|s| (s.next, s.job.pages.len(), LANGUAGES[s.lang].1.to_string()));
-        let raw = win.egui_state.take_egui_input(&win.window);
+        let raw = win.take_input();
         let name = self.loaded.model.name.clone();
         let mut act = Actions::default();
         let mut seen = Seen::default();
@@ -112,7 +112,7 @@ impl Mode for NoticeMode {
                 act.redo = redo;
             }
         });
-        win.egui_state.handle_platform_output(&win.window, std::mem::take(&mut output.platform_output));
+        win.give_output(std::mem::take(&mut output.platform_output));
         self.seen = seen.pages;
         self.two_pages = seen.two;
         self.list_step = self.step;

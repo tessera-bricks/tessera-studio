@@ -62,6 +62,7 @@ pub mod annotate;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
 #[cfg(target_arch = "wasm32")]
+pub mod web_clipboard;
 pub mod web_studio;
 pub mod workspace;
 

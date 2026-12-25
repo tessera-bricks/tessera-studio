@@ -73,12 +73,12 @@ impl Host {
         if std::env::var_os("TESSERA_SPLASH_DEBUG").is_some() {
             eprintln!("splash frame: stage {} size {:?}", run.stage, win.size());
         }
-        let raw = win.egui_state.take_egui_input(&win.window);
+        let raw = win.take_input();
         let ctx = win.ui.ctx.clone();
         let mut output = ctx.run_ui(raw, |ui| {
             run.splash.draw(ui.ctx(), ui.max_rect());
         });
-        win.egui_state.handle_platform_output(&win.window, std::mem::take(&mut output.platform_output));
+        win.give_output(std::mem::take(&mut output.platform_output));
         let Some(tex) = win.acquire() else {
             win.ui.discard(&win.device, win.renderer.queue(), output);
             win.window.request_redraw();

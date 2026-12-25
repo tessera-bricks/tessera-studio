@@ -635,7 +635,7 @@ impl EditMode {
             d.ws.target_ghosts = wanted;
             l.stale_all = true;
         }
-        let raw = win.egui_state.take_egui_input(&win.window);
+        let raw = win.take_input();
         let title = d.title();
         if d.parts_panel.tab == parts::Tab::Parts {
             d.parts_panel.held = d.hold.clone();
@@ -661,7 +661,7 @@ impl EditMode {
         };
         let mut panels = d.panels(live);
         let (mut out, actions, vp_pts) = draw(&ctx, raw, &mut panels);
-        win.egui_state.handle_platform_output(&win.window, std::mem::take(&mut out.platform_output));
+        win.give_output(std::mem::take(&mut out.platform_output));
         // Commands from the menu bar.
         let mut actions = actions;
         match win.ui.state.shell.take_command() {

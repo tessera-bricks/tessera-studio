@@ -109,7 +109,7 @@ impl Mode for Compare {
     }
 
     fn redraw(&mut self, win: &mut Win) -> Flow {
-        let raw = win.egui_state.take_egui_input(&win.window);
+        let raw = win.take_input();
         let format = win.config.format;
         let mut output = match self.frame(&mut win.ui, &mut win.renderer, format, raw) {
             Ok(o) => o,
@@ -119,7 +119,7 @@ impl Mode for Compare {
             }
         };
         win.ui.state.shell.command = None;
-        win.egui_state.handle_platform_output(&win.window, std::mem::take(&mut output.platform_output));
+        win.give_output(std::mem::take(&mut output.platform_output));
         let again = output.viewport_output.get(&egui::ViewportId::ROOT).is_some_and(|v| v.repaint_delay.is_zero());
         if let Some(tex) = win.acquire() {
             let view = tex.texture.create_view(&Default::default());

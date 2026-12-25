@@ -179,6 +179,8 @@ impl Win {
             renderer.set_ground_builder(Box::new(builder));
         }
         let ui = UiLayer::new(&device, config.format, step_count);
+        #[cfg(target_arch = "wasm32")]
+        crate::web_clipboard::set_os(&ui.ctx);
         let egui_state = egui_winit::State::new(
             ui.ctx.clone(),
             egui::ViewportId::ROOT,
@@ -188,6 +190,22 @@ impl Win {
             Some(device.limits().max_texture_dimension_2d as usize),
         );
         Ok(Win { window, surface, config, device, renderer, ui, egui_state, frame_start: web_time::Instant::now(), hidden: false })
+    }
+
+    /// The input of this frame (the events of the window; in the browser, the text pasted too).
+    pub fn take_input(&mut self) -> egui::RawInput {
+        #[allow(unused_mut)]
+        let mut raw = self.egui_state.take_egui_input(&self.window);
+        #[cfg(target_arch = "wasm32")]
+        crate::web_clipboard::add_pastes(&mut raw);
+        raw
+    }
+
+    /// What the interface asks of the system at the end of the frame (cursor, copied text...).
+    pub fn give_output(&mut self, output: egui::PlatformOutput) {
+        #[cfg(target_arch = "wasm32")]
+        crate::web_clipboard::copy_out(&output);
+        self.egui_state.handle_platform_output(&self.window, output);
     }
 
     pub fn resize(&mut self, width: u32, height: u32) {
