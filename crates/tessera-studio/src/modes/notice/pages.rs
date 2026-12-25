@@ -98,8 +98,7 @@ impl NoticeMode {
 
     /// What the credits page says of the model (from its header: title, author, licence) and of the notice.
     fn credit_lines(&self, lang: usize, editor: &str) -> (Vec<(String, String)>, Vec<(String, String)>) {
-        let text = std::fs::read_to_string(&self.model_path).ok();
-        let h = text.map(|t| tessera_core::Document::from_text(&t).header(0)).unwrap_or_default();
+        let h = self.loaded.header.clone();
         let t = |key: &str| tr_in(lang, key, &[]);
         let title = Some(self.cover_text(lang).title).filter(|n| !n.is_empty()).unwrap_or(h.description);
         let model = vec![(t("notice.p_credit_title"), title), (t("notice.p_credit_author"), h.author), (t("notice.p_credit_license"), h.license)];

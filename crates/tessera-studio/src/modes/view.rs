@@ -601,8 +601,7 @@ impl ViewMode {
     /// Where the parts are, for the assembly (after the scene is built: the extents come from the uploaded parts).
     /// The title (the project's name), author and licence of the model, as metadata tags.
     fn credits(&self, project: Option<&str>) -> Vec<(String, String)> {
-        let text = self.model_path.as_ref().and_then(|p| std::fs::read_to_string(p).ok());
-        let h = text.map(|t| tessera_core::Document::from_text(&t).header(0)).unwrap_or_default();
+        let h = self.loaded.header.clone();
         // the project's name ("42110 - Range Roger - Defender") when there is one, else what the file calls itself
         let title = project.map(String::from).filter(|n| !n.trim().is_empty()).unwrap_or_else(|| if h.description.is_empty() { self.info.name.clone() } else { h.description });
         vec![("title".into(), title), ("artist".into(), h.author), ("copyright".into(), h.license)]

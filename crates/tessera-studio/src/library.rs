@@ -71,6 +71,9 @@ pub struct Loaded {
     pub model: ModelData,
     /// The parts the model says are built in the place of others.
     pub substitutes: Vec<tessera_core::Substitute>,
+    /// The header of the model's first file (its title, author and licence), read from its text: the file may not exist
+    /// (an archive, the browser), so the notice's credits and the video tags cannot read it again.
+    pub header: tessera_core::Header,
 }
 
 /// Where the modes of the studio get library files when they build a model: a folder on the
@@ -99,7 +102,7 @@ impl Library {
         };
         let mut resolver = FileResolver::new(source);
         let data = build_model_from_text(&mut resolver, text, Default::default())?;
-        Ok(Loaded { builder: GeometryBuilder::new(resolver, colors.clone()), colors, model: data, substitutes: tessera_core::parse_substitutes(text) })
+        Ok(Loaded { builder: GeometryBuilder::new(resolver, colors.clone()), colors, model: data, substitutes: tessera_core::parse_substitutes(text), header: tessera_core::Document::from_text(text).header(0) })
     }
 }
 
