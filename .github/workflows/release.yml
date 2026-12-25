@@ -7,7 +7,7 @@
 # The three repositories depend on each other by relative paths (`../../../tessera-core/...`): each job checks
 # them out side by side.
 # Secrets: TESSERA_REPOS_TOKEN (read access to tessera-core, tessera-engine and tessera-studio), NPM_TOKEN
-# (publish rights on the @tessera scope). Optional, macOS: SIGN_IDENTITY and NOTARY_PROFILE would need a
+# (publish rights on the @tessera scope; without it nothing is published to npm: the beta ships the desktop files only). Optional, macOS: SIGN_IDENTITY and NOTARY_PROFILE would need a
 # certificate in the runner's keychain; without them the disk image is signed ad hoc (see scripts/package-macos.sh).
 name: release
 
@@ -162,12 +162,15 @@ jobs:
     permissions:
       contents: write   # the GitHub release
       id-token: write   # npm provenance
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/download-artifact@v4
         with: { path: dist, merge-multiple: true }
       - uses: actions/setup-node@v4
         with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
       - name: npm publish
+        if: env.NPM_TOKEN != ''
         run: npm publish dist/tessera-studio-*.tgz --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -178,3 +181,4 @@ jobs:
         with:
           files: dist/*
           generate_release_notes: true
+          prerelease: true   # the beta: remove with the first stable version
