@@ -244,6 +244,16 @@ impl Data {
     pub(super) fn save(&mut self) {
         let path = self.path.clone().unwrap_or_else(|| PathBuf::from("untitled.ldr"));
         let text = self.ws.ed.doc.to_text();
+        #[cfg(target_arch = "wasm32")]
+        if let Some(doc) = &self.web_doc {
+            let doc = crate::web_doc::WebDoc::new(&doc.name, &text, doc.archive.as_ref());
+            let mut archive = doc.archive.clone().expect("a web document of the editor comes from an archive");
+            archive.model = Some(doc.model.clone());
+            self.status = doc.download(&archive);
+            self.keep_version(versions::Kind::Saved, "", &text);
+            self.saved = text;
+            return;
+        }
         self.status = match crate::platform::save_text(&path.to_string_lossy(), &text) {
             Ok(where_to) => {
                 self.path = Some(path);

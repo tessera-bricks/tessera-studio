@@ -71,8 +71,8 @@ pub async fn run(s: WebStart, mode: Option<String>, scene: Option<String>, stage
         // What the editor last left, else the model the page opened.
         let current = project.borrow().text.clone().unwrap_or_else(|| text.clone());
         match id {
-            ModeId::Viewer => Ok(Box::new(ViewMode::new(win, lib.load_text(if current.trim().is_empty() { "0 Untitled\n" } else { &current })?, stage.as_deref())?.with_scene_text(scene.clone()).with_archive(s.archive.clone()).with_project(project.clone()))),
-            ModeId::Notice => Ok(Box::new(NoticeMode::new(win, lib.load_text(&current)?, Path::new(&name)).with_notice(s.archive.as_ref().and_then(|a| a.notice.as_deref())).with_project(project.clone()))),
+            ModeId::Viewer => Ok(Box::new(ViewMode::new(win, lib.load_text(if current.trim().is_empty() { "0 Untitled\n" } else { &current })?, stage.as_deref())?.with_scene_text(scene.clone()).with_archive(s.archive.clone()).with_web_doc(crate::web_doc::WebDoc::new(&name, &current, s.archive.as_ref())).with_project(project.clone()))),
+            ModeId::Notice => Ok(Box::new(NoticeMode::new(win, lib.load_text(&current)?, Path::new(&name)).with_notice(s.archive.as_ref().and_then(|a| a.notice.as_deref())).with_web_doc(crate::web_doc::WebDoc::new(&name, &current, s.archive.as_ref())).with_project(project.clone()))),
             ModeId::Edit if is_part => Ok(Box::new(PartMode::new(win, part::web_data(&s, mem.clone()), proxy.clone())?)),
             ModeId::Edit => {
                 let data = web_data(&s, mem.clone());

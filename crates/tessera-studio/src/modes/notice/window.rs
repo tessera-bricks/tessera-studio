@@ -124,12 +124,19 @@ impl Mode for NoticeMode {
             #[cfg(target_arch = "wasm32")]
             Some("file.save" | "file.save_as") => {
                 let name = self.save_path.file_name().and_then(|n| n.to_str()).unwrap_or("notice.json").to_string();
-                self.status = match crate::platform::save_text(&name, &self.notice.to_json()) {
-                    Ok(file) => {
+                self.status = match &self.web_doc {
+                    // the model and its notice, in one archive
+                    Some(doc) => {
                         self.unsaved = false;
-                        tessera_studio_ui::i18n::ta("msg.saved", &[&file])
+                        doc.download(&doc.with_notice(self.notice.to_json()))
                     }
-                    Err(e) => e,
+                    None => match crate::platform::save_text(&name, &self.notice.to_json()) {
+                        Ok(file) => {
+                            self.unsaved = false;
+                            tessera_studio_ui::i18n::ta("msg.saved", &[&file])
+                        }
+                        Err(e) => e,
+                    },
                 };
             }
             // the notice is kept beside the model at every change; this writes it again now and says so

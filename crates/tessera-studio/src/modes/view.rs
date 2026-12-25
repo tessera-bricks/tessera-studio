@@ -100,6 +100,9 @@ pub struct ViewMode {
     thumb_saved: Option<Camera>,
     /// The web build has chosen whether the montage is on (see `frame`): once per model.
     montage_chosen: bool,
+    /// In the browser: what File > Save downloads (see `web_doc`).
+    #[cfg(target_arch = "wasm32")]
+    web_doc: Option<crate::web_doc::WebDoc>,
     /// While the picture is rendered: the camera to use instead of the view's.
     #[cfg_attr(target_arch = "wasm32", allow(dead_code))]
     thumb_override: Option<Camera>,
@@ -161,6 +164,26 @@ impl ViewMode {
     }
 
     /// An archive whose parts (staging, cameras, animation) go on the scene when the mode first shows.
+    /// In the browser: the model and file that File > Save puts in the archive it downloads.
+    #[cfg(target_arch = "wasm32")]
+    pub fn with_web_doc(mut self, doc: crate::web_doc::WebDoc) -> Self {
+        self.web_doc = Some(doc);
+        self
+    }
+
+    /// The composition on screen, with the model, as a download; the message for the status line.
+    #[cfg(target_arch = "wasm32")]
+    fn download_archive(&self, state: &tessera_studio_ui::ui::UiState) -> String {
+        let Some(doc) = &self.web_doc else { return String::new() };
+        let notice = doc.archive.as_ref().and_then(|a| a.notice.clone());
+        let include = tessera_player::archive::Include { model: true, stage: true, cameras: true, animation: true, notice: notice.is_some() };
+        let mut archive = tessera_player::archive::Archive::capture(&doc.name, Some(&self.info.name), Some(doc.model.clone()), notice, &state.stage, &state.shots, &state.timeline.s, include);
+        if let Some(old) = &doc.archive {
+            (archive.thumbnail, archive.thumbnail_pose, archive.stock, archive.stock_links) = (old.thumbnail.clone(), old.thumbnail_pose, old.stock.clone(), old.stock_links.clone());
+        }
+        doc.download(&archive)
+    }
+
     pub fn with_archive(mut self, archive: Option<tessera_player::archive::Archive>) -> Self {
         self.pending_archive = archive;
         self
@@ -626,7 +649,7 @@ impl ViewMode {
         }
         win.ui.state.step = info.step_count.max(1);
         win.ui.state.timeline.s.assembly.layout = Some(Self::assembly_layout(win, &loaded.model));
-        Ok(ViewMode { scene, loaded, split: None, start_split: false, start_timeline: false, pending_scene_text: None, part_pictures: Default::default(), pick: None, info, camera, view_rect: [0.0; 4], refit: true, mouse: PhysicalPosition::new(0.0, 0.0), drag: None, press: None, last_click: None, mods: ModifiersState::empty(), project: None, pending_scene: None, cli_stage: stage_arg.map(String::from), scene_path: None, model_path: None, draft: None, credits_for: None, pending_archive: None, archive_target: None, thumb_pose: None, thumb_saved: None, montage_chosen: false, thumb_override: None, thumb_changed: false, #[cfg(not(target_arch = "wasm32"))] asked: Default::default() })
+        Ok(ViewMode { scene, loaded, split: None, start_split: false, start_timeline: false, pending_scene_text: None, part_pictures: Default::default(), pick: None, info, camera, view_rect: [0.0; 4], refit: true, mouse: PhysicalPosition::new(0.0, 0.0), drag: None, press: None, last_click: None, mods: ModifiersState::empty(), project: None, pending_scene: None, cli_stage: stage_arg.map(String::from), scene_path: None, model_path: None, draft: None, credits_for: None, pending_archive: None, archive_target: None, thumb_pose: None, thumb_saved: None, montage_chosen: false, #[cfg(target_arch = "wasm32")] web_doc: None, thumb_override: None, thumb_changed: false, #[cfg(not(target_arch = "wasm32"))] asked: Default::default() })
     }
 
     /// Highlights what is selected (`ids`: parts, sub-models or lines of the tree) and takes `hidden` out (`ids`
@@ -778,6 +801,12 @@ impl ViewMode {
             }
             // Save: into the archive the composition came from or was last exported to; with none yet, as "export" does
             Some("file.save") => {
+                #[cfg(target_arch = "wasm32")]
+                {
+                    let message = self.download_archive(&w.ui.state);
+                    w.ui.state.toast.show(message.clone());
+                    w.ui.state.shots.status = message;
+                }
                 #[cfg(not(target_arch = "wasm32"))]
                 match self.archive_target.clone() {
                     Some((path, name, include)) => {
@@ -796,12 +825,19 @@ impl ViewMode {
             Some("file.save_as") => {
                 #[cfg(not(target_arch = "wasm32"))]
                 self.open_save(w);
-                // the browser has no file system: what is saved there is the scene, downloaded
+                // the browser has no file system: what is saved there is the model with its composition, downloaded
                 #[cfg(target_arch = "wasm32")]
                 {
-                    w.ui.state.shell.command = Some("scene.save");
+                    if self.web_doc.is_some() {
+                        let message = self.download_archive(&w.ui.state);
+                        w.ui.state.toast.show(message.clone());
+                        w.ui.state.shots.status = message;
+                    } else {
+                        w.ui.state.shell.command = Some("scene.save");
+                    }
                 }
             }
+
             #[cfg(not(target_arch = "wasm32"))]
             Some("file.export_model") => {
                 let message = self.export_model();

@@ -406,6 +406,9 @@ pub(crate) struct Data {
     changes: (Vec<crate::recovery::PieceChange>, usize),
     /// The `.tsra` the model is saved into; `path` is then the copy worked on.
     archive: Option<PathBuf>,
+    /// In the browser: the archive the page opened, which File > Save downloads again with the model as it is now.
+    #[cfg(target_arch = "wasm32")]
+    web_doc: Option<crate::web_doc::WebDoc>,
     /// The window is to ask where to save.
     ask_save: bool,
     /// The staging, cameras and animation the viewer holds for this document: what an archive saved from here carries.
@@ -562,6 +565,8 @@ impl Data {
             dates: Default::default(),
             changes: Default::default(),
             archive: None,
+            #[cfg(target_arch = "wasm32")]
+            web_doc: None,
             ask_save: false,
             #[cfg(not(target_arch = "wasm32"))]
             live_composition: None,

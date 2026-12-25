@@ -217,13 +217,19 @@ pub(crate) fn web_data(s: &WebStart, mem: MemSource) -> Data {
         Some(text) => (Document::from_text(text), text.clone()),
         None => (Document::new(), String::new()),
     };
-    Data::new(
+    let name = s.file_name.clone().unwrap_or_default();
+    let mut data = Data::new(
         parse_ldconfig(&s.colors_text),
         LibSource::Mem(mem.clone()),
         Some(WebLib { mem, base: s.base.clone() }),
         crate::library::parse_index(&s.index_text),
         doc,
         s.file_name.clone().map(PathBuf::from),
-        saved,
-    )
+        saved.clone(),
+    );
+    // opened from an archive: saving downloads the archive again, not the bare model
+    if s.archive.is_some() {
+        data.web_doc = Some(crate::web_doc::WebDoc::new(&name, &saved, s.archive.as_ref()));
+    }
+    data
 }

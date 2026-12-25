@@ -433,6 +433,9 @@ pub struct NoticeMode {
     model_path: std::path::PathBuf,
     /// Shared with the other modes, and the revision the pages were built from.
     project: Option<(crate::project::SharedProject, u64)>,
+    /// In the browser: what File > Save downloads (see `web_doc`).
+    #[cfg(target_arch = "wasm32")]
+    web_doc: Option<crate::web_doc::WebDoc>,
     step: u32,
     /// What the lists showed last frame, to draw those pages first.
     seen: Vec<usize>,
@@ -598,6 +601,13 @@ impl NoticeMode {
     }
 
     /// Notice settings that did not come from a file next to the model (an archive opened in a browser).
+    /// In the browser: the model and file that File > Save puts in the archive it downloads.
+    #[cfg(target_arch = "wasm32")]
+    pub fn with_web_doc(mut self, doc: crate::web_doc::WebDoc) -> Self {
+        self.web_doc = Some(doc);
+        self
+    }
+
     pub fn with_notice(mut self, json: Option<&str>) -> Self {
         if let Some(notice) = json.and_then(|s| Notice::from_json(s).ok()) {
             (self.chapters, self.map) = plan(&self.loaded.model, &notice);
@@ -643,6 +653,8 @@ impl NoticeMode {
             save_path,
             model_path: model_path.to_path_buf(),
             project: None,
+            #[cfg(target_arch = "wasm32")]
+            web_doc: None,
             step: 1,
             seen: vec![],
             list_step: 0,
