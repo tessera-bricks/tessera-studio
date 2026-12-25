@@ -6,8 +6,8 @@
 #
 # The three repositories depend on each other by relative paths (`../../../tessera-core/...`): each job checks
 # them out side by side.
-# Secrets: TESSERA_REPOS_TOKEN (read access to tessera-core, tessera-engine and tessera-studio), NPM_TOKEN
-# (publish rights on the @tessera scope; without it nothing is published to npm: the beta ships the desktop files only). Optional, macOS: SIGN_IDENTITY and NOTARY_PROFILE would need a
+# The three repositories are public: no token is needed to check them out. Secret: NPM_TOKEN (publish rights on the @tessera
+# scope; without it nothing is published to npm: the beta ships the desktop files only). Optional, macOS: SIGN_IDENTITY and NOTARY_PROFILE would need a
 # certificate in the runner's keychain; without them the disk image is signed ad hoc (see scripts/package-macos.sh).
 name: release
 
@@ -46,9 +46,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: tessera-studio }
       - uses: actions/checkout@v4
-        with: { repository: tessera-bricks/tessera-engine, path: tessera-engine, token: '${{ secrets.TESSERA_REPOS_TOKEN }}' }
+        with: { repository: tessera-bricks/tessera-engine, path: tessera-engine }
       - uses: actions/checkout@v4
-        with: { repository: tessera-bricks/tessera-core, path: tessera-core, token: '${{ secrets.TESSERA_REPOS_TOKEN }}' }
+        with: { repository: tessera-bricks/tessera-core, path: tessera-core }
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: wasm32-unknown-unknown }
       - uses: Swatinem/rust-cache@v2
@@ -102,9 +102,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: tessera-studio }
       - uses: actions/checkout@v4
-        with: { repository: tessera-bricks/tessera-engine, path: tessera-engine, token: '${{ secrets.TESSERA_REPOS_TOKEN }}' }
+        with: { repository: tessera-bricks/tessera-engine, path: tessera-engine }
       - uses: actions/checkout@v4
-        with: { repository: tessera-bricks/tessera-core, path: tessera-core, token: '${{ secrets.TESSERA_REPOS_TOKEN }}' }
+        with: { repository: tessera-bricks/tessera-core, path: tessera-core }
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with: { workspaces: tessera-studio }
