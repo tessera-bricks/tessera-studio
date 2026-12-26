@@ -19,7 +19,9 @@ scripts/bundle-macos.sh
 
 # dmgbuild writes the window (background, icon places) itself, without Finder: installed once in target/.dmgbuild
 VENV=target/.dmgbuild
-if [ ! -x "$VENV/bin/dmgbuild" ]; then
+# (a venv restored from a build cache can point to a Python that is gone: it is made again when it does not run)
+if [ ! -x "$VENV/bin/dmgbuild" ] || ! "$VENV/bin/python3" -c pass 2>/dev/null; then
+  rm -rf "$VENV"
   python3 -m venv "$VENV"
   "$VENV/bin/pip" install -q dmgbuild
 fi
