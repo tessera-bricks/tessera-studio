@@ -168,8 +168,19 @@ jobs:
     env:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
+      - uses: actions/checkout@v4
+        with: { path: tessera-studio }
+      - uses: actions/checkout@v4
+        with: { repository: tessera-bricks/tessera-engine, path: tessera-engine, sparse-checkout: site/public/img }
       - uses: actions/download-artifact@v4
         with: { path: dist, merge-multiple: true }
+      # The banners and the forum signature of the release (version, date, channel): banner-v<version>.png for the
+      # release itself, banner-latest.png (with a download button) for links that must follow the newest release.
+      - name: Banners
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 tessera-studio/scripts/release-banner.py --version "${{ needs.version.outputs.version }}" \
+            --out dist --shot tessera-engine/site/public/img/engine-viewer.jpg
       - uses: actions/setup-node@v4
         with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
       - name: npm publish
