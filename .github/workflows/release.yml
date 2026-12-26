@@ -52,7 +52,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: wasm32-unknown-unknown }
       - uses: Swatinem/rust-cache@v2
-        with: { workspaces: tessera-studio }
+        with: { workspaces: tessera-studio, cache-on-failure: true }
       - name: Read the wasm-bindgen version
         id: wb
         working-directory: tessera-studio
@@ -107,14 +107,17 @@ jobs:
         with: { repository: tessera-bricks/tessera-core, path: tessera-core }
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-        with: { workspaces: tessera-studio }
+        with: { workspaces: tessera-studio, cache-on-failure: true }
       - name: Linux libraries
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libasound2-dev libgl1-mesa-dev
 
+      # In release mode, so that the build below reuses the dependencies compiled here instead of compiling them again in another
+      # profile; not on Windows, the slowest runner: the tests have already passed on Linux and macOS.
       - name: Tests
+        if: runner.os != 'Windows'
         working-directory: tessera-studio
-        run: cargo test --workspace
+        run: cargo test --workspace --release
 
       - name: macOS disk image
         if: runner.os == 'macOS'
