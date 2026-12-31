@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="assets/app.css">
 <style>
   body { overflow: hidden; }
+  /* ?embed: the page is shown inside another one (the documentation's demo), which has its own bar */
+  html.embed header { display: none; }
   #area { flex: 1; min-height: 0; position: relative; }
   canvas#canvas { display: block; width: 100%; height: 100%; }
   #perf.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
@@ -18,6 +20,7 @@
 </style>
 </head>
 <body>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
 <header></header>
 <button id="perf" hidden title="Performance bubble (F3)">Perf</button>
 <div id="area"><canvas id="canvas" tabindex="0"></canvas><div id="msg">loading…</div></div>
