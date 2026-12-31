@@ -1,6 +1,6 @@
 //! What the MCP tools do in the Viewer / Animate mode, on the main thread.
 
-use super::{ViewMode, BACKGROUND, SCENE_FILE};
+use super::{ViewMode, BACKGROUND};
 use crate::gpu::Win;
 use crate::mcp::McpReply;
 use serde_json::{json, Value};
@@ -452,6 +452,3 @@ fn camera_index(cameras: &[ShotCamera], which: Option<&str>) -> Option<usize> {
     let w = which?;
     cameras.iter().position(|c| c.id == w).or_else(|| cameras.iter().position(|c| c.name.eq_ignore_ascii_case(w)))
 }
-
-#[allow(dead_code)]
-const _SCENE: &str = SCENE_FILE;

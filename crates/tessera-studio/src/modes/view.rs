@@ -21,8 +21,10 @@ pub const BACKGROUND: [f64; 3] = [0.45 * 0.45, 0.55 * 0.55, 0.75 * 0.75];
 mod mcp;
 pub mod pictures;
 
-/// Where the scene menu writes and reads (the MCP and `--scene` take a path).
-pub const SCENE_FILE: &str = "tessera-shots/scene.json";
+/// The quick-saved scene (`scene.save` / `scene.load`), in the folder of the captures.
+pub fn scene_file() -> String {
+    format!("{}/scene.json", crate::config::shots_dir())
+}
 
 /// What is left to do once a system panel has answered.
 #[cfg(not(target_arch = "wasm32"))]
@@ -314,7 +316,7 @@ impl ViewMode {
     /// File > Import elements: choose a source, then the window says what to take from it.
     #[cfg(not(target_arch = "wasm32"))]
     fn ask_scene(&mut self, save: bool) {
-        let dir = std::path::Path::new(SCENE_FILE).parent().filter(|d| d.is_dir());
+        let dir = Some(std::path::PathBuf::from(crate::config::shots_dir())).filter(|d| d.is_dir());
         let mut d = rfd::FileDialog::new().add_filter("Tessera scene", if save { &["json"][..] } else { &["json", "tsra"][..] });
         if let Some(dir) = dir {
             d = d.set_directory(dir);
@@ -905,11 +907,11 @@ impl ViewMode {
             #[cfg(not(target_arch = "wasm32"))]
             Some("scene.save" | "scene.save_now") => self.ask_scene(true),
             #[cfg(target_arch = "wasm32")]
-            Some("scene.save" | "scene.save_now") => w.ui.state.shots.status = self.save_scene(&mut w.ui.state, SCENE_FILE),
+            Some("scene.save" | "scene.save_now") => w.ui.state.shots.status = self.save_scene(&mut w.ui.state, &scene_file()),
             #[cfg(not(target_arch = "wasm32"))]
             Some("scene.load") => self.ask_scene(false),
             #[cfg(target_arch = "wasm32")]
-            Some("scene.load") => w.ui.state.shots.status = self.load_scene(&mut w.ui.state, SCENE_FILE),
+            Some("scene.load") => w.ui.state.shots.status = self.load_scene(&mut w.ui.state, &scene_file()),
             _ => {}
         }
         // a system panel answered: do what was waiting for it
@@ -954,7 +956,7 @@ impl ViewMode {
         w.renderer.set_stage_draft(w.ui.ctx.input(|i| i.pointer.any_down()));
         let out = crate::live::frame(&mut st.stage, &mut st.shots, &mut st.timeline, &mut w.renderer, &mut self.camera, &input, Some((&mut st.step, last_step)));
         if let Some(request) = out.capture {
-            let result = crate::shots::capture(&st.shots, request, &mut w.renderer, &scenes, backdrop, &ctx, &self.info.name, "tessera-shots", BACKGROUND, &st.stage.state.compositions, &self.camera);
+            let result = crate::shots::capture(&st.shots, request, &mut w.renderer, &scenes, backdrop, &ctx, &self.info.name, &crate::config::shots_dir(), BACKGROUND, &st.stage.state.compositions, &self.camera);
             st.shots.status = crate::shots::describe(&result);
         }
         // the export window's picture of a camera, drawn small and only when it asked

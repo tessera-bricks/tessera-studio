@@ -927,7 +927,7 @@ impl EditMode {
             d.timeline.s.montage = d.view.montage;
             let out = crate::live::frame(&mut d.stage, &mut d.shots, &mut d.timeline, &mut win.renderer, &mut l.camera, &input, None);
             if let Some(request) = out.capture {
-                let result = crate::shots::capture(&d.shots, request, &mut win.renderer, &[&l.scene, &l.sel], backdrop, &ctx, &name, "tessera-shots", BACKGROUND, &d.stage.state.compositions, &l.camera);
+                let result = crate::shots::capture(&d.shots, request, &mut win.renderer, &[&l.scene, &l.sel], backdrop, &ctx, &name, &crate::config::shots_dir(), BACKGROUND, &d.stage.state.compositions, &l.camera);
                 d.shots.status = crate::shots::describe(&result);
             }
             // No gizmos in the split screen or a composition (they would be drawn for the view camera).

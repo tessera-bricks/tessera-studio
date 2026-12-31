@@ -72,6 +72,8 @@ enum Act {
     InvertLook(bool),
     ClearRecent,
     RestartTutorial,
+    ShotsChoose,
+    ShotsReset,
     OpenSite,
     OpenFolder(PathBuf),
     Cancel,
@@ -293,6 +295,19 @@ impl SetupMode {
             Act::InvertLook(on) => self.change(|s| s.invert_look = on),
             Act::ClearRecent => self.change(|s| s.recent.clear()),
             Act::RestartTutorial => self.change(|s| s.tutorial.clear()),
+            Act::ShotsReset => self.change(|s| s.shots_dir = None),
+            Act::ShotsChoose => {
+                let dialog = rfd::FileDialog::new().set_title(t("setup.shots_pick_title"));
+                self.asked.start(move || {
+                    let picked = dialog.pick_folder();
+                    Box::new(move |m: &mut SetupMode| {
+                        if let Some(dir) = picked {
+                            m.change(|s| s.shots_dir = Some(dir));
+                        }
+                        Flow::Redraw
+                    }) as Then
+                });
+            }
             Act::OpenSite => setup::open_url(&setup::site()),
             Act::OpenFolder(dir) => {
                 let _ = std::fs::create_dir_all(&dir);
@@ -712,6 +727,8 @@ impl SetupMode {
                 act = Some(Act::Check(check));
             }
             ui.separator();
+            act = self.draw_shots_dir(ui).or(act.take());
+            ui.separator();
             ui.horizontal(|ui| {
                 ui.label(ta("setup.recent_count", &[&self.settings.recent.len().to_string()]));
                 if ui.add_enabled(!self.settings.recent.is_empty(), egui::Button::new(t("setup.recent_clear"))).clicked() {
@@ -727,6 +744,36 @@ impl SetupMode {
             ui.add_space(12.0);
             ui.label(RichText::new(t("setup.applies")).size(12.0).color(MUTED));
         });
+        act
+    }
+
+    fn draw_shots_dir(&self, ui: &mut egui::Ui) -> Option<Act> {
+        let mut act = None;
+        let from_env = tessera_studio_ui::config::shots_dir_from_env().is_some();
+        let folder = tessera_studio_ui::config::shots_dir_path();
+        ui.label(t("setup.shots_folder"));
+        ui.label(RichText::new(t("setup.shots_what")).size(12.0).color(MUTED));
+        ui.horizontal(|ui| {
+            let path = RichText::new(folder.display().to_string()).color(if from_env { MUTED } else { Color32::WHITE });
+            egui::Frame::new().fill(tessera_studio_ui::tokens::bg::FIELD).stroke(egui::Stroke::new(1.0, LINE)).corner_radius(6).inner_margin(egui::Margin::symmetric(10, 4)).show(ui, |ui| {
+                ui.set_width(410.0);
+                ui.add(egui::Label::new(path).truncate());
+            });
+            if ui.add_enabled(!from_env, egui::Button::new(t("setup.shots_choose"))).clicked() {
+                act = Some(Act::ShotsChoose);
+            }
+            if ui.add_enabled(!from_env && self.settings.shots_dir.is_some(), egui::Button::new(t("setup.shots_default"))).clicked() {
+                act = Some(Act::ShotsReset);
+            }
+            if ui.button(t("setup.shots_open")).clicked() {
+                act = Some(Act::OpenFolder(folder.clone()));
+            }
+        });
+        if from_env {
+            ui.label(RichText::new(t("setup.shots_env")).size(12.0).color(YELLOW));
+        } else {
+            ui.label(RichText::new(t("setup.shots_hint")).size(12.0).color(MUTED));
+        }
         act
     }
 

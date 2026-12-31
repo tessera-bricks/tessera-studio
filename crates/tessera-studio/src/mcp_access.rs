@@ -122,9 +122,10 @@ fn resolve(path: &str, roots: &[PathBuf]) -> Result<PathBuf, String> {
 
 static ACCESS: RwLock<Option<Arc<Access>>> = RwLock::new(None);
 
-/// The folder a run writes to when none is given: `tessera-shots` where the program runs, else the temporary folder.
+/// The folder a run writes to when none is given: the folder of the captures (`tessera-shots` where the
+/// program runs, or `$TESSERA_SHOTS_DIR`), else the temporary folder.
 pub fn default_write_dir() -> PathBuf {
-    let here = std::env::current_dir().map(|d| d.join("tessera-shots"));
+    let here = std::env::current_dir().map(|d| d.join(crate::config::shots_dir()));
     match here {
         Ok(d) if std::fs::create_dir_all(&d).is_ok() => d,
         _ => std::env::temp_dir().join("tessera-shots"),

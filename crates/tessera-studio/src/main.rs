@@ -78,12 +78,13 @@ WITHOUT A WINDOW
 COMMON OPTIONS
   --ldraw DIR                     LDraw library (else $LDRAWDIR, preferences, Application Support, ./ldraw)
   --lang fr|en                    Interface language (else $TESSERA_LANG, else the system language)
+  $TESSERA_SHOTS_DIR              Folder of captures and image sequences (default `./tessera-shots`)
   --perf                          Performance overlay (F3 toggles it)
   --mcp                           MCP server over stdio: the assistant starts the studio (desktop)
   --mcp-http                      MCP server over HTTP on 127.0.0.1, attached to this window (token)
       --mcp-port N                Its port (default 7878, or `mcp_port` in the preferences)
       --mcp-read DIR              Folder the server may read (repeatable; the model's folder always is)
-      --mcp-write DIR             Folder the server may write (repeatable; default `./tessera-shots`)
+      --mcp-write DIR             Folder the server may write (repeatable; default the captures folder)
 
 Maintenance tools are in `tessera-tools`.";
 

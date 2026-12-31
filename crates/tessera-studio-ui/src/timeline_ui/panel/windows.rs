@@ -335,13 +335,23 @@ impl TimelineUi {
     /// The file of the video, or the folder of the images.
     fn export_target(&mut self, ui: &mut egui::Ui) {
         let video = self.export.video;
+        // where the export goes when the field is left empty (the desktop; the browser does not show the field)
+        let folder = std::env::current_dir().unwrap_or_default().join(&self.shots_dir);
+        let hint = crate::i18n::ta(if video { "timeline.export_file_hint" } else { "timeline.export_folder_hint" }, &[&folder.display().to_string()]);
         let field = if video { &mut self.export.video_file } else { &mut self.export.images_dir };
         ui.horizontal(|ui| {
-            ui.add(egui::TextEdit::singleline(field).desired_width(300.0).hint_text(t(if video { "timeline.export_file_hint" } else { "timeline.export_folder_hint" })));
+            ui.add(egui::TextEdit::singleline(field).desired_width(300.0).hint_text(hint));
             #[cfg(not(target_arch = "wasm32"))]
             {
                 let clicked = ui.button(t("timeline.export_browse")).clicked();
-                let ask = move || if video { rfd::FileDialog::new().add_filter("MP4", &["mp4"]).set_file_name("sequence.mp4").save_file() } else { rfd::FileDialog::new().pick_folder() };
+                let ask = move || {
+                    // the dialog opens in the captures folder, which is made for it
+                    if clicked {
+                        let _ = std::fs::create_dir_all(&folder);
+                    }
+                    let dialog = rfd::FileDialog::new().set_directory(&folder);
+                    if video { dialog.add_filter("MP4", &["mp4"]).set_file_name("sequence.mp4").save_file() } else { dialog.pick_folder() }
+                };
                 if let Some(Some(path)) = crate::sysdialog::picked(ui.ctx(), ui.scope_id().with(("export.browse", video)), clicked, ask) {
                     *field = path.display().to_string();
                 }

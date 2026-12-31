@@ -588,7 +588,7 @@ impl NoticeMode {
         Ok(())
     }
 
-    /// Writes the PDF or the PNG pages of one language: into `tessera-shots/` on the desktop, as downloads in
+    /// Writes the PDF or the PNG pages of one language: where the user chooses on the desktop, as downloads in
     /// the browser. Gives what was written.
     fn write_export(&self, job: &ExportJob, lang: usize, canvases: &[Canvas]) -> Result<String, String> {
         let stem = self.export_stem();

@@ -74,6 +74,27 @@ pub fn data_dir() -> Option<PathBuf> {
     env_dir("XDG_DATA_HOME").map(|d| d.join("tessera")).or_else(|| home().map(|h| h.join(".local").join("share").join("tessera")))
 }
 
+/// The folder of captures, image sequences and the quick-saved scene: `$TESSERA_SHOTS_DIR`, else the
+/// preference, else `tessera-shots` where the program runs. In the browser, the prefix of the downloads.
+pub fn shots_dir() -> String {
+    pick_shots_dir(shots_dir_from_env(), Settings::load().shots_dir)
+}
+
+/// [`shots_dir`] in full, as the file dialogs and the hints show it: the default is relative to where the
+/// program runs.
+pub fn shots_dir_path() -> PathBuf {
+    std::env::current_dir().unwrap_or_default().join(shots_dir())
+}
+
+/// `$TESSERA_SHOTS_DIR`: while it is set, the preference has no effect.
+pub fn shots_dir_from_env() -> Option<PathBuf> {
+    env_dir("TESSERA_SHOTS_DIR")
+}
+
+fn pick_shots_dir(env: Option<PathBuf>, saved: Option<PathBuf>) -> String {
+    env.or(saved).map_or_else(|| "tessera-shots".into(), |d| d.to_string_lossy().into_owned())
+}
+
 /// Whether unfinished features are shown (`TESSERA_EXPERIMENTAL=1`): the split screen for now.
 /// Never in the browser.
 pub fn experimental() -> bool {
@@ -99,6 +120,8 @@ pub struct Settings {
     pub pinned: Vec<PathBuf>,
     /// The `ffmpeg` program chosen by the user (video export); none: found automatically.
     pub ffmpeg_path: Option<PathBuf>,
+    /// Folder of the captures, chosen in the settings (see [`shots_dir`]).
+    pub shots_dir: Option<PathBuf>,
     /// The folder of Rebrickable's CSV files (`elements.csv`: which colours each part exists in; `part_relationships.csv`: mould variants); none: the features that need them are off.
     pub rebrickable_dir: Option<PathBuf>,
     /// Pool the colours of mould variants (32123a / 32123b) with `part_relationships.csv`.
@@ -122,7 +145,7 @@ pub const MAX_RECENT: usize = 200;
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { ldraw_dir: None, lang: None, last_dir: None, check_updates: true, invert_look: false, recent: Vec::new(), pinned: Vec::new(), ffmpeg_path: None, rebrickable_dir: None, rebrickable_moulds: true, clay_color: None, mcp_read: Vec::new(), mcp_write: Vec::new(), mcp_port: None, mcp_autostart: false, performance: None, tutorial: Vec::new() }
+        Settings { ldraw_dir: None, lang: None, last_dir: None, check_updates: true, invert_look: false, recent: Vec::new(), pinned: Vec::new(), ffmpeg_path: None, rebrickable_dir: None, rebrickable_moulds: true, shots_dir: None, clay_color: None, mcp_read: Vec::new(), mcp_write: Vec::new(), mcp_port: None, mcp_autostart: false, performance: None, tutorial: Vec::new() }
     }
 }
 
@@ -148,6 +171,7 @@ impl Settings {
                 "ffmpeg_path" => s.ffmpeg_path = Some(value.into()),
                 "rebrickable_dir" => s.rebrickable_dir = Some(value.into()),
                 "clay_color" => s.clay_color = u32::from_str_radix(value.trim_start_matches('#'), 16).ok().map(|v| v & 0xff_ffff),
+                "shots_dir" => s.shots_dir = Some(value.into()),
                 "rebrickable_moulds" => s.rebrickable_moulds = !matches!(value, "0" | "false" | "no"),
                 // an earlier version kept the path of elements.csv itself: its folder is the Rebrickable folder
                 "elements_csv" => legacy_elements = Some(PathBuf::from(value)),
@@ -188,6 +212,9 @@ impl Settings {
         }
         if let Some(d) = &self.ffmpeg_path {
             out.push_str(&format!("ffmpeg_path = {}\n", d.display()));
+        }
+        if let Some(d) = &self.shots_dir {
+            out.push_str(&format!("shots_dir = {}\n", d.display()));
         }
         if let Some(d) = &self.rebrickable_dir {
             out.push_str(&format!("rebrickable_dir = {}\n", d.display()));
@@ -275,7 +302,7 @@ mod tests {
 
     #[test]
     fn settings_round_trip() {
-        let s = Settings { ldraw_dir: Some("/a b/ldraw".into()), lang: Some("fr".into()), last_dir: Some("/m".into()), check_updates: false, invert_look: true, mcp_autostart: true, recent: vec!["/m/a.mpd".into(), "/m/b b.mpd".into()], pinned: vec!["/m/b b.mpd".into()], ffmpeg_path: Some("/x y/ffmpeg".into()), rebrickable_dir: Some("/e f/rb".into()), rebrickable_moulds: false, clay_color: Some(0x8899aa), mcp_read: vec!["/r a".into()], mcp_write: vec!["/w".into(), "/w2".into()], mcp_port: Some(7878), performance: Some("antialias=0 scale=75 fps=30 lighten=1".into()), tutorial: vec![("bac-a-sable-technic".into(), "assembler".into(), 3)] };
+        let s = Settings { ldraw_dir: Some("/a b/ldraw".into()), lang: Some("fr".into()), last_dir: Some("/m".into()), check_updates: false, invert_look: true, mcp_autostart: true, recent: vec!["/m/a.mpd".into(), "/m/b b.mpd".into()], pinned: vec!["/m/b b.mpd".into()], ffmpeg_path: Some("/x y/ffmpeg".into()), rebrickable_dir: Some("/e f/rb".into()), rebrickable_moulds: false, shots_dir: Some("/s h/shots".into()), clay_color: Some(0x8899aa), mcp_read: vec!["/r a".into()], mcp_write: vec!["/w".into(), "/w2".into()], mcp_port: Some(7878), performance: Some("antialias=0 scale=75 fps=30 lighten=1".into()), tutorial: vec![("bac-a-sable-technic".into(), "assembler".into(), 3)] };
         assert_eq!(Settings::parse(&s.to_text()), s);
         assert_eq!(Settings::parse(&Settings::default().to_text()), Settings::default());
     }
@@ -331,6 +358,9 @@ mod tests {
         std::env::set_var("TESSERA_DATA_DIR", "/tmp/tessera-data-test");
         assert_eq!(config_dir(), Some(PathBuf::from("/tmp/tessera-cfg-test")));
         assert_eq!(data_dir(), Some(PathBuf::from("/tmp/tessera-data-test")));
+        assert_eq!(pick_shots_dir(Some("/env".into()), Some("/saved".into())), "/env");
+        assert_eq!(pick_shots_dir(None, Some("/saved".into())), "/saved");
+        assert_eq!(pick_shots_dir(None, None), "tessera-shots");
         std::env::remove_var("TESSERA_CONFIG_DIR");
         std::env::remove_var("TESSERA_DATA_DIR");
     }

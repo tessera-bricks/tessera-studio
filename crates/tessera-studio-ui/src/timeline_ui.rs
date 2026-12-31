@@ -81,7 +81,9 @@ pub struct TimelineUi {
 
 impl Default for TimelineUi {
     fn default() -> Self {
-        TimelineUi { s: TimelineState::default(), drag_key: None, link_source: None, link_scale: 1.0, link_offset: 0.0, seen_selection: None, pane_tab: 0, layer_filter: String::new(), formula_open: None, formula_text: Default::default(), formula_typo: Default::default(), panel_open: true, layers_open: Default::default(), groups_open: Default::default(), selected_keys: Vec::new(), history: Default::default(), global_undo_keys: false, panel_rect: None, panel_height: 300.0, menu_key: None, clipboard: Vec::new(), view_start: 0.0, zoom: 1.0, formula_dialog: None, motion_confirm: None, cleanup_confirm: None, selected_cut: None, drag_cut: None, cut_menu: None, transition_open: None, export: ExportUi::default(), marquee: None, marquee_done: false, key_hits: Vec::new(), row_paths: Default::default() }
+        let mut state = TimelineState::default();
+        state.shots_dir = crate::config::shots_dir();
+        TimelineUi { s: state, drag_key: None, link_source: None, link_scale: 1.0, link_offset: 0.0, seen_selection: None, pane_tab: 0, layer_filter: String::new(), formula_open: None, formula_text: Default::default(), formula_typo: Default::default(), panel_open: true, layers_open: Default::default(), groups_open: Default::default(), selected_keys: Vec::new(), history: Default::default(), global_undo_keys: false, panel_rect: None, panel_height: 300.0, menu_key: None, clipboard: Vec::new(), view_start: 0.0, zoom: 1.0, formula_dialog: None, motion_confirm: None, cleanup_confirm: None, selected_cut: None, drag_cut: None, cut_menu: None, transition_open: None, export: ExportUi::default(), marquee: None, marquee_done: false, key_hits: Vec::new(), row_paths: Default::default() }
     }
 }
 
@@ -101,6 +103,8 @@ impl TimelineUi {
         self.export.open = true;
         #[cfg(not(target_arch = "wasm32"))]
         {
+            // the preference may have changed since the studio opened
+            self.s.shots_dir = crate::config::shots_dir();
             self.export.ffmpeg = crate::platform::has_ffmpeg();
         }
     }
