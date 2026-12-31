@@ -5,14 +5,15 @@
         [--date 2026-12-26] [--channel beta] [--library 2026-11] [--shot picture.jpg]
 
 Writes into --out:
-    banner-v<version>.png       what the release looked like (kept with that release)
-    banner-latest.png           the same with a download button: the file to link from outside
-    signature-v<version>.png    forum signature (500x120)
+    banner-v<version>.jpg       what the release looked like (kept with that release)
+    banner-latest.jpg           the same with a download button: the file to link from outside
+    signature-v<version>.png    forum signature (500x120; a PNG: flat colours, 20 KB)
     signature-latest.png        the same, to be linked as "latest"
 
-The release workflow attaches them to the GitHub release, so the address
-https://github.com/<org>/tessera-studio/releases/latest/download/banner-latest.png always shows the newest
-release (GitHub's "latest" skips pre-releases: during the beta, link the tag itself).
+The banners are JPEG (a rendered picture, no transparency: about a tenth of the weight of a PNG).
+The release workflow commits them to the `banners` branch of the repository, so that
+https://raw.githubusercontent.com/<org>/tessera-studio/banners/banner-latest.jpg always shows the newest release,
+pre-releases included, and nothing is attached to the release itself.
 The layout follows the mockup, page "9 · Bannières de version" of tessera-doc.figcraft.
 """
 import argparse
@@ -125,9 +126,9 @@ def main():
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     for latest, tag in ((False, f"v{a.version}"), (True, "latest")):
-        banner(a.version, date, a.channel, a.library, a.shot, latest).save(out / f"banner-{tag}.png")
+        banner(a.version, date, a.channel, a.library, a.shot, latest).save(out / f"banner-{tag}.jpg", quality=90, optimize=True)
         signature(a.version, a.channel, latest).save(out / f"signature-{tag}.png")
-    print("wrote", *sorted(f.name for f in out.glob("banner-*.png")), *sorted(f.name for f in out.glob("signature-*.png")))
+    print("wrote", *sorted(f.name for f in out.glob("banner-*.jpg")), *sorted(f.name for f in out.glob("signature-*.png")))
 
 
 if __name__ == "__main__":

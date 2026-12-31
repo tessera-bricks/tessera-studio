@@ -174,13 +174,6 @@ jobs:
         with: { repository: tessera-bricks/tessera-engine, path: tessera-engine, sparse-checkout: site/public/img }
       - uses: actions/download-artifact@v4
         with: { path: dist, merge-multiple: true }
-      # The banners and the forum signature of the release (version, date, channel): banner-v<version>.png for the
-      # release itself, banner-latest.png (with a download button) for links that must follow the newest release.
-      - name: Banners
-        run: |
-          python3 -m pip install --quiet pillow
-          python3 tessera-studio/scripts/release-banner.py --version "${{ needs.version.outputs.version }}" \
-            --out dist --shot tessera-engine/site/public/img/engine-viewer.jpg
       - uses: actions/setup-node@v4
         with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
       - name: npm publish
@@ -196,3 +189,30 @@ jobs:
           files: dist/*
           generate_release_notes: true
           prerelease: true   # the beta: remove with the first stable version
+
+      # The banners and the forum signature of the release (version, date, channel) go to the `banners` branch, not to the
+      # release: banner-v<version>.jpg for this release, banner-latest.jpg (with a download button) for links that must follow
+      # the newest one, pre-releases included:
+      #   https://raw.githubusercontent.com/<org>/tessera-studio/banners/banner-latest.jpg
+      # After the release itself: a failure here must not hold it back.
+      - name: Banners
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 tessera-studio/scripts/release-banner.py --version "${{ needs.version.outputs.version }}" \
+            --out out --shot tessera-engine/site/public/img/engine-viewer.jpg
+          repo="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$repo" banners >/dev/null; then
+            git clone --quiet --depth 1 --branch banners "$repo" banners
+          else
+            git init --quiet -b banners banners
+            git -C banners remote add origin "$repo"
+          fi
+          cp out/* banners/
+          cd banners
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit --quiet -m "chore: banners for v${{ needs.version.outputs.version }}"
+          git push --quiet origin banners
