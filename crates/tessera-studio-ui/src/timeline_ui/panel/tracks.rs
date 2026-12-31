@@ -33,7 +33,8 @@ impl TimelineUi {
             if let Row::Param { paths, .. } = r {
                 for p in paths {
                     if let Some(v) = self.scene(stage, shots).get(p) {
-                        values.insert(p.clone(), v);
+                        // the scene knows an angle within one turn: the track says how many turns it has made
+                        values.insert(p.clone(), self.tl.unwrapped(p, self.time, v));
                     }
                 }
             }
@@ -400,7 +401,7 @@ impl TimelineUi {
         for (path, v, key) in edits {
             self.scene(stage, shots).set(&path, v);
             if key {
-                let v = self.tl.unwrapped(&path, time, v);
+                // keyed as typed: the cell shows the whole angle, so 720 means two turns
                 self.tl.set_key(&path, time, v, easing_for(&path, chosen));
             }
             self.dirty = true;

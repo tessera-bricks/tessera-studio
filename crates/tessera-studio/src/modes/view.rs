@@ -1081,7 +1081,9 @@ impl ViewMode {
                     let cursor = [self.mouse.x as f32, self.mouse.y as f32];
                     let st = &mut win.ui.state;
                     // The gizmo takes a left press on an icon or on the selected one's arrows and rings.
-                    let taken = match (button, st.gizmo_view) {
+                    // waiting for a click to aim at or to pick a point: the icon under it is that point, not a handle to grab
+                    let pointing = st.shots.aiming || crate::pick::pending(&win.ui.ctx).is_some();
+                    let taken = match (button, st.gizmo_view.filter(|_| !pointing)) {
                         (MouseButton::Left, Some(gv)) => st.gizmo.press(&mut st.stage.state, &mut st.shots.cameras, &gv, cursor, st.stage.enabled, st.shots.looking),
                         _ => false,
                     };
@@ -1093,8 +1095,10 @@ impl ViewMode {
                     } else {
                         self.drag = Some(button);
                         self.press = (button == MouseButton::Left).then_some(self.mouse);
-                        // an orbit turns about what is at the centre of the view, not about a point left in the air
-                        if button == MouseButton::Left && !self.mods.shift_key() && !self.mods.alt_key() {
+                        // an orbit turns about what is at the centre of the view, not about a point left in the air;
+                        // with Cmd (Ctrl) it keeps the point the camera aims at
+                        let keep_aim = self.mods.super_key() || self.mods.control_key();
+                        if button == MouseButton::Left && !self.mods.shift_key() && !self.mods.alt_key() && !keep_aim {
                             if let Some(s) = self.surface_ahead(win) {
                                 let fwd = (self.camera.target - self.camera.eye()).normalize_or_zero();
                                 self.camera.target = self.camera.eye() + fwd * s;
@@ -1294,14 +1298,14 @@ fn pick_click(m: &mut ViewMode, win: &mut Win, view_rect: [f32; 4], mouse: Physi
         };
         if let (Some(p), true) = (at, picking) {
             // a target button of the panels was waiting for a point of the scene: it goes there, nothing is aimed
-            crate::pick::deliver(&win.ui.ctx, [p.x as f64, p.y as f64, p.z as f64]);
+            crate::pick::deliver(&win.ui.ctx, named.unwrap_or([p.x as f64, p.y as f64, p.z as f64]));
             return;
         }
         if let Some(p) = at {
             // a camera selected but not looked through is aimed itself; otherwise it is the view
             let ctx = st.gizmo_view.map(|g| g.ctx);
             match (st.shots.aiming, st.shots.looking, st.shots.selected, ctx) {
-                (true, None, Some(i), Some(ctx)) if i < st.shots.cameras.len() => st.shots.cameras[i].aim_world([p.x as f64, p.y as f64, p.z as f64], &ctx),
+                (true, None, Some(i), Some(ctx)) if i < st.shots.cameras.len() => st.shots.cameras[i].aim_world(named.unwrap_or([p.x as f64, p.y as f64, p.z as f64]), &ctx),
                 _ => st.view.aim_at(&mut m.camera, p),
             }
             st.shots.aiming = false;
