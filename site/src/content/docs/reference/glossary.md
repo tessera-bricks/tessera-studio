@@ -17,7 +17,7 @@ sidebar:
 | **Mode** | Viewer, Model editor, Instructions: the three ways to work on the same document (the part editor opens on a `.dat`) |
 | **Montage** | The view that follows the cuts, as the final edit |
 | **`.mpd` / `.ldr` / `.dat`** | A multi-part model, a model, a part |
-| **Setting** | The background of the model: sky, ground, lights |
+| **Stage** | The background of the model: sky, ground, lights |
 | **Shooting camera** | A camera you place to make pictures or video |
 | **Stock** | The list of parts you have, to build with |
 | **Studs** | A unit: one stud is 20 LDU |

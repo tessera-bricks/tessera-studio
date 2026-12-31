@@ -9,7 +9,7 @@ The model is shown in a **setting**: a ground, a sky, lights and sometimes a lan
 
 ## Choose a setting
 
-The **Setting** tab starts from a preset: desert, studio, showroom, plateau, baseplate, mountain valley, arctic desert, tundra, swamp, jungle, tropical ocean, arctic ocean. A setting can also be loaded from a file (`--stage` on the command line).
+The **Stage** tab starts from a preset: desert, studio, showroom, plateau, baseplate, mountain valley, arctic desert, tundra, swamp, jungle, tropical ocean, arctic ocean. A stage can also be loaded from a file (`--stage` on the command line).
 
 ## Adjust it
 
