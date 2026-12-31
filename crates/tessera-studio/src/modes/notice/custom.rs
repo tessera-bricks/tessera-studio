@@ -284,10 +284,13 @@ fn block_card(ui: &mut egui::Ui, v: &View, notice: &mut Notice, i: usize, k: usi
                             *orientation = own.then_some(Orientation::DEFAULT);
                             act.changed = true;
                         }
+                        ui.label(dim(ta("notice.custom_turn_hint", &[alt_name(ui)])));
                         if let Some(o) = orientation {
                             let (mut yaw, mut pitch) = (o.yaw.to_degrees(), o.pitch.to_degrees());
                             ui.horizontal(|ui| {
+                                ui.label(dim(t("notice.yaw")));
                                 let a = ui.add(egui::DragValue::new(&mut yaw).speed(1.0).suffix("°").range(-180.0..=180.0)).changed();
+                                ui.label(dim(t("notice.pitch")));
                                 let b = ui.add(egui::DragValue::new(&mut pitch).speed(1.0).suffix("°").range(-89.0..=89.0)).changed();
                                 if a || b {
                                     *o = Orientation { yaw: yaw.to_radians(), pitch: pitch.to_radians() };
@@ -531,6 +534,8 @@ enum Grab {
     Crop,
     /// A rectangle drawn on the empty page to choose the blocks it touches.
     Marquee,
+    /// The view of a step picture is turned (Alt + drag).
+    Turn,
 }
 
 /// Where a drag began: the pointer, and the rectangles it holds at that moment.
@@ -674,6 +679,30 @@ fn preview_crops(ctx: &egui::Context, painter: &egui::Painter, r: egui::Rect, no
     }
 }
 
+fn is_step(block: &Block) -> bool {
+    matches!(block.kind, BlockKind::Image(ImageSource::Step { .. }))
+}
+
+/// The name of the Alt key, as this system writes it.
+fn alt_name(ui: &egui::Ui) -> &'static str {
+    if !cfg!(target_os = "macos") {
+        "Alt"
+    } else if ui.fonts_mut(|f| f.has_glyph(&egui::FontId::proportional(11.0), '⌥')) {
+        "⌥"
+    } else {
+        "Option"
+    }
+}
+
+/// `from` turned by a drag of (`dx`, `dy`) pixels, the yaw kept between -180 and 180 degrees like the panel's field.
+fn turned(from: Orientation, dx: f32, dy: f32) -> Orientation {
+    let mut o = from.dragged(dx as f64, dy as f64);
+    if o.yaw > std::f64::consts::PI {
+        o.yaw -= std::f64::consts::TAU;
+    }
+    o
+}
+
 /// The handles and the mouse work on a custom page shown at `r` (the page's rectangle on screen).
 pub(super) fn custom_overlay(ui: &mut egui::Ui, painter: &egui::Painter, r: egui::Rect, area: egui::Rect, notice: &mut Notice, i: usize, pics: &HashMap<(u32, u32), (u64, tessera_render::Picture)>, crops: &HashMap<(u32, u32), tessera_stage::BlockCrop>, act: &mut Actions) {
     let ctx = ui.ctx().clone();
@@ -713,7 +742,15 @@ pub(super) fn custom_overlay(ui: &mut egui::Ui, painter: &egui::Painter, r: egui
             let (x, y) = to_page(p);
             let hit = notice.custom[i].block_at(x, y);
             let started = body.drag_started_by(egui::PointerButton::Primary);
-            if framing {
+            // Alt + drag on a step picture turns its view, framing or not
+            let turn = hit.filter(|&h| started && alt && matches!(notice.custom[i].blocks[h].kind, BlockKind::Image(ImageSource::Step { .. })));
+            if let Some(h) = turn {
+                if framing && sel.last() != Some(&h) {
+                    place_ui::set_crop_mode(&ctx, page_id, false);
+                }
+                sel = vec![h];
+                ctx.data_mut(|d| d.insert_temp(grab_id, Grab::Turn));
+            } else if framing {
                 // framing: the block chosen keeps the picture; a click elsewhere leaves the mode
                 if hit == sel.last().copied() && started {
                     ctx.data_mut(|d| d.insert_temp(grab_id, Grab::Crop));
@@ -751,7 +788,7 @@ pub(super) fn custom_overlay(ui: &mut egui::Ui, painter: &egui::Painter, r: egui
                 }
             }
             // a drag that begins on empty paper draws a rectangle that chooses the blocks it touches
-            if started && hit.is_none() && !framing {
+            if started && turn.is_none() && hit.is_none() && !framing {
                 ctx.data_mut(|d| {
                     d.insert_temp(grab_id, Grab::Marquee);
                     d.insert_temp(start_id, DragStart { pointer: p, rects: if multi { sel.iter().map(|&b| (b, notice.custom[i].blocks[b].rect)).collect() } else { Vec::new() } });
@@ -843,6 +880,24 @@ pub(super) fn custom_overlay(ui: &mut egui::Ui, painter: &egui::Painter, r: egui
         crop.dx += d.x / (r.width() * rc[2]);
         crop.dy += d.y / (r.height() * rc[3]);
     }
+    if body.dragged_by(egui::PointerButton::Primary) && grab == Some(Grab::Turn) {
+        let d = body.drag_delta();
+        if let BlockKind::Image(ImageSource::Step { step, orientation }) = notice.custom[i].blocks[k].kind.clone() {
+            let shown = orientation.or(notice.spec(step).orientation).unwrap_or(Orientation::DEFAULT);
+            let o = turned(shown, d.x, d.y);
+            if d != egui::Vec2::ZERO {
+                notice.custom[i].blocks[k].kind = BlockKind::Image(ImageSource::Step { step, orientation: Some(o) });
+                act.redraw = true;
+            }
+            act.live = true;
+            if let Some(p) = body.interact_pointer_pos() {
+                let now = if d != egui::Vec2::ZERO { o } else { shown };
+                let angle = |key: &str, rad: f64| format!("{} {:.0}°", t(key), rad.to_degrees());
+                drawn.bubble = Some((p, format!("{}  ·  {}", angle("notice.yaw", now.yaw), angle("notice.pitch", now.pitch))));
+            }
+            ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+        }
+    }
     if body.drag_stopped() && grab.is_some() {
         ctx.data_mut(|d| {
             d.remove::<Grab>(grab_id);
@@ -865,11 +920,20 @@ pub(super) fn custom_overlay(ui: &mut egui::Ui, painter: &egui::Painter, r: egui
         }
         painter.rect_stroke(screen, 2.0, egui::Stroke::new(2.5, accent), egui::StrokeKind::Outside);
         ui.ctx().set_cursor_icon(egui::CursorIcon::Grab);
-        let label = painter.layout_no_wrap(t("notice.crop_hint"), egui::FontId::proportional(11.0), widgets::TEXT);
+        let words = if is_step(&block) { ta("notice.crop_hint_turn", &[alt_name(ui)]) } else { t("notice.crop_hint") };
+        let label = painter.layout_no_wrap(words, egui::FontId::proportional(11.0), widgets::TEXT);
         let pill = egui::Rect::from_min_size(egui::pos2(screen.left() + 8.0, screen.bottom() - 30.0), label.size() + egui::vec2(16.0, 10.0));
         painter.rect_filled(pill, 6.0, egui::Color32::from_rgba_unmultiplied(0x10, 0x11, 0x16, 0xE0));
         painter.galley(pill.min + egui::vec2(8.0, 5.0), label, widgets::TEXT);
         return;
+    }
+    // say that the view can be turned, while the step picture is chosen and no gesture is going on
+    if is_step(&block) && sel.len() == 1 && grab.is_none() {
+        let label = painter.layout_no_wrap(ta("notice.turn_block_hint", &[alt_name(ui)]), egui::FontId::proportional(11.0), widgets::TEXT);
+        let size = label.size() + egui::vec2(16.0, 10.0);
+        let pill = egui::Rect::from_center_size(egui::pos2(screen.center().x, screen.bottom() + 10.0 + size.y / 2.0), size);
+        painter.rect_filled(pill, 6.0, egui::Color32::from_rgba_unmultiplied(0x10, 0x11, 0x16, 0xE0));
+        painter.galley(pill.min + egui::vec2(8.0, 5.0), label, widgets::TEXT);
     }
     // the other blocks chosen, lighter
     for &b in sel.iter().filter(|&&b| b != k) {
@@ -1539,6 +1603,20 @@ mod rich_tests {
         // a colour and a size round trip
         let c = RichBuf::from_markup("[c=D32F2F][s=1.5]hi[/s][/c]!");
         assert_eq!(c.to_markup(), "[c=D32F2F][s=1.5]hi[/s][/c]!");
+    }
+}
+
+#[cfg(test)]
+mod turn_tests {
+    use super::{turned, Orientation};
+
+    #[test]
+    fn a_turned_view_keeps_its_yaw_in_the_range_of_the_field() {
+        let back = Orientation { yaw: 3.1, pitch: 0.4 };
+        let o = turned(back, -20.0, 0.0);
+        assert!((o.yaw - (3.3 - std::f64::consts::TAU)).abs() < 1e-9, "{}", o.yaw);
+        assert_eq!(o.pitch, 0.4);
+        assert!(turned(Orientation { yaw: -0.5, pitch: 0.4 }, 0.0, 0.0).yaw < 0.0);
     }
 }
 

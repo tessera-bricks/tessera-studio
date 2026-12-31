@@ -231,6 +231,8 @@ struct Actions {
     changed: bool,
     /// The change comes from a slider being dragged: the pages follow it while it moves, not only when it stops.
     live: bool,
+    /// Draw the pages again without a step in the history (a gesture still going on).
+    redraw: bool,
     /// Another language for the notice's words was picked (an index of `LANGUAGES`).
     lang: Option<usize>,
     /// Cmd/Ctrl + Z, Cmd/Ctrl + Shift + Z (or Y): step back or forward in the notice's history.

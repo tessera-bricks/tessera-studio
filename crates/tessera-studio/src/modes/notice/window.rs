@@ -291,6 +291,10 @@ impl Mode for NoticeMode {
             act.changed = true;
         }
         self.live_drag = act.live;
+        if act.redraw && !act.changed {
+            // the change is kept (and goes in the history) when the gesture ends
+            self.dirty_since = Some(Instant::now());
+        }
         if act.changed {
             self.dirty_since = Some(Instant::now());
             self.unsaved = true;
