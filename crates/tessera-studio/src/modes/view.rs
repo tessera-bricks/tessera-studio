@@ -176,7 +176,7 @@ impl ViewMode {
     fn download_archive(&self, state: &tessera_studio_ui::ui::UiState) -> String {
         let Some(doc) = &self.web_doc else { return String::new() };
         let notice = doc.archive.as_ref().and_then(|a| a.notice.clone());
-        let include = tessera_player::archive::Include { model: true, stage: true, cameras: true, animation: true, notice: notice.is_some() };
+        let include = tessera_player::archive::Include { model: true, stage: true, cameras: true, animation: true, notice: notice.is_some(), lights: true, compositions: true };
         let mut archive = tessera_player::archive::Archive::capture(&doc.name, Some(&self.info.name), Some(doc.model.clone()), notice, &state.stage, &state.shots, &state.timeline.s, include);
         if let Some(old) = &doc.archive {
             (archive.thumbnail, archive.thumbnail_pose, archive.stock, archive.stock_links) = (old.thumbnail.clone(), old.thumbnail_pose, old.stock.clone(), old.stock_links.clone());
@@ -248,7 +248,7 @@ impl ViewMode {
     /// The `.tsra` file the model was opened from: File > Save writes the composition back into it.
     pub fn with_archive_file(mut self, file: Option<std::path::PathBuf>) -> Self {
         if let (Some(file), Some(a)) = (file, &self.pending_archive) {
-            let include = tessera_player::archive::Include { model: a.model.is_some(), stage: a.stage.is_some(), cameras: a.cameras.is_some(), animation: a.animation.is_some(), notice: a.notice.is_some() };
+            let include = tessera_player::archive::Include { model: a.model.is_some(), stage: a.stage.is_some(), cameras: a.cameras.is_some(), animation: a.animation.is_some(), notice: a.notice.is_some(), lights: a.stage.is_some(), compositions: a.stage.is_some() };
             self.archive_target = Some((file, a.name.clone(), include));
         }
         self
@@ -359,6 +359,41 @@ impl ViewMode {
                 }
             }) as Then
         });
+    }
+
+    /// File > Export > Export…: asks where, then writes the ticked parts of the composition as a `.tsra`.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn export_elements(&mut self, include: tessera_player::archive::Include) {
+        let stem = std::path::Path::new(&self.info.name).file_stem().and_then(|s| s.to_str()).unwrap_or("scene").to_string();
+        let file_name = if include.model { format!("{stem}.tsra") } else { format!("{stem}-settings.tsra") };
+        let dialog = rfd::FileDialog::new().add_filter("Tessera", &["tsra"]).set_title(crate::i18n::t("menu.export_element")).set_file_name(file_name);
+        self.asked.start(move || {
+            let picked = dialog.save_file();
+            Box::new(move |v: &mut ViewMode, w: &mut Win| {
+                let Some(path) = picked else { return };
+                match v.write_elements(&w.ui.state, &path, include) {
+                    Ok(path) => say(w, crate::i18n::ta("exchange.saved", &[&path.display().to_string()])),
+                    Err(e) => say(w, e),
+                }
+            }) as Then
+        });
+    }
+
+    /// The `.tsra` of the ticked parts, read from the live scene and, for the model and its notice, from the disk.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn write_elements(&self, state: &tessera_studio_ui::ui::UiState, path: &std::path::Path, include: tessera_player::archive::Include) -> Result<std::path::PathBuf, String> {
+        use crate::archive_io::{read_model, read_notice, read_stock, write};
+        let source = self.model_path.as_deref().filter(|p| p.is_file());
+        let model = match source.filter(|_| include.model) {
+            Some(p) => Some(read_model(p)?),
+            None => None,
+        };
+        let name = path.file_stem().and_then(|s| s.to_str()).unwrap_or("scene");
+        let mut archive = tessera_player::archive::Archive::capture(name, Some(&self.info.name), model, source.and_then(read_notice), &state.stage, &state.shots, &state.timeline.s, include);
+        if let Some((stock, links)) = source.map(read_stock) {
+            archive = archive.with_stock(stock, links);
+        }
+        write(&archive, path)
     }
 
     /// Parts panel > Export > Save as CSV: asks where, writes the list.
@@ -749,6 +784,10 @@ impl ViewMode {
             w.ui.state.stage.mark_changed();
             w.window.request_redraw();
         }
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(include) = w.ui.state.export_elements.chosen.take() {
+            self.export_elements(include);
+        }
         if let Some(save) = w.ui.state.parts_export.take() {
             let csv = tessera_studio_ui::model_panels::parts_csv(&self.info, &w.ui.state.filter);
             if save {
@@ -847,6 +886,13 @@ impl ViewMode {
             }
             #[cfg(not(target_arch = "wasm32"))]
             Some("file.import_elements") => self.import_elements(),
+            #[cfg(not(target_arch = "wasm32"))]
+            Some("file.export_elements") => {
+                let notice = self.model_path.as_ref().is_some_and(|p| crate::archive_io::read_notice(p).is_some());
+                let model = self.model_path.as_ref().is_some_and(|p| p.is_file());
+                let st = &mut w.ui.state;
+                st.export_elements.open(notice, model, &st.shots, &st.timeline.s, &st.stage);
+            }
             #[cfg(not(target_arch = "wasm32"))]
             Some(id @ ("file.export_animation" | "file.export_cameras" | "file.export_stage")) => {
                 let kind = match id {

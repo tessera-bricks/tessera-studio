@@ -164,6 +164,7 @@ pub struct UiState {
     pub composed: bool,
     /// The window of File > Import elements.
     pub exchange: crate::exchange_ui::ExchangeUi,
+    pub export_elements: crate::export_ui::ExportUi,
     /// Light and camera icons and the arrows and rings of the selected one in the 3D view (off for a clean preview).
     pub show_gizmos: bool,
     acc: f32,
@@ -171,7 +172,7 @@ pub struct UiState {
 
 impl UiState {
     pub fn new(step_count: u32) -> UiState {
-        UiState { step: step_count.max(1), playing: false, speed: 6.0, filter: String::new(), parts_view: Default::default(), parts_export: None, stage: Default::default(), gizmo_view: None, gizmo_overlays: Vec::new(), problems: Default::default(), aim_hover: None, gizmo: Default::default(), timeline: Default::default(), dock: crate::dock::viewer_dock().persist("viewer"), shots: Default::default(), tree: Default::default(), shell: crate::shell::Shell::new(crate::shell::ModeId::Viewer), view: Default::default(), toast: Default::default(), banner: None, archive: Default::default(), composed: false, exchange: Default::default(), show_gizmos: true, acc: 0.0 }
+        UiState { step: step_count.max(1), playing: false, speed: 6.0, filter: String::new(), parts_view: Default::default(), parts_export: None, stage: Default::default(), gizmo_view: None, gizmo_overlays: Vec::new(), problems: Default::default(), aim_hover: None, gizmo: Default::default(), timeline: Default::default(), dock: crate::dock::viewer_dock().persist("viewer"), shots: Default::default(), tree: Default::default(), shell: crate::shell::Shell::new(crate::shell::ModeId::Viewer), view: Default::default(), toast: Default::default(), banner: None, archive: Default::default(), composed: false, exchange: Default::default(), export_elements: Default::default(), show_gizmos: true, acc: 0.0 }
     }
 
     /// Another model is going to be opened in this window: what belonged to the one before (staging, shooting cameras, animation,
@@ -184,6 +185,7 @@ impl UiState {
         self.gizmo_view = None;
         self.gizmo_overlays.clear();
         self.exchange = Default::default();
+        self.export_elements = Default::default();
         self.archive = Default::default();
         self.problems = Default::default();
         self.aim_hover = None;
@@ -283,7 +285,7 @@ impl UiState {
     pub fn part_json(&self, model: &str, kind: tessera_player::exchange::PartKind) -> Option<String> {
         use tessera_player::archive::{Archive, Include};
         use tessera_player::exchange::PartKind;
-        let include = Include { model: false, stage: kind == PartKind::Stage, cameras: kind == PartKind::Cameras, animation: kind == PartKind::Animation, notice: false };
+        let include = Include { model: false, stage: kind == PartKind::Stage, cameras: kind == PartKind::Cameras, animation: kind == PartKind::Animation, notice: false, lights: kind == PartKind::Stage, compositions: kind == PartKind::Stage };
         Archive::capture(model, Some(model), None, None, &self.stage, &self.shots, &self.timeline.s, include).part_json(kind)
     }
 
@@ -337,6 +339,7 @@ impl UiLayer {
             state.archive.window(ui.ctx());
             state.sync_properties();
             state.import_window(ui.ctx());
+            state.export_elements.window(ui.ctx(), &state.stage, &state.shots, &state.timeline.s);
             state.timeline.poll_finished();
             let dt = ui.input(|i| i.stable_dt).min(0.1);
             if state.playing {

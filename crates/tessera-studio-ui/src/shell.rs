@@ -194,7 +194,7 @@ pub const MENUS: &[Menu] = &[
             Entry::Cmd { label: "menu.scene_open", id: "scene.load", shortcut: "", modes: &[Viewer] },
             Entry::Cmd { label: "menu.import_elements", id: "file.import_elements", shortcut: "", modes: &[Viewer] },
             Entry::Cmd { label: "menu.import_stock", id: "file.import_stock", shortcut: "", modes: &[Edit] },
-            Entry::Files { label: "menu.export", items: &[("menu.element_media", "file.export_media", "PNG / MP4"), ("menu.element_animation", "file.export_animation", "animation.json"), ("menu.element_cameras", "file.export_cameras", "cameras.json"), ("menu.element_stage", "file.export_stage", "stage.json"), ("menu.element_model", "file.export_model", ".mpd / .ldr")], modes: &[Viewer] },
+            Entry::Files { label: "menu.export", items: &[("menu.export_elements", "file.export_elements", ".tsra"), ("menu.element_media", "file.export_media", "PNG / MP4"), ("menu.element_animation", "file.export_animation", "animation.json"), ("menu.element_cameras", "file.export_cameras", "cameras.json"), ("menu.element_stage", "file.export_stage", "stage.json"), ("menu.element_model", "file.export_model", ".mpd / .ldr")], modes: &[Viewer] },
             Entry::Sub { label: "menu.compare", items: &[Entry::Cmd { label: "menu.compare_file", id: "file.compare", shortcut: "", modes: &[Edit, Viewer] }, Entry::Cmd { label: "menu.compare_library", id: "file.compare_library", shortcut: "", modes: &[Edit, Viewer] }] },
             Entry::Cmd { label: "menu.export_notice", id: "file.export", shortcut: "Cmd+E", modes: &[Notice] },
         ],

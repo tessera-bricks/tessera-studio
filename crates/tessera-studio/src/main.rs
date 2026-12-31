@@ -36,7 +36,7 @@ WINDOWS
       --mode viewer|edit|notice   Mode at start (default viewer; a .dat only opens the part editor)
                                   (a .tsra archive opens its model with its staging, cameras, animation)
       --stage PRESET|FILE         Scenery preset or file
-      --scene FILE                Scene (cameras, animation) to load
+      --scene FILE                Scene file, or a .tsra whose stage, cameras and animation go on the model
       --split                     Start with the shooting cameras split screen
       --read-only                 Part editor: look only (also `part <file> --read-only`)
   view <model>                    Viewer only
@@ -49,9 +49,11 @@ WINDOWS
 WITHOUT A WINDOW
   shot <model> <out.png>          Render an image
       --size WxH --yaw DEG --pitch DEG --step N
+      --scene FILE                Scene file or .tsra to apply to the model
   archive <model> <out.tsra>      A .tsra archive of the model and what goes with it
       --scene FILE                Saved scene to take the staging, cameras and animation from
-      --parts a,b,c               model, stage, cameras, animation, notice (default: all there is)
+      --parts a,b,c               model, stage, cameras, animation, notice (default: all there is);
+                                  scenery, lights, compositions take one part of the stage
       --name TEXT                 Name of the composition
       --thumbnail FILE.png        Picture shown by the Finder's preview
   thumbnail <model|folder>...     Pictures for the Finder's preview (macOS Quick Look), kept in cache

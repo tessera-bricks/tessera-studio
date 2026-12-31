@@ -222,11 +222,18 @@ impl Session {
         let max_height = ui.ctx().content_rect().height() * 0.6;
         frame::body(ui, |ui| {
         egui::ScrollArea::vertical().max_height(max_height).show(ui, |ui| {
-            if self.source.stage.is_some() {
+            if self.source.stage.as_ref().is_some_and(|s| s.scenery) {
                 ui.horizontal(|ui| {
                     ui.add_space(ui.spacing().indent);
                     ui.checkbox(&mut self.sel.stage, RichText::new(t("exchange.stage")).strong());
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| ui.weak(t("exchange.stage_hint")));
+                });
+            }
+            if let Some(lights) = self.source.stage.as_ref().filter(|s| s.lights).map(|s| s.stage.lighting.len()) {
+                ui.horizontal(|ui| {
+                    ui.add_space(ui.spacing().indent);
+                    ui.checkbox(&mut self.sel.lights, RichText::new(t("exporting.lights")).strong());
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| ui.weak(tn("exporting.n_lights", lights, &[])));
                 });
             }
             if !listed_pois.is_empty() {
@@ -293,7 +300,7 @@ impl Session {
             let linked: Vec<&Element> = elements
                 .iter()
                 .filter(|e| !listed_cameras.contains(&e.object) && !listed_pois.contains(&e.object))
-                .filter(|e| !(self.sel.stage && self.source.stage.is_some() && e.kind() == "lights"))
+                .filter(|e| !(e.kind() == "lights" && self.source.takes_lights(&self.sel)))
                 .collect();
             if !linked.is_empty() {
                 let ticked = linked.iter().filter(|e| self.ticked(e)).count();
@@ -378,7 +385,7 @@ impl Session {
             });
         }
         });
-        let something = self.sel.stage || !self.sel.pois.is_empty() || !self.sel.cameras.is_empty() || !self.sel.compositions.is_empty() || self.sel.output || !self.sel.animation.is_empty() || self.sel.cuts || self.sel.assembly;
+        let something = self.sel.stage || self.sel.lights || !self.sel.pois.is_empty() || !self.sel.cameras.is_empty() || !self.sel.compositions.is_empty() || self.sel.output || !self.sel.animation.is_empty() || self.sel.cuts || self.sel.assembly;
         let mut out = None;
         match frame::actions_plain(ui, &[&t("exchange.cancel")], &t("exchange.import"), something) {
             crate::widgets::Footer::Main => out = Some(true),

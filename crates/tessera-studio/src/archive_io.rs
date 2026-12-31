@@ -92,7 +92,7 @@ pub fn save_model(file: &Path, model: &Path, base: Option<&Path>) -> Result<(), 
     let mut archive = if let Some(base) = base.filter(|b| b.is_file()) {
         read(base)?
     } else {
-        Archive::from_scene_file(&name, None, None, &tessera_player::scene_file::SceneFile::capture(&Default::default(), &Default::default(), &Default::default(), None), tessera_player::archive::Include { model: true, stage: false, cameras: false, animation: false, notice: true })
+        Archive::from_scene_file(&name, None, None, &tessera_player::scene_file::SceneFile::capture(&Default::default(), &Default::default(), &Default::default(), None), tessera_player::archive::Include { model: true, stage: false, cameras: false, animation: false, notice: true, lights: false, compositions: false })
     };
     if base != Some(file) {
         archive.name = name.clone();
@@ -168,23 +168,26 @@ pub fn write(archive: &Archive, path: &Path) -> Result<PathBuf, String> {
     Ok(path)
 }
 
-/// `tessera-studio archive <model> <out.tsra> [--scene FILE] [--parts model,stage,cameras,animation,notice] [--name TEXT] [--thumbnail FILE.png]`: builds an archive
+/// `tessera-studio archive <model> <out.tsra> [--scene FILE] [--parts model,stage,scenery,lights,compositions,cameras,animation,notice] [--name TEXT] [--thumbnail FILE.png]`: builds an archive
 /// from a model and a saved scene, without a window. `--parts` defaults to everything that is there.
 pub fn run_cli(args: &[String]) -> Result<(), String> {
     use crate::library::opt;
-    let model = args.first().filter(|a| !a.starts_with("--")).ok_or("usage: archive <model> <out.tsra> [--scene FILE] [--parts model,stage,cameras,animation,notice] [--name TEXT] [--thumbnail FILE.png]")?;
+    let model = args.first().filter(|a| !a.starts_with("--")).ok_or("usage: archive <model> <out.tsra> [--scene FILE] [--parts model,stage,scenery,lights,compositions,cameras,animation,notice] [--name TEXT] [--thumbnail FILE.png]")?;
     let out = args.get(1).filter(|a| !a.starts_with("--")).ok_or("missing <out.tsra>")?;
     let model_path = Path::new(model);
     let mut include = tessera_player::archive::Include::ALL;
     if let Some(parts) = opt(args, "--parts") {
         let has = |n: &str| parts.split(',').any(|p| p.trim() == n);
-        include = tessera_player::archive::Include { model: has("model"), stage: has("stage"), cameras: has("cameras"), animation: has("animation"), notice: has("notice") };
+        // `stage` is the whole staging; `scenery`, `lights` and `compositions` take one part of it
+        include = tessera_player::archive::Include { model: has("model"), stage: has("stage") || has("scenery"), lights: has("stage") || has("lights"), compositions: has("stage") || has("compositions"), cameras: has("cameras"), animation: has("animation"), notice: has("notice") };
     }
     let scene = match opt(args, "--scene") {
         Some(f) => tessera_player::scene_file::SceneFile::from_json(&std::fs::read_to_string(f).map_err(|e| format!("{f}: {e}"))?)?,
         None => {
             // no scene: only the model (and its notice settings) can be in the archive
             include.stage = false;
+            include.lights = false;
+            include.compositions = false;
             include.cameras = false;
             include.animation = false;
             tessera_player::scene_file::SceneFile::capture(&Default::default(), &Default::default(), &Default::default(), None)
@@ -195,7 +198,7 @@ pub fn run_cli(args: &[String]) -> Result<(), String> {
     let thumbnail = match opt(args, "--thumbnail") {
         Some(f) => Some(std::fs::read(f).map_err(|e| format!("{f}: {e}"))?),
         // none given: the model drawn with the scene's staging, for the Finder's preview (the archive is made without one if it cannot be)
-        None if model_path.is_file() && crate::thumbs::is_model(model_path) && (include.model || include.stage) => {
+        None if model_path.is_file() && crate::thumbs::is_model(model_path) && (include.model || include.stage || include.lights) => {
             let tmp = std::env::temp_dir().join(format!("tessera-archive-thumb-{}.png", std::process::id()));
             let mut shot = vec![model.to_string(), tmp.to_string_lossy().into_owned(), "--size".into(), "640x360".into()];
             if let Some(f) = opt(args, "--scene") {

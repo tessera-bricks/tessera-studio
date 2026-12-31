@@ -74,12 +74,20 @@ pub fn run(args: &[String]) -> Result<(), String> {
     if let Some(s) = opt(args, "--step").and_then(|s| s.parse::<u32>().ok()) {
         ui.state.step = s.min(step_count).max(1);
     }
-    // `--scene FILE`: a scene file (setting, cameras, timeline) as the studio loads it; `--render-sequence` then
-    // renders its animation.
+    // `--scene FILE`: a scene file (stage, cameras, timeline) or a `.tsra` (the parts it holds, on this model), as the
+    // studio loads them; `--render-sequence` then renders its animation.
     if let Some(file) = opt(args, "--scene") {
-        let text = std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?;
-        ui.state.load_scene_json(&text).map_err(|e| format!("{file}: {e}"))?;
-        ui.state.read_scene_pictures(std::path::Path::new(file).parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(std::path::Path::new(".")));
+        if crate::archive_io::is_archive(file) {
+            let archive = crate::archive_io::read(std::path::Path::new(file))?;
+            if !archive.has_scene_parts() {
+                return Err(format!("{file}: {}", crate::i18n::t("archive.no_scene_parts")));
+            }
+            archive.apply(&mut ui.state.stage, &mut ui.state.shots, &mut ui.state.timeline.s);
+        } else {
+            let text = std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?;
+            ui.state.load_scene_json(&text).map_err(|e| format!("{file}: {e}"))?;
+            ui.state.read_scene_pictures(std::path::Path::new(file).parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(std::path::Path::new(".")));
+        }
     }
     // The parts of the model for the assembly; `--assembly P` (progress 0..1, 1 = built), `--distance D`,
     // `--stagger S`, `--spin DEG`, `--scatter explode|sky|random`, `--order steps|height|outside-in`,
@@ -207,11 +215,12 @@ pub fn run(args: &[String]) -> Result<(), String> {
     }
     // `--lock`: the View padlock closed.
     ui.state.view.locked = flag("--lock");
-    // `--window shortcuts|about|mcp|logs|save|settings[:N]`: the menu bar with that Help window open.
+    // `--window shortcuts|about|mcp|logs|save|export|settings[:N]`: the menu bar with that Help window open.
     if let Some(h) = opt(args, "--window") {
         ui.state.shell.enabled = true;
         match h {
             "about" => ui.state.shell.help.about = true,
+            "export" => ui.state.export_elements.open(false, true, &ui.state.shots, &ui.state.timeline.s, &ui.state.stage),
             "logs" => {
                 crate::applog::init(Some(std::env::temp_dir().join("tessera-shot-logs")), false);
                 crate::applog::info("opened ~/models/car.mpd");

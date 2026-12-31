@@ -19,6 +19,7 @@ pub mod branding;
 pub mod config;
 pub mod dock;
 pub mod exchange_ui;
+pub mod export_ui;
 pub mod gizmo;
 pub mod hints;
 pub mod icons;

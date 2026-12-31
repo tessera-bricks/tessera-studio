@@ -40,7 +40,7 @@ impl WebDoc {
     /// The archive of the Instructions: the page's own (or an empty one) with the model and the notice put in.
     pub fn with_notice(&self, notice_json: String) -> Archive {
         let mut archive = self.archive.clone().unwrap_or_else(|| {
-            let include = Include { model: true, stage: false, cameras: false, animation: false, notice: true };
+            let include = Include { model: true, stage: false, cameras: false, animation: false, notice: true, lights: false, compositions: false };
             Archive::capture(&self.name, None, Some(self.model.clone()), Some(notice_json.clone()), &Default::default(), &Default::default(), &Default::default(), include)
         });
         archive.model = Some(self.model.clone());

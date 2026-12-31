@@ -78,7 +78,7 @@ fn exports(shell: &Shell) -> &'static [(&'static str, &'static str)] {
     let web = cfg!(target_arch = "wasm32");
     match shell.mode {
         ModeId::Viewer if web => &[("menu.scene_save", "scene.save")],
-        ModeId::Viewer => &[("menu.scene_save", "scene.save"), ("menu.save_as", "file.save_as"), ("menu.element_media", "file.export_media"), ("menu.element_animation", "file.export_animation"), ("menu.element_cameras", "file.export_cameras"), ("menu.element_stage", "file.export_stage"), ("menu.element_model", "file.export_model")],
+        ModeId::Viewer => &[("menu.scene_save", "scene.save"), ("menu.save_as", "file.save_as"), ("menu.export_elements", "file.export_elements"), ("menu.element_media", "file.export_media"), ("menu.element_animation", "file.export_animation"), ("menu.element_cameras", "file.export_cameras"), ("menu.element_stage", "file.export_stage"), ("menu.element_model", "file.export_model")],
         ModeId::Edit if shell.part => &[],
         ModeId::Edit => &[("menu.save_as", "file.save_as")],
         ModeId::Notice => &[("menu.export_notice", "file.export")],

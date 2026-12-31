@@ -112,7 +112,7 @@ impl Default for ArchiveUi {
 
 impl ArchiveUi {
     pub fn open_with(&mut self, offer: Offer) {
-        self.include = Include { model: offer.available[0], stage: offer.available[1], cameras: offer.available[2], animation: offer.available[3], notice: offer.available[4] };
+        self.include = Include { model: offer.available[0], stage: offer.available[1], cameras: offer.available[2], animation: offer.available[3], notice: offer.available[4], lights: offer.available[1], compositions: offer.available[1] };
         self.offer = offer;
         self.texture = None;
         self.replace = None;
@@ -186,6 +186,8 @@ impl ArchiveUi {
                         let mut on = if tsra { get(&self.include, n) } else { n == 0 };
                         if ui.add_enabled(can, egui::Checkbox::new(&mut on, t(PARTS[n]))).changed() {
                             *part_mut(&mut self.include, n) = on;
+                            // here the staging is one tick: its lights and compositions go with it
+                            (self.include.lights, self.include.compositions) = (self.include.stage, self.include.stage);
                         }
                         if !self.offer.details[n].is_empty() {
                             ui.indent(n, |ui| ui.label(egui::RichText::new(&self.offer.details[n]).small().weak()));
