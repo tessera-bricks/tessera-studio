@@ -167,7 +167,7 @@ macro_rules! previews {
         }
     };
 }
-previews!("desert", "studio", "showroom", "plateau", "baseplate", "vallee-montagneuse", "desert-arctic", "desert-toundra", "marecage", "jungle", "ocean-tropical", "ocean-arctic");
+previews!("desert", "studio", "showroom", "plateau", "baseplate", "vallee-montagneuse", "desert-arctic", "desert-toundra", "marecage", "jungle", "ocean-tropical", "ocean-arctic", "parking", "racetrack", "aerial");
 
 #[cfg(not(target_arch = "wasm32"))]
 /// `tessera-studio stage-previews <folder> [--ldraw DIR]`: draws the picture of each provided staging into the folder

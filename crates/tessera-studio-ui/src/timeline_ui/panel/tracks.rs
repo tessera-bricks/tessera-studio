@@ -20,6 +20,51 @@ pub(super) fn draw_key(p: &egui::Painter, c: egui::Pos2, shape: Shape, fill: Col
     }
 }
 
+/// Whether the value of `path` is picked by name in a list.
+fn is_choice(path: &str, stage: &StageUi) -> bool {
+    match path.strip_prefix("params/") {
+        Some(id) => stage.state.params.iter().any(|p| p.id == id && !p.options.is_empty() && !p.is_switch()),
+        None => tessera_timeline::PropKind::of(path) == tessera_timeline::PropKind::Choice,
+    }
+}
+
+/// The value cell of a setting of the scene, after what it declares: a box for a switch, the list of its options, or a
+/// number dragged by its step within its bounds. Returns whether the hand changed it, and the value.
+fn param_cell(ui: &mut egui::Ui, r: Rect, path: &str, spec: &tessera_stage::ParamSpec, value: f64) -> (bool, f64) {
+    if spec.is_switch() {
+        let mut on = value >= 0.5;
+        let changed = ui.put(r, egui::Checkbox::without_text(&mut on)).changed();
+        return (changed, f64::from(on));
+    }
+    if !spec.options.is_empty() {
+        let mut n = (value.round().max(0.0) as usize).min(spec.options.len() - 1);
+        let name = |i: usize| crate::i18n::decor(&spec.options[i]);
+        let changed = ui
+            .scope_builder(egui::UiBuilder::new().max_rect(r), |ui| {
+                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
+                let mut picked = false;
+                egui::ComboBox::from_id_salt(("tl_param", path)).selected_text(name(n)).width((r.width() - 6.0).max(40.0)).show_ui(ui, |ui| {
+                    for i in 0..spec.options.len() {
+                        picked |= ui.selectable_value(&mut n, i, name(i)).clicked();
+                    }
+                });
+                picked
+            })
+            .inner;
+        return (changed, n as f64);
+    }
+    let step = spec.step();
+    let decimals = if step >= 1.0 { 0 } else if step >= 0.1 { 1 } else { 2 };
+    let mut v = value;
+    let mut drag = egui::DragValue::new(&mut v).speed(if step >= 1.0 { 0.2 } else { step * 0.5 }).max_decimals(decimals);
+    if let Some((lo, hi)) = spec.bounds() {
+        drag = drag.range(lo..=hi);
+    }
+    let reply = ui.put(r, drag);
+    let changed = reply.changed() && (reply.dragged() || reply.has_focus() || reply.lost_focus() || reply.drag_stopped());
+    (changed, if changed { (v / step).round() * step } else { value })
+}
+
 impl TimelineUi {
     pub(super) fn body(&mut self, ui: &mut egui::Ui, stage: &mut StageUi, shots: &mut ShotUi, rows: &[Row], st: &CardStyle) {
         let width = ui.available_width();
@@ -166,7 +211,7 @@ impl TimelineUi {
                         let indent = PROP_INDENT + 16.0 * *depth as f32;
                         // The name stops where the values begin (cut with an ellipsis): a long one never runs over them.
                         let numbers = if paths.len() > 3 { 0 } else { paths.len() };
-                        let cell = if paths.first().is_some_and(|q| tessera_timeline::PropKind::of(q) == tessera_timeline::PropKind::Choice) { 146.0 } else { 52.0 };
+                        let cell = if paths.first().is_some_and(|q| is_choice(q, stage)) { 146.0 } else { 52.0 };
                         let room = (lrow.right() - 58.0 - cell * numbers as f32 - 8.0) - (lrow.left() + 46.0 + indent);
                         let text_color = if selected { ORANGE } else { st.title.gamma_multiply(0.9) };
                         let galley = ellipsized(&p, label, egui::FontId::proportional(12.0), text_color, room.max(24.0));
@@ -188,7 +233,7 @@ impl TimelineUi {
                         let animated = paths.iter().any(|q| self.tl.track(q).is_some());
                         let driven = paths.iter().any(|q| self.tl.formula_of(q).is_some());
                         // a choice shows its option's name: a wider cell
-                        let cell_w = if paths.first().is_some_and(|q| tessera_timeline::PropKind::of(q) == tessera_timeline::PropKind::Choice) { 146.0 } else { 52.0 };
+                        let cell_w = if paths.first().is_some_and(|q| is_choice(q, stage)) { 146.0 } else { 52.0 };
                         // a group of many numbers shows none of them while folded (the width is not there): unfold it
                         let shown: &[String] = if paths.len() > 3 { &[] } else { paths };
                         let x0 = lrow.right() - 58.0 - cell_w * shown.len() as f32;
@@ -197,7 +242,13 @@ impl TimelineUi {
                             let r = Rect::from_min_size(pos2(x0 + k as f32 * cell_w, y + 3.0), vec2(cell_w - 4.0, ROW_H - 6.0));
                             let speed = (v.abs() * 0.01).max(0.01);
                             let kind = tessera_timeline::PropKind::of(path);
-                            let changed = if kind == tessera_timeline::PropKind::Switch {
+                            // a setting of the scene says itself what it takes
+                            let param = path.strip_prefix("params/").and_then(|id| stage.state.params.iter().find(|p| p.id == id));
+                            let changed = if let Some(spec) = param {
+                                let (c, value) = ui.add_enabled_ui(!driven, |ui| param_cell(ui, r, path, spec, v)).inner;
+                                v = value;
+                                c
+                            } else if kind == tessera_timeline::PropKind::Switch {
                                 let mut on = v >= 0.5;
                                 let c = ui.put(r, egui::Checkbox::without_text(&mut on)).changed();
                                 v = f64::from(on);
@@ -237,6 +288,9 @@ impl TimelineUi {
                                 } else if let Some((lo, hi)) = tessera_timeline::PropKind::range(path) {
                                     // strict: the drag stops at the bounds, nothing outside is ever shown or kept
                                     dv = dv.range(lo..=hi);
+                                    if hi - lo <= 1000.0 {
+                                        dv = dv.speed(((hi - lo) / 300.0).max(0.002));
+                                    }
                                 }
                                 // Only the hand counts: a value the animation wrote (and the cell clamped to its range, or rounded) is not an edit,
                                 // or every seek would key it again.

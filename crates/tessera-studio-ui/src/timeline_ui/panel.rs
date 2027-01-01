@@ -154,6 +154,39 @@ fn build_rows(ui: &mut TimelineUi, stage: &mut StageUi, shots: &mut ShotUi) -> V
         }
         let paths: Vec<String> = ui.scene(stage, shots).paths_of(&object).into_iter().filter(|p| !ui.tl.is_inactive_motion(p)).collect();
         let mut done: Vec<String> = Vec::new();
+        // the scene's settings go under the sections of its panel (a planet, the suns...)
+        if object == "params" {
+            let group_of = |path: &str| stage.state.params.iter().find(|p| path.strip_prefix("params/") == Some(p.id.as_str())).and_then(|p| p.group.clone());
+            let mut groups: Vec<Option<String>> = Vec::new();
+            for g in paths.iter().map(|p| group_of(p)) {
+                if !groups.contains(&g) {
+                    groups.push(g);
+                }
+            }
+            for g in groups {
+                let members: Vec<String> = paths.iter().filter(|p| group_of(p) == g).cloned().collect();
+                let under = g.filter(|_| members.len() > 1).map(|name| {
+                    let id = format!("params/group:{name}");
+                    let open = ui.groups_open.contains(&id);
+                    rows.push(Row::Param { label: crate::i18n::decor(&name), paths: members.clone(), group: Some((id, open)), depth: 0 });
+                    open
+                });
+                if under == Some(false) {
+                    for path in members.iter().filter(|p| ui.tl.formula_of(p).is_some()) {
+                        rows.push(Row::Formula { path: path.clone() });
+                    }
+                    continue;
+                }
+                for path in &members {
+                    let label = stage.state.params.iter().find(|p| path.strip_prefix("params/") == Some(p.id.as_str())).map_or_else(|| path.clone(), |p| crate::i18n::decor(&p.label));
+                    rows.push(Row::Param { label, paths: vec![path.clone()], group: None, depth: u8::from(under.is_some()) });
+                    if ui.tl.formula_of(path).is_some() {
+                        rows.push(Row::Formula { path: path.clone() });
+                    }
+                }
+            }
+            continue;
+        }
         for path in &paths {
             let name = path.strip_prefix(&format!("{object}/")).unwrap_or(path);
             // the numbers that share a prefix (position/0 1 2, assembly/progress spread...) are a group
@@ -173,11 +206,7 @@ fn build_rows(ui: &mut TimelineUi, stage: &mut StageUi, shots: &mut ShotUi) -> V
                 push_members(&mut rows, ui, &object, &members, open, 1);
                 continue;
             }
-            // a scene parameter carries its own label
-            let label = match (object.as_str(), stage.state.params.iter().find(|p| p.id == name)) {
-                ("params", Some(p)) if !p.label.is_empty() => crate::i18n::decor(&p.label),
-                _ => param_label(name),
-            };
+            let label = param_label(name);
             rows.push(Row::Param { label, paths: vec![path.clone()], group: None, depth: 0 });
             if ui.tl.formula_of(path).is_some() {
                 rows.push(Row::Formula { path: path.clone() });
@@ -207,9 +236,22 @@ impl TimelineUi {
         self.view_start = self.view_start.clamp(0.0, (self.tl.duration - visible).max(0.0));
     }
 
+    /// The keys of a scene setting that is a choice or a switch hold their value up to the next one.
+    fn hold_scene_choices(&mut self, state: &tessera_stage::StageState) {
+        for track in &mut self.s.tl.tracks {
+            let Some(id) = track.path.strip_prefix("params/") else { continue };
+            if state.params.iter().any(|p| p.id == id && !p.options.is_empty()) {
+                for key in &mut track.keys {
+                    key.easing = tessera_timeline::Easing::Step;
+                }
+            }
+        }
+    }
+
     /// The panel along the bottom of the window. Call it after the status bar and before the dock.
     pub fn bottom_panel(&mut self, ui: &mut egui::Ui, stage: &mut StageUi, shots: &mut ShotUi, selected: Option<crate::gizmo::Anchor>) {
         let st = CardStyle::of(ui.visuals());
+        self.hold_scene_choices(&stage.state);
         self.track_history(ui.ctx());
         if self.panel_open {
             self.transport_keys(ui.ctx());

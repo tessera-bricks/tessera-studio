@@ -5,6 +5,8 @@
 use crate::i18n::{decor, t, ta};
 use tessera_stage::{lighting_preset, preset, Follow, GroundShape, LightKind, LightSpec, PlatformSpec, SkyMood, SkySpec, SolidShape, SolidSpec, StageState, WallShape, WallSpec, LIGHTING_PRESETS, PRESET_NAMES};
 
+mod bodies;
+
 pub use tessera_player::stage::{floor_y, stage_context, Stage as StageUi};
 
 fn to_rgb(hex: u32) -> [u8; 3] {
@@ -554,7 +556,20 @@ pub fn show(s: &mut StageUi, ui: &mut egui::Ui) {
     let mut params_changed = false;
     match tab {
         0 => {
-            changed |= sky_tab(ui, &mut s.state.sky, &mine);
+            if s.state.takes_bodies() {
+                changed |= bodies::backdrop(ui, &mut s.state);
+                if bodies::in_space(&s.state) {
+                    params_changed |= bodies::stars(ui, &mut s.state);
+                } else {
+                    changed |= sky_tab(ui, &mut s.state.sky, &mine);
+                }
+                let mut sun = |ui: &mut egui::Ui, state: &mut StageState| sun_controls(ui, &mut state.sky, &mine);
+                let (sky, settings) = bodies::list(ui, &mut s.state, &mut sun);
+                changed |= sky;
+                params_changed |= settings;
+            } else {
+                changed |= sky_tab(ui, &mut s.state.sky, &mine);
+            }
             // the fog that melts the ground into the sky belongs to the sky: its switch here, the scene's own fog settings below
             if let Some(g) = &mut s.state.ground {
                 let mut on = g.horizon;
@@ -570,6 +585,8 @@ pub fn show(s: &mut StageUi, ui: &mut egui::Ui) {
             params_changed |= scene_params_section(ui, &mut s.state, "sky");
         }
         1 => {
+            // where the model stands in the setting (a circuit, a lane), when the scene offers places: first of all
+            params_changed |= scene_params_section(ui, &mut s.state, "place");
             // where the setting stands (the world origin, or the model) and how big it is
             group(ui, "placement", &crate::widgets::sentence(&t("stage.group_placement")), true, None, |ui| {
                 let mut at_origin = s.state.placement.anchor == tessera_stage::StageAnchor::Origin;
@@ -652,10 +669,14 @@ fn sky_tab(ui: &mut egui::Ui, sky: &mut SkySpec, mine: &dyn Fn(&str) -> bool) ->
         changed |= param_slider(ui, mine("sky/cloud_scale"), "stage.cloud_scale", egui::Slider::new(&mut c.cloud_scale, 0.2..=5.0).logarithmic(true));
         changed |= param_slider(ui, mine("sky/haze"), "stage.haze", egui::Slider::new(&mut c.haze, 0.0..=1.0));
     });
-    group(ui, "sky_sun", &title("stage.group_sun"), true, None, |ui| {
-        changed |= param_slider(ui, mine("sky/sun_glow"), "stage.sun_glow", egui::Slider::new(&mut c.sun_glow, 0.0..=3.0));
-        changed |= param_slider(ui, mine("sky/sun_size"), "stage.sun_size", egui::Slider::new(&mut c.sun_size, 0.2..=5.0).logarithmic(true));
-    });
+    changed
+}
+
+/// The glow and size of the setting's own sun (in the list of bodies).
+fn sun_controls(ui: &mut egui::Ui, sky: &mut SkySpec, mine: &dyn Fn(&str) -> bool) -> bool {
+    let SkySpec::Clouds(c) = sky else { return false };
+    let mut changed = param_slider(ui, mine("sky/sun_glow"), "stage.sun_glow", egui::Slider::new(&mut c.sun_glow, 0.0..=3.0));
+    changed |= param_slider(ui, mine("sky/sun_size"), "stage.sun_size", egui::Slider::new(&mut c.sun_size, 0.2..=5.0).logarithmic(true));
     changed
 }
 
@@ -688,7 +709,7 @@ fn ground_tab(ui: &mut egui::Ui, state: &mut StageState, preset_name: &str, mine
     let Some(g) = &mut state.ground else { return changed };
     group(ui, "ground_advanced", &crate::widgets::sentence(&t("stage.advanced")), false, None, |ui| {
         changed |= shape_row(ui, &mut g.shape);
-        changed |= param_slider(ui, mine("ground/size"), "stage.map_radius", egui::Slider::new(&mut g.size, 4.0..=80.0));
+        changed |= param_slider(ui, mine("ground/size"), "stage.map_radius", egui::Slider::new(&mut g.size, 4.0..=400.0).logarithmic(true).clamping(egui::SliderClamping::Edits));
         changed |= param_slider(ui, mine("ground/edge_fade"), "stage.edge_fade", egui::Slider::new(&mut g.edge_fade, 0.0..=1.0));
         changed |= param_slider(ui, mine("ground/reflection"), "stage.reflection", egui::Slider::new(&mut g.reflection, 0.0..=1.0));
         ui.add_enabled_ui(g.reflection > 0.0, |ui| {
@@ -813,7 +834,7 @@ fn driven_paths(state: &StageState) -> Vec<String> {
 /// be animated there. A dot in the margin marks them as the scene's own.
 fn scene_params_section(ui: &mut egui::Ui, state: &mut StageState, tab: &str) -> bool {
     // only the parameters of this tab that matter now (see `show_when`); a group with none left is not shown
-    let shown: Vec<String> = state.params.iter().filter(|p| p.panel_tab() == tab && tessera_stage::is_visible(&state.params, p)).map(|p| p.id.clone()).collect();
+    let shown: Vec<String> = state.params.iter().filter(|p| p.panel_tab() == tab && tessera_stage::is_visible(&state.params, p) && !bodies::is_body_setting(state, p)).map(|p| p.id.clone()).collect();
     if shown.is_empty() {
         return false;
     }
@@ -851,7 +872,7 @@ fn scene_params_section(ui: &mut egui::Ui, state: &mut StageState, tab: &str) ->
 
 /// A parameter that is an on/off switch: two options and an id ending in `_on` (the relief, the trail, a second waterfall...).
 fn is_switch(p: &tessera_stage::ParamSpec) -> bool {
-    p.options.len() == 2 && p.id.ends_with("_on")
+    p.is_switch()
 }
 
 /// The amber dot that marks a setting as the scene's own, drawn in the margin before the row.
@@ -883,6 +904,25 @@ fn param_row(ui: &mut egui::Ui, state: &mut StageState, id: &str) -> bool {
         let switched = crate::widgets::switch_row(ui, &label, &mut on);
         return switched && on != was && tessera_timeline::set_stage_param(state, id, f64::from(on));
     }
+    if p.align.is_some() {
+        return crate::widgets::secondary_button(ui, &crate::widgets::sentence(&label), ui.available_width()) && tessera_timeline::align_stage_ring(state, id);
+    }
+    if p.shuffle.is_some() {
+        return crate::widgets::secondary_button(ui, &crate::widgets::sentence(&label), ui.available_width()) && tessera_timeline::shuffle_stage_colors(state, id);
+    }
+    if p.options.len() > 4 {
+        // a long choice: a drop-down list
+        let options: Vec<String> = p.options.iter().map(|o| decor(o)).collect();
+        let chosen = (v.round().max(0.0) as usize).min(options.len() - 1);
+        let mut picked = chosen;
+        ui.label(label);
+        egui::ComboBox::from_id_salt(("scene_choice", id)).width(ui.available_width()).selected_text(options[chosen].as_str()).show_ui(ui, |ui| {
+            for (i, name) in options.iter().enumerate() {
+                ui.selectable_value(&mut picked, i, name.as_str());
+            }
+        });
+        return picked != chosen && tessera_timeline::set_stage_param(state, id, picked as f64);
+    }
     if !p.options.is_empty() {
         // a choice: a label and the options as one toggle (the value is the number of the chosen one)
         let (options, chosen) = (p.options.iter().map(|o| decor(o)).collect::<Vec<_>>(), v.round() as usize);
@@ -893,6 +933,7 @@ fn param_row(ui: &mut egui::Ui, state: &mut StageState, id: &str) -> bool {
             _ => false,
         };
     }
+    let step = p.step();
     let mut slider = egui::Slider::new(&mut v, range);
     if let Some(u) = unit {
         slider = slider.suffix(format!(" {u}"));
@@ -901,6 +942,9 @@ fn param_row(ui: &mut egui::Ui, state: &mut StageState, id: &str) -> bool {
     let reset = response.double_clicked();
     if reset {
         v = default;
+    } else if response.changed() {
+        // by hand, one notch at a time (not while only shown: a scene may hold a number between two)
+        v = (v / step).round() * step;
     }
     (response.changed() || reset) && tessera_timeline::set_stage_param(state, id, v)
 }
