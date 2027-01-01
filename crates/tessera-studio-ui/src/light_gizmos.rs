@@ -215,6 +215,13 @@ pub fn drag_camera(cams: &mut [ShotCamera], view: &GizmoView, handle: CamHandle,
     true
 }
 
+/// Whether a camera standing at `eye` is too near the point of view `from` for its icon (`radius`: the model's) to be
+/// drawn: the eye would be inside it, and its lines would fly across the picture as either moves.
+fn on_the_point_of_view(eye: [f64; 3], from: Vec3, radius: f64) -> bool {
+    let at = Vec3::new(eye[0] as f32, eye[1] as f32, eye[2] as f32);
+    at.distance(from) <= (radius as f32 * 0.35).max(1e-3)
+}
+
 /// Draws the shooting cameras (a little pyramid showing where each looks and how wide) and, when the
 /// view is looking through one, the frame of the picture it will take.
 pub fn draw_cameras(painter: &egui::Painter, ppp: f32, cams: &[ShotCamera], view: &GizmoView, selected: Option<usize>, looking: Option<usize>, aspect: f32, grabbed: Option<CamHandle>) {
@@ -223,6 +230,9 @@ pub fn draw_cameras(painter: &egui::Painter, ppp: f32, cams: &[ShotCamera], view
         let on = selected == Some(i);
         let stroke = egui::Stroke::new(if on { 2.2 } else { 1.4 }, if on { egui::Color32::from_rgb(255, 150, 0) } else { egui::Color32::from_rgb(70, 160, 255) });
         let (eye, target) = c.world_pose(&view.ctx);
+        if on_the_point_of_view(eye, view.camera.eye(), view.ctx.radius) {
+            continue;
+        }
         let (Some(e), Some(t)) = (pt(eye), pt(target)) else { continue };
         painter.line_segment([e, t], egui::Stroke::new(1.0, egui::Color32::from_rgba_unmultiplied(110, 110, 110, 170)));
         let axis = Vec3::new((target[0] - eye[0]) as f32, (target[1] - eye[1]) as f32, (target[2] - eye[2]) as f32);
@@ -413,6 +423,14 @@ fn dist(a: [f64; 3], b: [f64; 3]) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_camera_on_the_point_of_view_draws_no_icon() {
+        let from = Vec3::new(1.0, 2.0, 3.0);
+        assert!(on_the_point_of_view([1.0, 2.0, 3.0], from, 100.0));
+        assert!(on_the_point_of_view([1.0, 2.0, 3.0], from, 0.0));
+        assert!(!on_the_point_of_view([1.0, 2.0, 203.0], from, 100.0));
+    }
     use tessera_stage::{preset, LightSpec};
 
     fn view() -> GizmoView {
