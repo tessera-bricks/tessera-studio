@@ -1,5 +1,4 @@
-//! The sky of any setting with a painted one: what is behind (its own sky, or space) and the bodies standing in it (mockup « Ciel —
-//! fond et astres »). The list is a view of the scene's settings (`params/<id>`): a row is selected, its settings show below, and the
+//! The bodies standing in a painted sky, its stars and its nebula (mockup « Ciel V2 »). The list is a view of the scene's settings (`params/<id>`): a row is selected, its settings show below, and the
 //! timeline animates them like any other.
 
 use super::{group, param_row};
@@ -12,6 +11,7 @@ const FAR: [&str; 3] = ["galaxy", "pulsar", "black_hole"];
 enum Body {
     /// 1 is the setting's own sun.
     Sun(usize),
+    Moon,
     /// From 0.
     Planet(usize),
     Far(usize),
@@ -22,6 +22,7 @@ impl Body {
     fn key(self) -> Option<&'static str> {
         match self {
             Body::Sun(1) => None,
+            Body::Moon => Some("moon"),
             Body::Sun(n) => Some(AerialSky::HIDDEN[n - 2]),
             Body::Planet(n) => Some(AerialSky::HIDDEN[2 + n]),
             Body::Far(n) => Some(FAR[n]),
@@ -31,6 +32,7 @@ impl Body {
     fn name(self) -> String {
         match self {
             Body::Sun(n) => ta("stage.body_sun", &[&n.to_string()]),
+            Body::Moon => t("stage.body_moon"),
             Body::Planet(n) => ta("stage.body_planet", &[&(n + 1).to_string()]),
             Body::Far(n) => t(&format!("stage.body_{}", FAR[n])),
         }
@@ -39,7 +41,9 @@ impl Body {
     /// The setting `id` is one of this body's.
     fn owns(self, id: &str) -> bool {
         match self {
-            Body::Sun(1) => id == "sun_az" || id == "sun_el",
+            // where it stands is set with the atmosphere, above the list
+            Body::Sun(1) => false,
+            Body::Moon => id.starts_with("moon_") && id != "moon_on",
             Body::Sun(n) => id.starts_with(&format!("sun{n}_")),
             Body::Planet(n) => id.starts_with(&format!("planet{}_", n + 1)),
             Body::Far(n) => id.strip_prefix(FAR[n]).is_some_and(|rest| rest.starts_with('_') && rest != "_on"),
@@ -61,10 +65,6 @@ fn aerial_mut(state: &mut StageState) -> Option<&mut AerialSky> {
     }
 }
 
-pub(super) fn in_space(state: &StageState) -> bool {
-    aerial(state).is_some_and(|a| a.backdrop > 0.5)
-}
-
 fn of_stars(id: &str) -> bool {
     id == "stars" || id.starts_with("star_") || id == "nebula" || id.starts_with("nebula_")
 }
@@ -75,51 +75,23 @@ pub(super) fn is_body_setting(state: &StageState, p: &ParamSpec) -> bool {
         return false;
     }
     let sun_or_planet = p.id == "sun_az" || p.id == "sun_el" || p.id.starts_with("planet");
-    sun_or_planet || p.targets.iter().any(|t| ["suns", "sun2", "sun3", "planet", "space"].iter().any(|k| t.path.strip_prefix("sky/aerial/").is_some_and(|rest| rest.starts_with(k))))
+    sun_or_planet || p.targets.iter().any(|t| ["suns", "sun2", "sun3", "planet", "space", "moon"].iter().any(|k| t.path.strip_prefix("sky/aerial/").is_some_and(|rest| rest.starts_with(k))))
 }
 
-/// Space behind everything, or the setting's own sky; over a ground, whether space brings the night.
-pub(super) fn backdrop(ui: &mut egui::Ui, state: &mut StageState) -> bool {
-    let mut changed = false;
-    group(ui, "sky_backdrop", &crate::widgets::sentence(&t("stage.backdrop")), true, None, |ui| {
-        let now = usize::from(in_space(state));
-        let labels = [t("stage.backdrop_sky"), t("stage.backdrop_space")];
-        if let Some(i) = crate::widgets::segmented(ui, &[(&labels[0], true), (&labels[1], true)], now).filter(|&i| i != now) {
-            state.add_bodies();
-            if let Some(a) = aerial_mut(state) {
-                a.backdrop = i as f64;
-                changed = true;
-            }
-        }
-        let Some(a) = aerial(state).filter(|a| a.backdrop > 0.5 && a.grounded > 0.5) else { return };
-        if state.ground.is_none() {
-            return;
-        }
-        ui.label(egui::RichText::new(t("stage.under_space")).size(12.0));
-        let now = usize::from(a.night < 0.5);
-        let labels = [t("stage.under_space_night"), t("stage.under_space_scene")];
-        if let Some(i) = crate::widgets::segmented(ui, &[(&labels[0], true), (&labels[1], true)], now).filter(|&i| i != now) {
-            if let Some(a) = aerial_mut(state) {
-                a.night = f64::from(u8::from(i == 0));
-                changed = true;
-            }
-        }
-    });
-    changed
-}
-
-/// Stars and nebula, in space.
+/// The stars and the nebula, which show at night and as the air thins.
 pub(super) fn stars(ui: &mut egui::Ui, state: &mut StageState) -> bool {
-    let ids: Vec<String> = state.params.iter().filter(|p| of_stars(&p.id)).map(|p| p.id.clone()).collect();
-    if !in_space(state) || ids.is_empty() {
-        return false;
-    }
     let mut changed = false;
-    group(ui, "sky_stars", &crate::widgets::sentence(&t("stage.stars_nebula")), false, None, |ui| {
-        for id in &ids {
-            changed |= param_row(ui, state, id);
+    for (key, title, prefix) in [("sky_stars", "stage.stars", "star"), ("sky_nebula", "stage.nebula", "nebula")] {
+        let ids: Vec<String> = state.params.iter().filter(|p| of_stars(&p.id) && p.id.starts_with(prefix)).map(|p| p.id.clone()).collect();
+        if ids.is_empty() {
+            continue;
         }
-    });
+        group(ui, key, &crate::widgets::sentence(&t(title)), false, None, |ui| {
+            for id in &ids {
+                changed |= param_row(ui, state, id);
+            }
+        });
+    }
     changed
 }
 
@@ -128,6 +100,9 @@ fn listed(state: &StageState) -> Vec<Body> {
     let suns = a.map_or(1, |a| a.suns.round().clamp(1.0, 3.0) as usize);
     let planets = a.map_or(0, |a| a.planet_count.round().clamp(0.0, 3.0) as usize);
     let mut out: Vec<Body> = (1..=suns).map(Body::Sun).collect();
+    if a.is_some_and(|a| a.moon.shown > 0.5) {
+        out.push(Body::Moon);
+    }
     out.extend((0..planets).map(Body::Planet));
     if let Some(s) = a.and_then(|a| a.space) {
         let shown = [s.galaxy.shown, s.pulsar.shown, s.black_hole.shown];
@@ -159,6 +134,7 @@ fn add(state: &mut StageState, kind: Body) -> Option<Body> {
             ok.then_some(Body::Planet(n))
         }
         Body::Far(n) => set(state, &format!("{}_on", FAR[n]), 1.0).then_some(Body::Far(n)),
+        Body::Moon => set(state, "moon_on", 1.0).then_some(Body::Moon),
     };
     if let (Some(key), Some(a)) = (body.and_then(Body::key), aerial_mut(state)) {
         a.set_hidden(key, false);
@@ -170,6 +146,12 @@ fn remove(state: &mut StageState, body: Body) {
     match body {
         Body::Sun(n) => state.remove_sun(n),
         Body::Planet(n) => state.remove_planet(n),
+        Body::Moon => {
+            set(state, "moon_on", 0.0);
+            if let Some(a) = aerial_mut(state) {
+                a.set_hidden("moon", false);
+            }
+        }
         Body::Far(n) => {
             set(state, &format!("{}_on", FAR[n]), 0.0);
             if let Some(a) = aerial_mut(state) {
@@ -196,9 +178,16 @@ fn fold(id: &str) -> Option<&'static str> {
 /// The settings of the selected body. `sun` draws the glow and size of the setting's own sun.
 fn settings(ui: &mut egui::Ui, state: &mut StageState, body: Body, sun: &mut dyn FnMut(&mut egui::Ui, &mut StageState) -> bool) -> (bool, bool) {
     let ids: Vec<String> = state.params.iter().filter(|p| body.owns(&p.id) && tessera_stage::is_visible(&state.params, p)).map(|p| p.id.clone()).collect();
+    // lit by the suns, the moon has no phase nor lean of its own to set
+    let by_suns = aerial(state).is_some_and(|a| a.moon.auto_phase > 0.5);
+    let ids: Vec<String> = ids.into_iter().filter(|id| !(by_suns && (id == "moon_phase" || id == "moon_tilt"))).collect();
     let (mut changed, mut params) = (false, false);
     crate::widgets::caption(ui, &body.name());
-    let folded = |id: &str| matches!(body, Body::Planet(_)).then(|| fold(id)).flatten();
+    let folded = |id: &str| match body {
+        Body::Planet(_) => fold(id),
+        Body::Moon => ["moon_size", "moon_tilt", "moon_craters", "moon_halo", "moon_color"].contains(&id).then_some("stage.advanced"),
+        _ => None,
+    };
     for id in ids.iter().filter(|id| folded(id).is_none()) {
         params |= param_row(ui, state, id);
     }
@@ -266,6 +255,7 @@ pub(super) fn list(ui: &mut egui::Ui, state: &mut StageState, sun: &mut dyn FnMu
         ui.menu_button(format!("+ {}", t("stage.body_add")), |ui| {
             let kinds = [
                 (Body::Sun(2), "stage.body_add_sun", !has(Body::Sun(3))),
+                (Body::Moon, "stage.body_moon", !has(Body::Moon)),
                 (Body::Planet(0), "stage.body_add_planet", !has(Body::Planet(2))),
                 (Body::Far(0), "stage.body_galaxy", !has(Body::Far(0))),
                 (Body::Far(1), "stage.body_pulsar", !has(Body::Far(1))),
@@ -312,12 +302,10 @@ mod tests {
             for kind in [Body::Planet(0), Body::Far(1)] {
                 add(&mut s, kind);
             }
-            if let Some(a) = aerial_mut(&mut s) {
-                a.backdrop = 1.0;
-            }
+            s.set_moment(tessera_stage::Moment::Night);
             let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
                 if s.takes_bodies() {
-                    backdrop(ui, &mut s);
+                    super::super::sky::show(ui, &mut s, &|_| true);
                     stars(ui, &mut s);
                     list(ui, &mut s, &mut |_, _| false);
                 }
@@ -330,14 +318,14 @@ mod tests {
     fn bodies_are_added_listed_and_removed_on_a_setting_with_a_ground() {
         let mut s = tessera_stage::preset("jungle").unwrap();
         assert_eq!(listed(&s), [Body::Sun(1)]);
-        for kind in [Body::Planet(0), Body::Planet(0), Body::Sun(2), Body::Far(2)] {
+        for kind in [Body::Planet(0), Body::Planet(0), Body::Moon, Body::Sun(2), Body::Far(2)] {
             assert!(add(&mut s, kind).is_some(), "{kind:?}");
         }
-        assert_eq!(listed(&s), [Body::Sun(1), Body::Sun(2), Body::Planet(0), Body::Planet(1), Body::Far(2)]);
+        assert_eq!(listed(&s), [Body::Sun(1), Body::Sun(2), Body::Moon, Body::Planet(0), Body::Planet(1), Body::Far(2)]);
         for body in listed(&s).into_iter().skip(1) {
             assert!(s.params.iter().any(|p| body.owns(&p.id)), "{body:?} has settings");
         }
-        for body in [Body::Far(2), Body::Planet(0), Body::Planet(0), Body::Sun(2)] {
+        for body in [Body::Far(2), Body::Moon, Body::Planet(0), Body::Planet(0), Body::Sun(2)] {
             remove(&mut s, body);
         }
         assert_eq!(listed(&s), [Body::Sun(1)]);

@@ -3,9 +3,10 @@
 //! says something changed. The staging itself is `tessera_player::stage`, shared with every viewer.
 
 use crate::i18n::{decor, t, ta};
-use tessera_stage::{lighting_preset, preset, Follow, GroundShape, LightKind, LightSpec, PlatformSpec, SkyMood, SkySpec, SolidShape, SolidSpec, StageState, WallShape, WallSpec, LIGHTING_PRESETS, PRESET_NAMES};
+use tessera_stage::{lighting_preset, preset, Follow, GroundShape, LightKind, LightSpec, PlatformSpec, SkySpec, SolidShape, SolidSpec, StageState, WallShape, WallSpec, LIGHTING_PRESETS, PRESET_NAMES};
 
 mod bodies;
+mod sky;
 
 pub use tessera_player::stage::{floor_y, stage_context, Stage as StageUi};
 
@@ -557,18 +558,14 @@ pub fn show(s: &mut StageUi, ui: &mut egui::Ui) {
     match tab {
         0 => {
             if s.state.takes_bodies() {
-                changed |= bodies::backdrop(ui, &mut s.state);
-                if bodies::in_space(&s.state) {
-                    params_changed |= bodies::stars(ui, &mut s.state);
-                } else {
-                    changed |= sky_tab(ui, &mut s.state.sky, &mine);
-                }
-                let mut sun = |ui: &mut egui::Ui, state: &mut StageState| sun_controls(ui, &mut state.sky, &mine);
+                changed |= sky::show(ui, &mut s.state, &mine);
+                let mut sun = |ui: &mut egui::Ui, state: &mut StageState| sky::sun(ui, state, &mine);
                 let (sky, settings) = bodies::list(ui, &mut s.state, &mut sun);
                 changed |= sky;
                 params_changed |= settings;
+                params_changed |= bodies::stars(ui, &mut s.state);
             } else {
-                changed |= sky_tab(ui, &mut s.state.sky, &mine);
+                sky_plain(ui);
             }
             // the fog that melts the ground into the sky belongs to the sky: its switch here, the scene's own fog settings below
             if let Some(g) = &mut s.state.ground {
@@ -608,6 +605,7 @@ pub fn show(s: &mut StageUi, ui: &mut egui::Ui) {
             changed |= platform_section(ui, &mut s.state.platform);
             changed |= walls_section(ui, &mut s.state.walls, &mut s.pictures);
             changed |= objects_section(ui, &mut s.state);
+            changed |= sky::lamps(ui, &mut s.state);
             params_changed |= scene_params_section(ui, &mut s.state, "structure");
         }
         _ => {
@@ -643,41 +641,9 @@ fn fog_controls(ui: &mut egui::Ui, g: &mut tessera_stage::GroundSpec, mine: &dyn
     changed
 }
 
-/// Sky tab: the two colours, the clouds, the sun.
-fn sky_tab(ui: &mut egui::Ui, sky: &mut SkySpec, mine: &dyn Fn(&str) -> bool) -> bool {
-    let mut changed = false;
-    let SkySpec::Clouds(c) = sky else {
-        ui.weak(t("stage.sky_plain"));
-        return false;
-    };
-    let title = |key: &str| crate::widgets::sentence(&t(key));
-    group(ui, "sky_colors", &title("stage.group_colors"), true, None, |ui| {
-        changed |= color_row(ui, "stage.zenith", &mut c.zenith);
-        changed |= color_row(ui, "stage.horizon", &mut c.horizon);
-    });
-    // moods: shortcuts that set the clouds, haze, glow and colours (they stay free to change; nothing is driven)
-    group(ui, "sky_mood", &title("stage.group_mood"), true, None, |ui| {
-        let names: Vec<String> = SkyMood::ALL.iter().map(|m| crate::widgets::sentence(&t(&format!("stage.mood.{}", m.key())))).collect();
-        let choices: Vec<(&str, bool)> = names.iter().map(|n| (n.as_str(), true)).collect();
-        if let Some(i) = crate::widgets::segmented(ui, &choices, usize::MAX) {
-            SkyMood::ALL[i].apply(c);
-            changed = true;
-        }
-    });
-    group(ui, "sky_clouds", &title("stage.group_clouds"), true, None, |ui| {
-        changed |= param_slider(ui, mine("sky/coverage"), "stage.clouds", egui::Slider::new(&mut c.coverage, 0.0..=1.0));
-        changed |= param_slider(ui, mine("sky/cloud_scale"), "stage.cloud_scale", egui::Slider::new(&mut c.cloud_scale, 0.2..=5.0).logarithmic(true));
-        changed |= param_slider(ui, mine("sky/haze"), "stage.haze", egui::Slider::new(&mut c.haze, 0.0..=1.0));
-    });
-    changed
-}
-
-/// The glow and size of the setting's own sun (in the list of bodies).
-fn sun_controls(ui: &mut egui::Ui, sky: &mut SkySpec, mine: &dyn Fn(&str) -> bool) -> bool {
-    let SkySpec::Clouds(c) = sky else { return false };
-    let mut changed = param_slider(ui, mine("sky/sun_glow"), "stage.sun_glow", egui::Slider::new(&mut c.sun_glow, 0.0..=3.0));
-    changed |= param_slider(ui, mine("sky/sun_size"), "stage.sun_size", egui::Slider::new(&mut c.sun_size, 0.2..=5.0).logarithmic(true));
-    changed
+/// Sky tab of a sky that is not painted (a photo, a plain colour): nothing to set.
+fn sky_plain(ui: &mut egui::Ui) {
+    ui.weak(t("stage.sky_plain"));
 }
 
 /// Ground tab: the surface first (colour, relief, variation, roughness), then "Advanced" (shape, size, edge, reflection, texture, stones).
@@ -881,6 +847,14 @@ fn dot(ui: &egui::Ui) {
     ui.painter().circle_filled(egui::pos2(ui.max_rect().left() - 6.0, y), 2.5, crate::theme::ACCENT);
 }
 
+/// A die, centred on `c`: "draw at random".
+fn die(p: &egui::Painter, c: egui::Pos2, color: egui::Color32) {
+    p.rect_stroke(egui::Rect::from_center_size(c, egui::vec2(13.0, 13.0)), 3.0, egui::Stroke::new(1.3, color), egui::StrokeKind::Middle);
+    for offset in [-3.0, 0.0, 3.0] {
+        p.circle_filled(c + egui::vec2(offset, offset), 1.3, color);
+    }
+}
+
 /// One parameter of the scene: a slider (double-click resets it) or, for a choice, one button per option.
 fn param_row(ui: &mut egui::Ui, state: &mut StageState, id: &str) -> bool {
     let Some(p) = state.params.iter().find(|p| p.id == id) else { return false };
@@ -908,7 +882,12 @@ fn param_row(ui: &mut egui::Ui, state: &mut StageState, id: &str) -> bool {
         return crate::widgets::secondary_button(ui, &crate::widgets::sentence(&label), ui.available_width()) && tessera_timeline::align_stage_ring(state, id);
     }
     if p.shuffle.is_some() {
-        return crate::widgets::secondary_button(ui, &crate::widgets::sentence(&label), ui.available_width()) && tessera_timeline::shuffle_stage_colors(state, id);
+        let mut rolled = false;
+        ui.horizontal(|ui| {
+            ui.label(crate::widgets::sentence(&label));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| rolled = crate::widgets::icon_toggle(ui, 22.0, false, die).on_hover_text(crate::widgets::sentence(&label)).clicked());
+        });
+        return rolled && tessera_timeline::shuffle_stage_colors(state, id);
     }
     if p.options.len() > 4 {
         // a long choice: a drop-down list
@@ -1569,6 +1548,19 @@ mod tests {
                 assert_eq!(s.state, before, "{preset} / {tab}");
             }
         }
+    }
+
+    #[test]
+    fn a_moment_and_a_weather_move_the_sky() {
+        let (mut screen, mut s) = open("jungle");
+        screen.show(|ui| show(&mut s, ui));
+        let named = |key: &str| crate::widgets::sentence(&t(key));
+        screen.click(&named("stage.moment.night"), |ui| show(&mut s, ui));
+        screen.show(|ui| show(&mut s, ui));
+        assert!(s.changed && s.state.daylight().is_some_and(|d| d.day == 0.0));
+        screen.click(&named("stage.mood.stormy"), |ui| show(&mut s, ui));
+        let SkySpec::Clouds(c) = s.state.sky else { panic!("a painted sky") };
+        assert_eq!((c.coverage, c.sun_elevation), (1.0, -25.0));
     }
 
     #[test]
