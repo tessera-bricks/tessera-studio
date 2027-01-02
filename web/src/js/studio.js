@@ -11,8 +11,9 @@
 //                               reviews a part against the library's part of the same name
 //   ?lang=fr|en                interface language (default: the last one chosen in the page, else en)
 //   ?perf=1                    start with the performance bubble (the "Perf" button of the top bar, or F3, shows or hides it)
-//   ?backend=gl|webgpu         WebGL2 or WebGPU. Left out: WebGPU where there is one, except on WebKit (Safari,
-//                              and every browser of an iPhone), where WebGL2 draws large models much faster
+//   ?backend=gl|webgpu         WebGL2 or WebGPU. Left out: WebGPU where it gives a device, else WebGL2; always
+//                              WebGL2 on WebKit (Safari, and every browser of an iPhone), which draws large
+//                              models much faster with it
 import init, { start_studio, toggle_perf } from '../studio/pkg/tessera_studio.js';
 import config from './config.js';
 import { studioLanguage } from './common.js';
@@ -29,7 +30,17 @@ const done = (t, isError = false) => {
 
 // the page is the studio's alone: WebGPU can stay out of sight for as long as it lives
 const backend = params.get('backend');
-if (backend === 'gl' || (backend !== 'webgpu' && navigator.vendor === 'Apple Computer, Inc.')) {
+// `navigator.gpu` can be there with no adapter behind it: ask before the canvas gets a context
+const webGpuWorks = async () => {
+  try {
+    const device = await (await navigator.gpu?.requestAdapter())?.requestDevice();
+    device?.destroy();
+    return !!device;
+  } catch {
+    return false;
+  }
+};
+if (backend === 'gl' || (backend !== 'webgpu' && (navigator.vendor === 'Apple Computer, Inc.' || !(await webGpuWorks())))) {
   Object.defineProperty(navigator, 'gpu', { value: undefined, configurable: true });
 }
 
